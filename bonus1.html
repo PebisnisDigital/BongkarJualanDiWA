@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/member/auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecourse Teh Vini</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Animations */
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /* Styling untuk konten teks */
+        .prose { white-space: pre-wrap; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        
+        /* 10% Neobrutalism & Premium Stickman Styles */
+        .stickman-border { border: 1.5px solid #111827; }
+        .stickman-shadow { box-shadow: 2px 2px 0px 0px #111827; }
+        .stickman-shadow-sm { box-shadow: 1px 1px 0px 0px #111827; }
+        .stickman-btn { transition: all 0.15s ease-in-out; }
+        .stickman-btn:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px 0px #111827; }
+    </style>
+</head>
+<body class="flex justify-center bg-gray-50 min-h-screen font-sans text-gray-900">
+
+    <!-- Container Utama (Maksimal 500px meniru layar HP) -->
+    <div class="w-full max-w-[500px] bg-white min-h-screen relative stickman-border border-y-0 overflow-x-hidden flex flex-col shadow-2xl">
+        
+        <!-- Area Konten Dinamis yang akan di-inject oleh JavaScript -->
+        <div id="app-content" class="flex-1"></div>
+
+        <!-- Tombol Floating WhatsApp (Selalu Muncul) -->
+        <a id="wa-button" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-4 z-40 bg-[#FFD700] stickman-border stickman-shadow text-gray-900 w-14 h-14 rounded-full flex items-center justify-center stickman-btn animate-bounce" style="max-width: 500px; /* offset for centering */ left: auto; right: max(16px, calc(50% - 250px + 16px));">
+            <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
+        </a>
+
+    </div>
+
+    <script>
+        // --- DATA KURSUS ---
+        const courseData = {
+            title: "BONUS 1 - SCRIPT BROADCAST WHATSAPP 30 HARI",
+            subtitle: "30 Template Siap Copas — Tiap Hari Tinggal Kirim, Gak Perlu Mikir Lagi (Senilai Rp 197.000)",
+            tagline: "Cara Jualan Kelas Online di WhatsApp Full Pakai AI Terpintar 2026 : panduan dari nol buat IRT, Pensiunan, Reseller, Pebisnis Digital Pemula.",
+            instructor: "Teh Vini",
+            whatsapp: "6281237523626",
+            image: "https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png",
+            modules: [
+                {
+                    id: 'm1', title: 'Minggu 1 — BUAT KOLAM', desc: 'Kenalan & Bangun Kepercayaan (Hari 1-7)',
+                    lessons: [
+                        { id: 'l1', title: 'HARI 1 — PERKENALAN', content: `Assalamualaikum kak 👋\n\nPerkenalkan, aku [NAMA KAMU].\nUdah [X TAHUN] jualan produk digital di WhatsApp.\n\nMulai hari ini,\naku bakal share PENGALAMAN & STRATEGI jualan aku\nlewat chat WA ini setiap hari.\n\nBukan teori ya kak.\nTapi yang BENER-BENER aku lakuin sendiri sampai bisa dapet\nincome puluhan juta dari WA + AI.\n\nSiap-siap catet ya kak 📝\nBesok kita mulai dari NOL.\n\n— [NAMA KAMU]` },
+                        { id: 'l2', title: 'HARI 2 — CERITA PERJUANGAN', content: `Kak, mau cerita dikit...\n\nDulu aku pernah di titik:\n❌ Udah posting tiap hari, gak ada yang beli\n❌ Udah bikin produk, malah ditolak\n❌ Udah iklan, boncos terus\n\nSampai akhirnya aku nemu POLA sederhana.\nPola "Mancing Ikan" yang bikin jualan digital aku auto closing.\n\nBesok aku bongkar polanya.\nStay tune ya kak 🎣` },
+                        { id: 'l3', title: 'HARI 3 — PEBISNIS.DIGITAL POLA MANCING IKAN', content: `Nih pola "Mancing Ikan" yang aku pake:\n\n1️⃣ BUAT KOLAM → Grup WA / Channel\n2️⃣ DATENGIN IKAN → Ajak orang masuk grup\n3️⃣ KASIH MAKAN → Edukasi yang bermanfaat\n4️⃣ PANCING → Soft selling ke produk\n\nSimple kan?\nTapi 90% orang GAGAL di tahap 3 — males kasih edukasi.\n\nMakanya jualannya gak closing-closing.\n\nBesok aku share kenapa EDUKASI itu senjata utama.` },
+                        { id: 'l4', title: 'HARI 4 — KENAPA EDUKASI = UANG', content: `Kenapa orang MAU BELI dari kamu?\n\nBukan karena produk kamu paling murah.\nBukan karena packaging paling cantik.\n\nTapi karena mereka PERCAYA sama kamu.\n\nDan cara paling cepet bangun kepercayaan?\n➡️ Kasih EDUKASI GRATIS yang bermanfaat.\n\nRumus:\nEdukasi dulu → Trust naik → Baru jualan → Closing\n\nBesok aku kasih contoh EDUKASI yang bikin orang nunggu-nunggu pesan kamu.` },
+                        { id: 'l5', title: 'HARI 5 — CONTOH EDUKASI NGEJUAL', content: `Contoh edukasi yang bikin orang auto beli:\n\n✅ Tutorial step-by-step (pakai AI makin cepet)\n✅ Studi kasus nyata (cerita alumni)\n✅ Tips anti-mainstream (yang orang belum tau)\n✅ Behind the scene (kerjaan harian kamu)\n\nRahasianya:\nEdukasi HARUS nyambung sama produk kamu.\n\nKalau jualan kelas masak,\njangan share tips parenting. Gak nyambung.\n\nBesok aku kasih RUMUS bikin konten edukasi pakai AI dalam 5 menit.` },
+                        { id: 'l6', title: 'HARI 6 — RUMUS KONTEN AI 5 MENIT', content: `Rumus konten edukasi pakai Claude AI:\n\nPrompt siap copas:\n━━━━━━━━━━━━━━━━━━\n"Buatkan 7 konten edukasi untuk WA tentang [TOPIK KAMU].\nTiap konten maksimal 5 baris, gaya santai, pakai emoji.\nAkhiri dengan pertanyaan biar audiens mau bales."\n━━━━━━━━━━━━━━━━━━\n\nCopas ke Claude AI.\nBOOM — 1 minggu konten beres dalam 5 menit.\n\nIni yang aku pake TIAP HARI.\n\nBesok kita mulai bahas PRODUK.` },
+                        { id: 'l7', title: 'HARI 7 — IDE PRODUK DARI PENGALAMAN', content: `Sunday Reminder 🌞\n\nProduk digital paling LAKU itu\nyang lahir dari PENGALAMAN kamu sendiri.\n\nContoh:\n• Pernah jadi guru → Kelas parenting\n• Pernah berhijrah → Kelas hijrah\n• Pernah diet sukses → Kelas diet\n• Pernah dagang laris → Kelas jualan\n\nJangan jual yang kamu gak paham.\nJual yang kamu ALAMI.\n\nBesok kita masuk MINGGU 2 — bongkar kesalahan jualan yang bikin orang boncos. 👀` }
+                    ]
+                },
+                {
+                    id: 'm2', title: 'Minggu 2 — KASIH MAKAN IKAN', desc: 'Edukasi Bernilai (Hari 8-14)',
+                    lessons: [
+                        { id: 'l8', title: 'HARI 8 — KESALAHAN #1 JUALAN DIGITAL', content: `Kesalahan #1 jualan produk digital:\n\n"LANGSUNG JUALAN DI AWAL CHAT"\n\nContoh kesalahan:\n❌ "Kak, beli kelas saya yuk, murah cuma 99rb"\n❌ "Promo hari ini, buruan DM"\n❌ "Diskon 50% khusus kamu"\n\nHasilnya?\nDi-read doang. Atau malah di-block 🙂\n\nSolusinya? Pake POLA 3E:\n1. Engagement (sapa)\n2. Edukasi (kasih value)\n3. Enjoy (baru tawarkan)\n\nBesok aku kasih contoh chatnya.` },
+                        { id: 'l9', title: 'HARI 9 — TEMPLATE CHAT 3E', content: `Template chat PERTAMA ke calon pembeli:\n\n━━━━━━━━━━━━━━━━━━\nHalo kak [NAMA] 👋\n\nIzin kenalan ya,\naku [NAMA], lagi bantu temen2 yang pengen [HASIL YANG DIINGINKAN].\n\nBtw, boleh tau kak [NAMA] sekarang\nlagi struggling di bagian apa soal [TOPIK]?\n\nSiapa tau aku bisa bantu 🙏\n━━━━━━━━━━━━━━━━━━\n\nLihat bedanya?\nGak langsung jualan.\nTapi BUKA PERCAKAPAN dulu.\n\nClose rate naik 5x lipat pake template ini.` },
+                        { id: 'l10', title: 'HARI 10 — BEDA CLOSER & SELLER', content: `Kak, tau bedanya CLOSER vs SELLER?\n\nSELLER:\n"Beli ya kak, bagus produknya"\n\nCLOSER:\n"Kak, masalah kamu [X]. Produk ini solusinya karena [Y]. Mau coba gak?"\n\nCLOSER jual SOLUSI, bukan produk.\n\nMakanya sebelum jualan,\nGALI dulu masalah calon pembelimu.\n\nPrompt Claude AI buat bantu gali masalah:\n━━━━━━━━━━━━━━━━━━\n"Buatkan 10 pertanyaan probing halus\nuntuk gali masalah [TARGET MARKET]\nsoal [TOPIK PRODUK]."\n━━━━━━━━━━━━━━━━━━\n\nBesok kita bahas harga.` },
+                        { id: 'l11', title: 'HARI 11 — RUMUS NENTUIN HARGA', content: `Rumus gampang nentuin harga produk digital:\n\nHarga = (Nilai Transformasi × 10%)\n\nContoh:\nKelas kamu bikin orang nambah income 10 juta/bulan.\nHarga wajar = 10jt × 10% = Rp 1.000.000\n\nJangan murahin produk!\nHarga murah = dipersepsi murahan.\n\nMau kalkulator otomatis?\n→ Cek BONUS 5 di paket ini (Kalkulator Harga Produk Digital).` },
+                        { id: 'l12', title: 'HARI 12 — WA BUSINESS VS WA BIASA', content: `Pake WA biasa buat jualan?\nBONCOS.\n\nPake WA Business?\nPRO.\n\nFitur WA Business yang WAJIB diaktifin:\n✅ Katalog produk\n✅ Balasan cepat (shortcut)\n✅ Pesan selamat datang\n✅ Label kontak (panas/hangat/dingin)\n✅ Profil bisnis lengkap\n\nGak punya? Download gratis di Play Store.\nSetting 15 menit. Langsung keliatan PRO.` },
+                        { id: 'l13', title: 'HARI 13 — BALASAN CEPAT ANTI RIBET', content: `Lagi rame order, capek ngetik terus?\n\nPake fitur BALASAN CEPAT di WA Business:\n1. Buka Setting → Business Tools → Quick Replies\n2. Bikin shortcut:\n   /daftar   → info pendaftaran\n   /rekening → nomor rekening\n   /lunas    → konfirmasi lunas\n   /akses    → link materi\n\nSekali ngetik "/daftar" → langsung muncul template lengkap.\nHemat 90% waktu bales chat.\n\nBesok aku share TRIK closing WA yang jarang dipake orang.` },
+                        { id: 'l14', title: 'HARI 14 — TRIK CLOSING DENGAN SUARA', content: `Pro tip closing yang underrated:\n\n➡️ VOICE NOTE 30 DETIK\n\nKenapa manjur?\n• Kedengeran personal\n• Suara = trust naik\n• 70% orang buka VN sampai habis\n• Chat teks cuma dibuka 30%\n\nTemplate VN closing:\n━━━━━━━━━━━━━━━━━━\n"Halo kak [NAMA], ini [NAMA KAMU] ya.\nMakasih udah tanya-tanya soal [PRODUK].\nKalau kak [NAMA] tertarik, saya lagi ada promo khusus hari ini,\nharganya turun jadi [HARGA].\nMau saya kirim detailnya?"\n━━━━━━━━━━━━━━━━━━\n\nCoba praktekin hari ini. Kabarin hasilnya ya 💪` }
+                    ]
+                },
+                {
+                    id: 'm3', title: 'Minggu 3 — BIKIN IKAN LAPAR', desc: 'Pain Point & Solusi (Hari 15-21)',
+                    lessons: [
+                        { id: 'l15', title: 'HARI 15 — 3 MASALAH UTAMA PEMULA', content: `3 masalah paling sering dialamin pemula jualan digital:\n\n1. GAK TAU JUAL APA\n   → Bingung pilih produk\n\n2. GAK ADA YANG BELI\n   → Udah posting tapi sepi\n\n3. UDAH BELI SATU TRUS GAK BALIK LAGI\n   → Gak ada repeat order\n\nKak lagi di masalah yang mana?\nBales angka aja 1, 2, atau 3.\n\nBiar aku bantu cariin solusi yang pas ✊` },
+                        { id: 'l16', title: 'HARI 16 — SOLUSI MASALAH #1', content: `Masalah: Gak tau mau jual apa.\n\nSolusi 3 langkah:\n1. TULIS 10 hal yang kamu kuasai\n2. TULIS 10 hal yang orang sering nanya ke kamu\n3. IRISAN dari 2 list itu = PRODUKMU\n\nGampang kan?\nGak perlu cari ide jauh-jauh.\nProduk terbaik sudah ada DI DIRIMU.\n\nMau 100+ ide produk digital yang sudah terbukti laku di Indonesia?\n→ BONUS 2 di paket ini.` },
+                        { id: 'l17', title: 'HARI 17 — SOLUSI MASALAH #2', content: `Masalah: Udah posting, gak ada yang beli.\n\nPenyebab utama:\n❌ Audience-nya salah\n❌ Posting gak konsisten\n❌ Cuma hard selling, gak ada edukasi\n❌ Gak ada CALL TO ACTION jelas\n\nFormula posting yang ngejual:\nH-A-P\nHook (buka dengan hook)\nAjakan emosi (sentuh perasaan)\nPerintah jelas (CTA: "ketik DAFTAR")\n\nTiap posting WAJIB ada H-A-P.` },
+                        { id: 'l18', title: 'HARI 18 — SOLUSI MASALAH #3', content: `Masalah: Beli 1x, terus ilang.\n\nRahasia repeat order:\n➡️ BIKIN KOMUNITAS PEMBELI\n\nPembeli dimasukin grup khusus.\nKasih update, tips, bonus.\nBikin mereka ngerasa SPECIAL.\n\nHasilnya?\nMereka jadi FANS.\nBeli lagi, rekomen ke temen, jadi affiliate.\n\nAku punya KOMUNITAS ALUMNI sendiri.\n→ Cek BONUS 8 di paket ini.` },
+                        { id: 'l19', title: 'HARI 19 — STUDY CASE ALUMNI', content: `Sharing hasil alumni ya 📣\n\n[NAMA ALUMNI], asalnya full-time mama rumah.\nGak pernah jualan digital sama sekali.\n\nSetelah ikut metode ini:\n✅ Bulan 1: closing 3 juta\n✅ Bulan 2: closing 8 juta\n✅ Bulan 3: tembus 15 juta\n\nModalnya cuma 1: WA + Claude AI.\nTanpa iklan. Tanpa endorse.\n\n"Dulu kira jualan online itu ribet, ternyata sesimpel ini ya." — kata dia.\n\nKamu bisa kaya dia juga kak.\nKalau kamu MAU MULAI.` },
+                        { id: 'l20', title: 'HARI 20 — KENAPA HARUS SEKARANG', content: `Kak, mau tanya jujur...\n\nKenapa sampai detik ini belum juga\nmulai jualan digital serius?\n\nA. Takut gagal\nB. Gak ada modal\nC. Gak tau mulai dari mana\nD. Nanti-nanti aja\n\nSemua alasan itu — AKU JUGA PERNAH ALAMI.\n\nTapi tau apa yang aku sadari?\nSetiap hari nunggu =\nkehilangan potensi income harian.\n\nKalau sehari bisa closing 500rb,\n30 hari nunggu = Rp 15.000.000 hilang.\n\nSayang banget kan?` },
+                        { id: 'l21', title: 'HARI 21 — BOCORAN RAHASIA AI', content: `Bocoran rahasia nih kak.\n\nAku sekarang CUMA pake 2 tools:\n1. WhatsApp\n2. Claude AI\n\nItu doang.\n\nTanpa website mahal.\nTanpa tim besar.\nTanpa modal iklan.\n\nBayarannya?\nClaude AI Pro — 500rb/bulan.\n\nReturn-nya?\nPuluhan juta sebulan.\n\nROI-nya GILA.\n\nBesok aku kasih tau gimana caranya 👇` }
+                    ]
+                },
+                {
+                    id: 'm4', title: 'Minggu 4 — LEMPAR UMPAN', desc: 'Soft Selling (Hari 22-27)',
+                    lessons: [
+                        { id: 'l22', title: 'HARI 22 — PENGUMUMAN BESAR', content: `📢 PENGUMUMAN BESAR 📢\n\nSetelah [X TAHUN] pengalaman jualan digital,\naku putusin bongkar SEMUA ilmunya\ndalam 1 kelas online.\n\nNamanya:\n"PEBISNIS.DIGITAL CARA JUALAN KELAS ONLINE\nDI WHATSAPP FULL PAKAI AI TERPINTAR 2026"\n\nIsinya?\nMODUL 1: Persiapan Jualan\nMODUL 2: Strategi Jualan (Mancing Ikan & Petani)\nMODUL 3: Alur Jualan 8 Tahap\n\n+ 8 BONUS PREMIUM 🎁\n\nMinat? Ketik: *MAU*` },
+                        { id: 'l23', title: 'HARI 23 — PEBISNIS.DIGITAL ISI MATERI', content: `Isi SLOT kelas PEBISNIS.DIGITAL KELAS ONLINE:\n\n📘 MODUL 1 - PERSIAPAN JUALAN\nCara nentuin ide produk yang LAKU di Indonesia.\n\n📘 MODUL 2 - STRATEGI JUALAN\nPola Mancing Ikan + Pola Petani.\nPlus strategi custom pake AI.\n\n📘 MODUL 3 - ALUR JUALAN 8 TAHAP\nStep by step dari 0 sampai closing.\nFull dibantu Claude AI.\n\nLanjut info bonusnya?\nKetik: *BONUS*` },
+                        { id: 'l24', title: 'HARI 24 — PEBISNIS.DIGITAL 8 BONUS', content: `8 BONUS PREMIUM yang bakal kamu dapat:\n\n🎁 Bonus 1 — Script Broadcast WA 30 Hari (Rp 197rb)\n🎁 Bonus 2 — Bank 100+ Ide Produk Digital (Rp 127rb)\n🎁 Bonus 3 — Pack 50 Header Status WA (Rp 97rb)\n🎁 Bonus 4 — Cheat Sheet Mancing Ikan (Rp 67rb)\n🎁 Bonus 5 — Kalkulator Harga Produk (Rp 87rb)\n🎁 Bonus 6 — Carousel Pakai Claude AI (Rp 147rb)\n🎁 Bonus 7 — 30 Konten Kalender AI (Rp 167rb)\n🎁 Bonus 8 — Akses Komunitas Premium (Rp 497rb)\n\nTOTAL nilai bonus: Rp 1.386.000\n\nBesok aku kasih HARGA SPESIALnya 👀` },
+                        { id: 'l25', title: 'HARI 25 — TESTIMONI BANJIR', content: `Testimoni alumni 👇\n\n💬 "Baru seminggu terapin, closing 2jt pertama. Kaget banget."\n— [NAMA 1], Bandung\n\n💬 "Pola mancing ikannya juara. Grup WA aku tembus 300 member organik."\n— [NAMA 2], Jakarta\n\n💬 "Paling berasa bonus script broadcast-nya. Gak perlu mikir tiap hari."\n— [NAMA 3], Surabaya\n\n💬 "Claude AI beneran kayak karyawan 24 jam. Kerjaan jadi cepet banget."\n— [NAMA 4], Medan\n\nMau jadi yang selanjutnya?\nKetik: *DAFTAR*` },
+                        { id: 'l26', title: 'HARI 26 — SPILL HARGA SPESIAL', content: `Oke kak, SPILL harga sekarang ya.\n\nNormal price:\n3 MODUL  = Rp 497.000\n8 BONUS  = Rp 1.386.000\n━━━━━━━━━━━━━━━\nTOTAL    = Rp 1.883.000\n\nTapi KHUSUS early bird 48 jam pertama...\nKamu cuma bayar: *Rp [HARGA PROMO]*\n\nHemat lebih dari 85%.\n\nQuota terbatas.\nSiapa cepat dia dapet.\n\nKetik: *DAFTAR* sekarang.` },
+                        { id: 'l27', title: 'HARI 27 — KETERBATASAN KUOTA', content: `Update kuota hari ini 📊\n\nSlot tersedia: 100\nSudah terisi : 67\nTersisa      : 33 slot\n\nJangan sampai kehabisan ya kak.\n\nAku sengaja batesin quota biar bisa fokus\nngajar dan bales pertanyaan semua peserta.\n\nKetik: *DAFTAR* untuk amanin slot.` }
+                    ]
+                },
+                {
+                    id: 'm5', title: 'Fase Closing — TARIK PANCINGAN', desc: 'Hard Selling (Hari 28-30)',
+                    lessons: [
+                        { id: 'l28', title: 'HARI 28 — URGENSI 24 JAM', content: `⚠️ WARNING ⚠️\n\nHari terakhir harga early bird:\n*Rp [HARGA PROMO]*\n\nBesok jam 00.00 harga naik balik ke:\nRp [HARGA NORMAL]\n\nSelisih: Rp [NOMINAL HEMAT]\n\nItu setara [CONTOH: nongkrong sekali + bensin seminggu].\n\nTapi NILAI ILMUNYA?\nBisa bantu kamu cetak puluhan juta.\n\nYakin mau lewatin?\n\nKetik: *DAFTAR SEKARANG*` },
+                        { id: 'l29', title: 'HARI 29 — 12 JAM TERAKHIR', content: `⏰ 12 JAM TERAKHIR ⏰\n\nSetelah ini gak akan ada harga semurah ini LAGI.\n\nFAQ cepat:\nQ: Kelasnya bentuknya apa?\nA: Video + PDF + grup WA alumni. Akses selamanya.\n\nQ: Aku pemula banget boleh?\nA: BOLEH. Modul 1 dari NOL.\n\nQ: Cocok buat yang sibuk?\nA: Cocok. Tinggal copas template, kirim, selesai.\n\nQ: Gimana cara daftar?\nA: Ketik *DAFTAR*, aku kirim link pembayaran.\n\nJangan nyesel besok ya 🙏` },
+                        { id: 'l30', title: 'HARI 30 — LAST CALL', content: `🚨 LAST CALL 🚨\n\nIni pesan TERAKHIR tentang kelas ini.\n\nJam [JAM] nanti,\nharga balik normal.\nBonus-bonusnya ditarik.\nSlot ditutup.\n\nKalau kamu di sini dari HARI 1,\nartinya ada sesuatu di dalam dirimu yang\npengen MULAI JUALAN DIGITAL SERIUS.\n\nDengerin suara itu.\nKasih kesempatan buat dirimu sendiri.\n\nLangkah kecil hari ini =\nperubahan besar di bulan depan.\n\nKetik: *GAS* — aku kirim link pembayaran dalam 3 menit.\n\nSampai ketemu di dalam kelas kak 🤝\n— [NAMA KAMU]` }
+                    ]
+                },
+                {
+                    id: 'm6', title: 'Bonus Ekstra & Tips Penting', desc: 'Amunisi Tambahan Siap Pakai',
+                    lessons: [
+                        { id: 'l31', title: 'TEMPLATE FOLLOW UP', content: `➡️ FOLLOW UP 1 (2 jam setelah tanya harga):\n"Halo kak [NAMA], tadi nanya soal [PRODUK] ya.\nUdah sempet liat detailnya? Ada yang mau ditanyain lagi?"\n\n➡️ FOLLOW UP 2 (1 hari setelah janji transfer):\n"Kak [NAMA], izin nanya nih.\nKemarin kan sempet bilang mau transfer,\nsekarang udah sempet belum? Kalau ada kendala bilang ya, kita bantu."\n\n➡️ FOLLOW UP 3 (3 hari diem):\n"Kak [NAMA], maaf ganggu.\nSlot tinggal [X] aja nih, sayang kalau kelewat.\nMau saya amanin dulu slotnya?"\n\n➡️ FOLLOW UP 4 (closing halus):\n"Oke kak, kalau belum rezekinya gapapa.\nAku tetep share tips gratis di WA ini kok.\nKapan-kapan siap bantu lagi ya 🙏"` },
+                        { id: 'l32', title: 'TIPS PENTING SEBELUM BROADCAST', content: `✅ Simpan kontak audiens minimal 500 orang\n✅ Pake fitur BROADCAST LIST (bukan grup)\n✅ Jangan kirim ke orang yang belum save nomor kamu\n✅ Kirim di jam peak: 07.00 / 12.00 / 19.00\n✅ Jangan lebih dari 2x broadcast per hari\n✅ Selalu ada CALL TO ACTION (CTA) jelas\n✅ Pantau replay & engagement tiap hari\n✅ Pake Claude AI buat variasi kalimat biar gak monoton` },
+                        { id: 'l33', title: 'PROMPT CLAUDE AI UNTUK VARIASI SCRIPT', content: `Copas prompt ini ke Claude AI buat bikin variasi:\n\n━━━━━━━━━━━━━━━━━━\n"Rewrite script broadcast WA berikut ini dengan 3 variasi gaya:\n1. Gaya santai anak muda\n2. Gaya emak-emak ngobrol\n3. Gaya profesional\n\nScript asli:\n[PASTE SCRIPT DARI HARI KE-X DI SINI]\n\nPastikan tetap ada hook di awal dan CTA di akhir."\n━━━━━━━━━━━━━━━━━━\n\nDONE.\nSekarang kamu punya AMUNISI 30 hari broadcast WA.\n\nTinggal EKSEKUSI.\nGaskeun! 🚀` }
+                    ]
+                }
+            ]
+        };
+
+        // --- STATE MANAJEMEN ---
+        let currentView = 'home'; // 'home', 'module', 'lesson'
+        let selectedModule = null;
+        let selectedLesson = null;
+        let completedLessons = {};
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            // Set link WhatsApp
+            document.getElementById('wa-button').href = `https://wa.me/${courseData.whatsapp}?text=Halo%20Teh%20Vini,%20aku%20mau%20tanya%20soal%20materi%20Script%20WA%20nih`;
+            renderHome();
+        }
+
+        // Hitung Progress Belajar
+        function getProgressPercent() {
+            const totalLessons = courseData.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
+            const completedCount = Object.values(completedLessons).filter(Boolean).length;
+            return totalLessons === 0 ? 0 : Math.round((completedCount / totalLessons) * 100);
+        }
+
+        // --- NAVIGASI & RENDER ---
+
+        function goHome() {
+            currentView = 'home';
+            selectedModule = null;
+            selectedLesson = null;
+            window.scrollTo(0, 0);
+            renderHome();
+        }
+
+        function openModule(modId) {
+            selectedModule = courseData.modules.find(m => m.id === modId);
+            currentView = 'module';
+            window.scrollTo(0, 0);
+            renderModule();
+        }
+
+        function openLesson(lessonId) {
+            selectedLesson = selectedModule.lessons.find(l => l.id === lessonId);
+            currentView = 'lesson';
+            window.scrollTo(0, 0);
+            renderLesson();
+        }
+
+        function toggleComplete(lessonId) {
+            completedLessons[lessonId] = !completedLessons[lessonId];
+            renderLesson(); // Re-render untuk ubah tombol
+        }
+
+        // RENDER: Halaman Utama (Daftar Modul)
+        function renderHome() {
+            const progress = getProgressPercent();
+            
+            let modulesHTML = '';
+            courseData.modules.forEach((mod, index) => {
+                modulesHTML += `
+                <button onclick="openModule('${mod.id}')" class="w-full bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-4 flex items-center justify-between hover:bg-yellow-50 stickman-btn text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#FFD700] stickman-border rounded-full flex items-center justify-center font-bold text-lg text-gray-900">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-0.5">${mod.title}</h4>
+                            <p class="text-xs text-gray-600 font-medium">${mod.desc} • ${mod.lessons.length} Materi</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-left" class="w-5 h-5 text-gray-400 rotate-180 stroke-[2] group-hover:text-gray-900 transition-colors"></i>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="pb-24 animate-fade-in">
+                <!-- Header Ala Gojek (Soft Stickman) -->
+                <div class="bg-[#FFD700] text-gray-900 stickman-border border-t-0 border-x-0 pt-8 pb-12 px-5 rounded-b-[2rem] relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Halo, Kak! 👋</h1>
+                            <p class="font-medium text-sm mt-1 opacity-90">Siap jualan hari ini?</p>
+                        </div>
+                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center p-1 stickman-border stickman-shadow-sm overflow-hidden">
+                            <img src="${courseData.image}" alt="Teh Vini" class="w-full h-full object-cover rounded-full" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg=='" />
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm">
+                        <h2 class="font-bold text-lg leading-tight mb-2">${courseData.title}</h2>
+                        <p class="text-sm text-gray-600 mb-3 leading-relaxed">${courseData.subtitle}</p>
+                        <div class="flex items-center gap-1.5 text-xs font-bold bg-yellow-100 text-yellow-800 w-max px-2.5 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            E-Course Spesial
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Utama -->
+                <div class="px-5 -mt-4 relative z-10">
+                    
+                    <!-- Progress Card -->
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-6 flex flex-col gap-3">
+                        <div class="flex justify-between items-center text-sm font-bold text-gray-900">
+                            <span>Progress Belajar Kamu</span>
+                            <span class="text-[#FFD700] drop-shadow-sm">${progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 stickman-border rounded-full h-3 overflow-hidden relative">
+                            <div class="bg-[#FFD700] h-full transition-all duration-500 border-r-[1.5px] border-[#111827]" style="width: ${progress}%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 font-medium italic">"Gak usah buru-buru kak, pelan-pelan aja asal konsisten."</p>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="bg-blue-50 p-4 rounded-2xl stickman-border stickman-shadow-sm mb-8 relative mt-6">
+                        <div class="absolute -top-3.5 -left-2 bg-white stickman-border rounded-full p-1 rotate-[-5deg]">
+                            <i data-lucide="info" class="w-5 h-5 text-blue-600 stroke-[2]"></i>
+                        </div>
+                        <div class="pt-1 pl-2">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">Pengantar Teh Vini</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Halo bestie! Modul ini isinya "daging" semua. Tinggal <span class="bg-[#FFD700] px-1 stickman-border rounded-md text-xs font-bold">Copas</span> aja script-nya, gak usah mikir! Yuk klik modul di bawah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Modul -->
+                    <h3 class="font-bold text-gray-900 mb-4 px-1 text-lg">Daftar Modul</h3>
+                    <div class="flex flex-col mt-2">
+                        ${modulesHTML}
+                    </div>
+                </div>
+            </div>
+            `;
+            
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Modul (Daftar Materi)
+        function renderModule() {
+            let lessonsHTML = '';
+            selectedModule.lessons.forEach(lesson => {
+                const isDone = completedLessons[lesson.id];
+                const bgClass = isDone ? 'bg-yellow-50' : 'bg-white';
+                const iconHTML = isDone 
+                    ? `<i data-lucide="check-circle-2" class="w-6 h-6 text-[#FFD700] stroke-[2] fill-gray-900"></i>` 
+                    : `<i data-lucide="circle" class="w-6 h-6 text-gray-300 stroke-[2]"></i>`;
+                
+                lessonsHTML += `
+                <button onclick="openLesson('${lesson.id}')" class="w-full p-4 rounded-2xl flex items-start gap-4 text-left transition-all mb-3 stickman-border stickman-shadow-sm stickman-btn hover:bg-gray-50 ${bgClass}">
+                    <div class="mt-0.5 shrink-0">
+                        ${iconHTML}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm mb-1 text-gray-900">${lesson.title}</h4>
+                        <p class="text-xs text-gray-500 font-medium line-clamp-2 leading-relaxed">
+                            ${lesson.content.substring(0, 80).replace(/\n/g, ' ')}...
+                        </p>
+                    </div>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="bg-gray-50 min-h-screen pb-24 animate-slide-in">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-4 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="goHome()" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <div class="overflow-hidden">
+                        <h2 class="font-bold text-gray-900 leading-tight text-base truncate">${selectedModule.title}</h2>
+                        <p class="text-xs text-gray-500 truncate">${selectedModule.desc}</p>
+                    </div>
+                </div>
+
+                <!-- List Materi -->
+                <div class="p-5 pt-6">
+                    <div class="flex flex-col">
+                        ${lessonsHTML}
+                    </div>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Materi (Isi Copas)
+        function renderLesson() {
+            const isDone = completedLessons[selectedLesson.id];
+            const btnClass = isDone 
+                ? 'bg-gray-100 text-gray-900' 
+                : 'bg-[#FFD700] text-gray-900';
+            const btnText = isDone ? 'Sudah Selesai' : 'Tandai Selesai';
+            const iconName = isDone ? 'check-circle-2' : 'check';
+
+            const moduleShortTitle = selectedModule.title.split('—')[0].trim();
+
+            const html = `
+            <div class="bg-white min-h-screen pb-32 animate-slide-in relative">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-3 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="openModule('${selectedModule.id}')" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <h2 class="font-bold text-gray-600 text-sm truncate">Materi ${moduleShortTitle}</h2>
+                </div>
+
+                <!-- Konten Materi -->
+                <div class="p-6">
+                    <h1 class="text-xl font-bold text-gray-900 mb-6">
+                        ${selectedLesson.title}
+                    </h1>
+                    
+                    <div class="prose text-sm text-gray-800 leading-relaxed font-medium bg-yellow-50/50 stickman-border p-5 rounded-xl">
+${selectedLesson.content}
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="fixed bottom-0 w-full max-w-[500px] bg-white stickman-border border-b-0 border-x-0 p-4 z-30 flex gap-3">
+                    <button onclick="toggleComplete('${selectedLesson.id}')" class="flex-1 py-3 px-4 rounded-xl font-bold flex justify-center items-center gap-2 stickman-border stickman-shadow-sm stickman-btn ${btnClass}">
+                        <i data-lucide="${iconName}" class="w-5 h-5 stroke-[2.5]"></i>
+                        ${btnText}
+                    </button>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // --- MULAI APLIKASI ---
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/member/auth-guard.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>MATERI UTAMA KELAS PEBISNIS.DIGITAL — RAHASIA MENJADI PEBISNIS DIGITAL DIBANTU AI 2026 by Teh Vini</title>
+<link rel="icon" href="https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     DESAIN: Gojek-style UI/UX + Stickman (hitam premium)
+     + sedikit Neobrutalism (hanya di CTA & bagian penting)
+     ============================================================ */
+  :root {
+    --ink: #1a1a1a;
+    --ink-strong: #0d0d0d;
+    --ink-soft: #5a5a5a;
+    --ink-light: #8a8a8a;
+    --paper: #FFFFFF;
+    --bg: #F6F7FA;
+    --bg-soft: #FAFBFD;
+
+    --yellow: #FFCE3D;        /* aksen brand — kuning cerah tapi nggak silau */
+    --yellow-deep: #F5B800;
+    --yellow-soft: #FFF0B3;
+    --yellow-light: #FFF8D6;
+
+    --line: #E8E9EF;
+    --line-soft: #F0F1F5;
+
+    --shadow-card: 0 1px 2px rgba(20,20,30,0.04), 0 4px 14px rgba(20,20,30,0.05);
+    --shadow-lift: 0 12px 28px rgba(20,20,30,0.10);
+    --shadow-nb: 4px 4px 0 var(--ink);
+    --shadow-nb-sm: 3px 3px 0 var(--ink);
+
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 20px;
+
+    --transition: 0.18s ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 {
+    font-family: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', sans-serif;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.2px;
+    color: var(--ink-strong);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .app {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 100px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.06);
+  }
+
+  /* ============ HEADER (Gojek-style) ============ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--yellow-soft);
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-name { font-size: 14.5px; font-weight: 800; line-height: 1.1; font-family: 'Plus Jakarta Sans',sans-serif; }
+  .brand-sub { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; display: block; }
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    transition: var(--transition);
+  }
+  .icon-btn:active { background: var(--line); }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  /* ============ GREETING ============ */
+  .greeting {
+    padding: 18px 18px 0;
+    background: var(--paper);
+  }
+  .greet-text h1 { font-size: 20px; margin-bottom: 2px; }
+  .greet-text p { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* Hero banner (Gojek-style) */
+  .hero-banner {
+    margin: 16px 18px 0;
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-deep) 100%);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    color: var(--ink-strong);
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: var(--paper);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-title {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.22;
+    margin-bottom: 8px;
+    max-width: 78%;
+    position: relative;
+    z-index: 2;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .hero-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    max-width: 70%;
+    position: relative;
+    z-index: 2;
+    color: #2a2a2a;
+  }
+  .hero-stick {
+    position: absolute;
+    right: 8px; bottom: 0;
+    width: 108px;
+    z-index: 1;
+  }
+
+  /* ============ QUICK ACTIONS ============ */
+  .quick-wrap {
+    background: var(--paper);
+    margin: 14px 18px 0;
+    border-radius: var(--radius);
+    padding: 16px 14px 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .quick-item {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 4px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+  .quick-item:active { background: var(--yellow-light); }
+  .quick-ico {
+    width: 48px; height: 48px;
+    background: var(--yellow-light);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .quick-ico svg { width: 28px; height: 28px; }
+  .quick-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  /* ============ SECTION TITLE ============ */
+  .sec-head {
+    padding: 22px 20px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sec-head h2 {
+    font-size: 17px;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .sec-head .sec-link {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sec-sub {
+    padding: 0 20px 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: -4px;
+  }
+
+  /* ============ PROMO CARD (neobrutalism aksen) ============ */
+  .promo-nb {
+    margin: 2px 18px 0;
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-nb);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: var(--transition);
+  }
+  .promo-nb:active {
+    transform: translate(4px,4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .promo-text { flex: 1; min-width: 0; }
+  .promo-title { font-size: 15px; font-weight: 800; margin-bottom: 3px; font-family: 'Plus Jakarta Sans',sans-serif; }
+  .promo-desc { font-size: 12.5px; line-height: 1.45; color: #2a2a2a; }
+  .promo-stick { width: 56px; flex-shrink: 0; }
+
+  /* ============ MODULE CARDS ============ */
+  .mod-list { padding: 8px 18px 0; }
+  .mod-card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .mod-card:active { transform: scale(0.985); box-shadow: var(--shadow-lift); }
+  .mod-num {
+    width: 48px; height: 48px;
+    background: var(--yellow-soft);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink-strong);
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .mod-card.accent .mod-num { background: var(--yellow); }
+  .mod-body { flex: 1; min-width: 0; padding-right: 6px; }
+  .mod-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    color: var(--ink-strong);
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .mod-desc {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .mod-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mod-tag {
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .mod-tag.yl { background: var(--yellow-soft); color: var(--ink-strong); }
+  .mod-chevron {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--ink-soft);
+  }
+
+  /* ============ INSTRUCTOR ============ */
+  .inst-card {
+    margin: 2px 18px 0;
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+  }
+  .inst-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--yellow-soft);
+    border: 2px solid var(--yellow);
+  }
+  .inst-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .inst-info { flex: 1; min-width: 0; }
+  .inst-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--yellow-deep);
+    background: var(--yellow-soft);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 3px;
+    letter-spacing: 0.3px;
+  }
+  .inst-name { font-size: 15.5px; font-weight: 800; color: var(--ink-strong); font-family: 'Plus Jakarta Sans',sans-serif; }
+  .inst-role { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .wa-btn {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 3px 10px rgba(37,211,102,0.25);
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .wa-btn:active { transform: scale(0.95); }
+  .wa-btn svg { width: 15px; height: 15px; }
+
+  /* ============ SOCIAL CARD ============ */
+  .social-card {
+    margin: 14px 18px 0;
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .social-card-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  .social-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    transition: var(--transition);
+  }
+  .social-btn:active { transform: scale(0.98); }
+  .social-btn svg { width: 22px; height: 22px; color: #fff; flex-shrink: 0; }
+  .social-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .social-lbl { font-size: 11px; font-weight: 700; opacity: 0.85; letter-spacing: 0.3px; }
+  .social-val { font-size: 13.5px; font-weight: 800; font-family: 'Plus Jakarta Sans',sans-serif; }
+  .social-btn.wa { background: #25D366; }
+  .social-btn.ig { background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%); }
+  .social-btn.th { background: #0d0d0d; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    margin-top: 28px;
+    padding: 26px 20px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    line-height: 1.6;
+    border-top: 1px solid var(--line);
+  }
+  .footer-brand {
+    font-weight: 800;
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+
+  /* ============ DETAIL PAGE ============ */
+  .detail { display: none; }
+  .detail.active { display: block; animation: fadeUp 0.22s ease-out; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-top {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--paper);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .back-btn {
+    width: 40px; height: 40px;
+    background: var(--bg);
+    border-radius: 50%;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .back-btn:active { background: var(--yellow-soft); }
+  .back-btn svg { width: 22px; height: 22px; }
+  .detail-top-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .detail-hero {
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-deep) 100%);
+    padding: 22px 20px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .detail-hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 50%;
+  }
+  .dh-badge {
+    display: inline-block;
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 0.3px;
+  }
+  .dh-title {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.22;
+    max-width: 78%;
+    color: var(--ink-strong);
+    position: relative;
+    z-index: 2;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .dh-stick {
+    position: absolute;
+    right: 8px; bottom: -4px;
+    width: 100px;
+    z-index: 1;
+  }
+
+  .content-wrap {
+    padding: 18px 16px 24px;
+    background: var(--bg);
+  }
+
+  .mat-block {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .mat-block h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    color: var(--ink-strong);
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--yellow);
+    display: inline-block;
+  }
+  .mat-block p {
+    font-size: 15px;
+    margin-bottom: 10px;
+    line-height: 1.7;
+    color: #2a2a2a;
+  }
+  .mat-block p strong {
+    background: var(--yellow-light);
+    padding: 0 4px;
+    border-radius: 3px;
+    font-weight: 800;
+    color: var(--ink-strong);
+  }
+  .mat-block ul, .mat-block ol {
+    padding-left: 0;
+    margin: 6px 0 14px;
+    list-style: none;
+  }
+  .mat-block li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    padding: 9px 12px 9px 34px;
+    margin-bottom: 6px;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    position: relative;
+    color: #2a2a2a;
+  }
+  .mat-block li::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 17px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--yellow-deep);
+  }
+  .mat-block li strong {
+    color: var(--ink-strong);
+    font-weight: 800;
+  }
+  .mat-block.yellow-bg {
+    background: var(--yellow-soft);
+  }
+  .mat-block.yellow-bg li { background: var(--paper); }
+
+  /* Neobrutalism callout (penting only) */
+  .nb-callout {
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: var(--shadow-nb-sm);
+    padding: 16px 18px;
+    margin: 14px 0 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+  .nb-callout.dark {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .nb-callout.dark strong { color: var(--yellow); background: transparent; padding: 0; border: 0; }
+
+  /* Quote callout (soft) */
+  .quote-soft {
+    background: var(--yellow-light);
+    border-left: 4px solid var(--yellow-deep);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--ink-strong);
+    line-height: 1.55;
+  }
+
+  /* Step list */
+  .step-list { list-style: none; padding: 0; margin: 8px 0 14px; }
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px !important;
+    background: var(--bg-soft) !important;
+    border-radius: 12px !important;
+    margin-bottom: 8px;
+  }
+  .step-list li::before { display: none !important; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink-strong);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .step-text { flex: 1; font-size: 14.5px; line-height: 1.55; color: #2a2a2a; }
+  .step-text b { color: var(--ink-strong); }
+
+  /* ============ YOUTUBE BOX (neobrutalism aksen) ============ */
+  .yt-box {
+    margin: 14px 0 18px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-nb-sm);
+    transition: var(--transition);
+  }
+  .yt-box:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+  .yt-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    overflow: hidden;
+    cursor: pointer;
+    border-bottom: 2.5px solid var(--ink);
+  }
+  .yt-player::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at center, #2a2a2a 0%, #111 100%);
+  }
+  .yt-player iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .yt-stick-bg {
+    position: absolute;
+    left: 12px; bottom: 10px;
+    width: 54px;
+    opacity: 0.32;
+    z-index: 1;
+  }
+  .yt-play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 68px; height: 48px;
+    background: #D9534F;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.4);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+    transition: var(--transition);
+  }
+  .yt-player:active .yt-play { transform: translate(-50%,-50%) scale(0.95); }
+  .yt-play::after {
+    content: '';
+    width: 0; height: 0;
+    border-left: 16px solid #fff;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 3px;
+  }
+  .yt-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    z-index: 3;
+    letter-spacing: 0.4px;
+  }
+  .yt-badge.dur {
+    left: auto; right: 10px; top: auto; bottom: 10px;
+  }
+  .yt-cap {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .yt-cap-ico {
+    width: 36px; height: 26px;
+    background: #FF0000;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .yt-cap-ico::after {
+    content: '';
+    width: 0; height: 0;
+    border-left: 9px solid #fff;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    margin-left: 2px;
+  }
+  .yt-cap-text { flex: 1; min-width: 0; }
+  .yt-cap-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    color: var(--ink-strong);
+    line-height: 1.25;
+  }
+  .yt-cap-sub {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* Next CTA (neobrutalism aksen) */
+  .next-cta {
+    margin: 18px 0 4px;
+    background: #16A34A;
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-nb-sm);
+    transition: var(--transition);
+  }
+  .next-cta:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+  .next-cta-text { flex: 1; min-width: 0; }
+  .next-cta-lbl { font-size: 11.5px; color: var(--yellow); font-weight: 800; letter-spacing: 0.3px; }
+  .next-cta-title { font-size: 15px; font-weight: 800; font-family: 'Plus Jakarta Sans',sans-serif; margin-top: 2px; }
+  .next-cta-arrow {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+  }
+
+  /* Shout block */
+  .shout {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin: 16px 0;
+    text-align: center;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-nb-sm);
+  }
+  .shout h3 {
+    color: var(--yellow);
+    font-size: 17px;
+    font-family: 'Plus Jakarta Sans',sans-serif;
+    margin-bottom: 8px;
+  }
+  .shout p { font-size: 15px; line-height: 1.55; color: #f0f0f0; font-weight: 700; margin-bottom: 4px; }
+
+  /* ============ BOTTOM NAV ============ */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+    z-index: 100;
+    padding: 9px 0 calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+  }
+  .nav-item {
+    flex: 1;
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    padding: 6px 0;
+    transition: var(--transition);
+    font-family: 'Plus Jakarta Sans',sans-serif;
+  }
+  .nav-item svg { width: 24px; height: 24px; }
+  .nav-item.active { color: var(--ink-strong); }
+  .nav-item.active svg { color: var(--yellow-deep); }
+
+  /* ============ FAB ============ */
+  .fab-wa {
+    position: fixed;
+    bottom: 94px;
+    right: calc(50% - 250px + 16px);
+    background: #25D366;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 90;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(37,211,102,0.35);
+    transition: var(--transition);
+  }
+  .fab-wa:active { transform: scale(0.92); }
+  .fab-wa svg { width: 28px; height: 28px; color: #fff; }
+  @media (max-width: 500px) { .fab-wa { right: 16px; } }
+
+  .hidden { display: none !important; }
+
+  /* ============ MATERI UPDATE — IMG, YT PORTRAIT, SUBSECTION ============ */
+  .materi-img-wrap {
+    margin: 14px 0 18px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-nb-sm);
+    background: var(--paper);
+  }
+  .materi-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* YouTube portrait 9:16 */
+  .yt-box.portrait {
+    max-width: 320px;
+    margin: 16px auto 22px;
+  }
+  .yt-player.portrait {
+    aspect-ratio: 9 / 16;
+  }
+
+  .yt-cap-pre {
+    margin: 14px 0 6px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink-strong);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .mat-subtitle {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink-strong);
+    margin: 4px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--yellow);
+  }
+  .mat-section-title {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink-strong);
+    margin: 18px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--yellow-deep);
+  }
+
+  .sep-line {
+    height: 1px;
+    background: var(--line);
+    margin: 22px 0;
+    position: relative;
+  }
+  .sep-line::after {
+    content: '◆';
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg);
+    padding: 0 10px;
+    color: var(--yellow-deep);
+    font-size: 12px;
+  }
+
+  .module-block {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed var(--line);
+  }
+  .module-block:last-child {
+    border-bottom: none;
+  }
+  .mat-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink-strong);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 5px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    margin-bottom: 12px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+
+  /* ============ TAB PANES ============ */
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .beranda-block {
+    padding: 0;
+  }
+  .beranda-header {
+    margin: 8px 18px 14px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, var(--yellow-soft) 0%, var(--yellow-light) 100%);
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: var(--shadow-nb-sm);
+  }
+  .beranda-badge {
+    display: inline-block;
+    background: var(--ink-strong);
+    color: var(--yellow);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .beranda-headline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-strong);
+    line-height: 1.25;
+  }
+  .inline-content {
+    padding: 0 18px;
+  }
+
+  .nav-item.active svg { color: var(--yellow-deep); }
+
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="stick-wave" viewBox="0 0 60 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="14" r="8" fill="#fff"/>
+        <circle cx="27" cy="13" r="1.1" fill="#1a1a1a" stroke="none"/>
+        <circle cx="33" cy="13" r="1.1" fill="#1a1a1a" stroke="none"/>
+        <path d="M27 17 Q30 19 33 17"/>
+        <line x1="30" y1="22" x2="30" y2="50"/>
+        <path d="M30 28 L18 22"/>
+        <path d="M30 30 L46 18"/>
+        <path d="M46 18 L49 14 M46 18 L50 20 M46 18 L43 14"/>
+        <line x1="30" y1="50" x2="22" y2="72"/>
+        <line x1="30" y1="50" x2="38" y2="72"/>
+      </g>
+    </symbol>
+    <symbol id="stick-think" viewBox="0 0 60 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="16" r="9" fill="#fff"/>
+        <circle cx="27" cy="15" r="1.1" fill="#1a1a1a" stroke="none"/>
+        <circle cx="33" cy="15" r="1.1" fill="#1a1a1a" stroke="none"/>
+        <path d="M27 19 Q30 20 33 19"/>
+        <circle cx="42" cy="10" r="3" fill="#FFCE3D"/>
+        <circle cx="48" cy="5" r="1.8" fill="#FFCE3D"/>
+        <line x1="30" y1="25" x2="30" y2="52"/>
+        <path d="M30 32 L42 26"/>
+        <path d="M30 32 L22 40 L26 42"/>
+        <line x1="30" y1="52" x2="22" y2="74"/>
+        <line x1="30" y1="52" x2="38" y2="74"/>
+      </g>
+    </symbol>
+    <symbol id="stick-fish" viewBox="0 0 70 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="22" cy="16" r="7" fill="#fff"/>
+        <circle cx="20" cy="15" r="0.9" fill="#1a1a1a" stroke="none"/>
+        <circle cx="24" cy="15" r="0.9" fill="#1a1a1a" stroke="none"/>
+        <path d="M20 18 Q22 19 24 18"/>
+        <line x1="22" y1="23" x2="22" y2="50"/>
+        <path d="M22 30 L38 26 L55 10"/>
+        <path d="M55 10 L60 52"/>
+        <line x1="22" y1="50" x2="16" y2="72"/>
+        <line x1="22" y1="50" x2="30" y2="72"/>
+        <path d="M60 52 Q58 58 55 60 Q50 62 48 58"/>
+      </g>
+    </symbol>
+    <symbol id="stick-phone" viewBox="0 0 60 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="14" r="8" fill="#fff"/>
+        <circle cx="28" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <circle cx="32" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <path d="M27 17 Q30 19 33 17"/>
+        <line x1="30" y1="22" x2="30" y2="50"/>
+        <path d="M30 30 L22 36"/>
+        <path d="M30 30 L38 36"/>
+        <rect x="22" y="34" width="10" height="16" rx="2" fill="#FFCE3D" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="24" y="36" width="6" height="9" fill="#fff" stroke="none"/>
+        <line x1="30" y1="50" x2="24" y2="72"/>
+        <line x1="30" y1="50" x2="36" y2="72"/>
+      </g>
+    </symbol>
+    <symbol id="stick-thumbs" viewBox="0 0 60 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="14" r="8" fill="#fff"/>
+        <circle cx="28" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <circle cx="32" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <path d="M26 18 Q30 21 34 18"/>
+        <line x1="30" y1="22" x2="30" y2="50"/>
+        <path d="M30 30 L20 24 L20 14 L23 14 L23 18 L26 18"/>
+        <path d="M30 30 L40 38"/>
+        <line x1="30" y1="50" x2="24" y2="72"/>
+        <line x1="30" y1="50" x2="36" y2="72"/>
+      </g>
+    </symbol>
+    <symbol id="stick-watch" viewBox="0 0 60 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="14" r="8" fill="#fff"/>
+        <circle cx="28" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <circle cx="32" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <path d="M27 17 Q30 19 33 17"/>
+        <line x1="30" y1="22" x2="30" y2="50"/>
+        <rect x="8" y="30" width="18" height="12" rx="2" fill="#FFCE3D" stroke="#1a1a1a" stroke-width="2"/>
+        <polygon points="15,34 15,40 20,37" fill="#1a1a1a" stroke="none"/>
+        <path d="M30 34 L26 34"/>
+        <path d="M30 34 L40 40"/>
+        <line x1="30" y1="50" x2="24" y2="72"/>
+        <line x1="30" y1="50" x2="36" y2="72"/>
+      </g>
+    </symbol>
+    <symbol id="stick-laptop" viewBox="0 0 70 80">
+      <g fill="none" stroke="#1a1a1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="35" cy="14" r="8" fill="#fff"/>
+        <circle cx="33" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <circle cx="37" cy="13" r="1" fill="#1a1a1a" stroke="none"/>
+        <path d="M32 17 Q35 19 38 17"/>
+        <line x1="35" y1="22" x2="35" y2="44"/>
+        <rect x="18" y="40" width="34" height="18" rx="2" fill="#FFCE3D" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="22" y="44" width="26" height="10" fill="#fff" stroke="#1a1a1a" stroke-width="1.2"/>
+        <path d="M35 40 L28 36 L35 30"/>
+        <path d="M35 40 L42 36 L35 30"/>
+        <line x1="16" y1="58" x2="54" y2="58"/>
+        <line x1="35" y1="58" x2="30" y2="72"/>
+        <line x1="35" y1="58" x2="40" y2="72"/>
+      </g>
+    </symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24">
+      <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5 Q4 3 6 3 L18 3 Q20 3 20 5 L20 20 L6 20 Q4 20 4 18 Z"/>
+        <line x1="8" y1="8" x2="16" y2="8"/>
+        <line x1="8" y1="12" x2="14" y2="12"/>
+      </g>
+    </symbol>
+    <symbol id="ico-video" viewBox="0 0 24 24">
+      <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="6" width="14" height="12" rx="2"/>
+        <path d="M16.5 10 L21 7 L21 17 L16.5 14 Z"/>
+      </g>
+    </symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 5 Q3 3 5 3 L19 3 Q21 3 21 5 L21 15 Q21 17 19 17 L8 17 L4 21 L4 17 Q3 17 3 15 Z"/>
+      </g>
+    </symbol>
+    <symbol id="ico-gift" viewBox="0 0 24 24">
+      <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="10" width="18" height="11" rx="1"/>
+        <line x1="12" y1="10" x2="12" y2="21"/>
+        <path d="M8 7 Q8 4 10 4 Q12 5 12 8 Q12 5 14 4 Q16 4 16 7"/>
+        <line x1="3" y1="14" x2="21" y2="14"/>
+      </g>
+    </symbol>
+    <symbol id="ico-home" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11 L12 4 L20 11 L20 20 L14 20 L14 14 L10 14 L10 20 L4 20 Z"/>
+      </g>
+    </symbol>
+    <symbol id="ico-modul" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2"/>
+        <line x1="4" y1="10" x2="20" y2="10"/>
+        <line x1="10" y1="10" x2="10" y2="20"/>
+      </g>
+    </symbol>
+    <symbol id="ico-bonus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12,3 15,9 21,10 16.5,14 18,20 12,17 6,20 7.5,14 3,10 9,9"/>
+      </g>
+    </symbol>
+    <symbol id="ico-wa" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="6" y1="12" x2="18" y2="12"/>
+        <polyline points="13,7 18,12 13,17"/>
+      </g>
+    </symbol>
+    <symbol id="ico-back" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="12" x2="6" y2="12"/>
+        <polyline points="11,7 6,12 11,17"/>
+      </g>
+    </symbol>
+    <symbol id="ico-bell" viewBox="0 0 24 24">
+      <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8 Q6 4 12 4 Q18 4 18 8 L18 14 L20 18 L4 18 L6 14 Z"/>
+        <path d="M10 20 Q12 22 14 20"/>
+      </g>
+    </symbol>
+    <symbol id="ico-ig" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="ico-th" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21c-5 0-8-3.2-8-9s3-9 8-9c3.5 0 6 1.7 7 4.5"/>
+        <path d="M9 13.5c0-2.2 1.6-3.7 4-3.7 3 0 4.5 1.8 4.5 4.3 0 2.8-2 4.4-5 4.4-2.5 0-4-1-4.5-2.8"/>
+        <path d="M13.5 9.8c3 0 4.5 1.5 4.5 4.3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- ============ HOME ============ -->
+  <div id="home">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png" alt="Teh Vini" />
+        </div>
+        <div>
+          <div class="brand-name">MATERI UTAMA KELAS PEBISNIS.DIGITAL</div>
+          <small class="brand-sub">Rahasia Jualan Digital · WA + AI 2026 · by Teh Vini</small>
+        </div>
+      </div>
+      <button class="icon-btn" aria-label="Notifikasi">
+        <svg><use href="#ico-bell"/></svg>
+      </button>
+    </div>
+
+    <div class="greeting">
+      <div class="greet-text">
+        <h1>Hai, Kak! 👋</h1>
+        <p>Siap bongkar rahasia jualan hari ini?</p>
+      </div>
+    </div>
+
+    <div class="hero-banner">
+      <span class="hero-tag">EDISI 2026</span>
+      <div class="hero-title">PEBISNIS.DIGITAL — Rahasia Jualan Produk Digital</div>
+      <div class="hero-desc">Full pakai WhatsApp + AI Terpintar. Panduan santai buat pemula yang mau cuan dari HP.</div>
+      <svg class="hero-stick"><use href="#stick-phone"/></svg>
+    </div>
+
+
+    <!-- TAB: BERANDA (default) -->
+    <div id="tab-beranda" class="tab-pane active">
+      <div class="beranda-block">
+      <div class="content-wrap inline-content">
+        <div class="mat-block"><div class="nb-callout"><strong>WAJIB BACA INI SAMPAI TUNTAS !!</strong></div><div class="materi-img-wrap"><img src="modulkatapengantar.webp" alt="" class="materi-img" loading="lazy"></div><p>Coba lihat mindmap ini ya&hellip;</p><p>Masalah kebanyakan orang sebenarnya bukan kurang ilmu. </p><p>Ilmunya udah banyak. <br>Kelas udah beli banyak. <br>Tapi prakteknya sedikit.</p><p>Banyak juga yang baru jualan sekali, <br>belum ada yang beli, langsung merasa gagal. <br>Padahal proses itu memang perlu waktu.</p><p>Terus ada yang kelihatannya sibuk banget. <br>Ganti logo, ganti nama brand, scroll TikTok terus&hellip; <br>tapi jualannya belum jalan juga.</p><p>Nah inti dari mindmap ini sederhana:<br>orang itu bukan butuh teori tambahan terus-terusan. <br>Orang butuh dituntun supaya mulai praktek.</p><p>Makanya fokusnya pakai alat simpel aja:</p><ul><li>WhatsApp buat jualan</li><li>Claude AI buat bantu kerja lebih cepat.</li></ul><p>Dan kalau mau hasil berubah, urutannya jangan kebalik:<br>praktek dulu,<br>amati,<br>tiru,<br>baru modifikasi.</p><p>Karena kalau cuma jadi penonton terus, <br>3 bulan lagi hidupnya kemungkinan masih sama.&rdquo;</p></div>
+        <div class="next-cta" onclick="switchTab('modul')">
+          <div class="next-cta-text">
+            <div class="next-cta-lbl">YUK LANJUT KE</div>
+            <div class="next-cta-title">DAFTAR 9 MODUL</div>
+          </div>
+          <div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- TAB: MODUL -->
+    <div id="tab-modul" class="tab-pane">
+      <div class="sec-head">
+        <h2>Daftar Modul</h2>
+        <span class="sec-link">9 Modul + 4 Bonus</span>
+      </div>
+      <div class="sec-sub">Pilih modul yang mau dipelajari, Kak.</div>
+
+      <div class="mod-list">
+      <div class="mod-card" onclick="openModule(2)">
+        <div class="mod-num">1</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 1 : Persiapan Alat & Bahan</div>
+          <div class="mod-desc">WhatsApp Bisnis, Claude AI, Netlify — 3 alat utama buat mulai jualan.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(3)">
+        <div class="mod-num">2</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 2 : Ide Membuat Produk Digital</div>
+          <div class="mod-desc">Susun ilmu/pengalaman jadi produk yang siap dijual step-by-step.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(4)">
+        <div class="mod-num">3</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 3 : Bikin Nama Produk + Deskripsi</div>
+          <div class="mod-desc">Pakai Claude AI untuk bikin nama, deskripsi, target market, harga.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(5)">
+        <div class="mod-num">4</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 4 : Ubah Materi Jadi Web LMS</div>
+          <div class="mod-desc">Bikin website kelas tanpa coding, dibantu Claude AI lalu upload Netlify.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(6)">
+        <div class="mod-num">5</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 5 : Membuat Landing Page</div>
+          <div class="mod-desc">Halaman penjualan profesional pakai AI, langsung CTA ke WhatsApp.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(7)">
+        <div class="mod-num">6</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 6 : Buat Kolam Aset Grup WA</div>
+          <div class="mod-desc">Bikin grup WhatsApp dulu, isi calon pembeli sesuai niche.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(8)">
+        <div class="mod-num">7</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 7 : Cara Ajak Ke Kolam Dibantu AI</div>
+          <div class="mod-desc">Lead magnet, broadcast, status WA — semua dibantu AI.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(9)">
+        <div class="mod-num">8</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 8 : Cara Ngasih Makan Di Kolam</div>
+          <div class="mod-desc">Konten edukasi di grup WA biar member nyaman & percaya.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card" onclick="openModule(10)">
+        <div class="mod-num">9</div>
+        <div class="mod-body">
+          <div class="mod-title">Modul 9 : Mulai Mancing Ikan Di Kolam</div>
+          <div class="mod-desc">Strategi jualan di grup: angle, struktur penawaran, trigger beli.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Modul</span>
+            <span class="mod-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      </div>
+    </div>
+
+    <!-- TAB: BONUS -->
+    <div id="tab-bonus" class="tab-pane">
+      <div class="sec-head">
+        <h2>Bonus Tips &amp; Trik</h2>
+        <span class="sec-link">4 Tips</span>
+      </div>
+      <div class="sec-sub">Dibantu AI terpintar biar kerja lebih ringan.</div>
+
+      <div class="mod-list">
+      <div class="mod-card accent" onclick="openModule(11)">
+        <div class="mod-num">★</div>
+        <div class="mod-body">
+          <div class="mod-title">Tips 1 : Cara Melayani Pendaftaran Biar GERCEP</div>
+          <div class="mod-desc">Quick Reply WA + AI biar respon cepat tanpa burnout admin.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Bonus</span>
+            <span class="mod-tag">Dibantu AI</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card accent" onclick="openModule(12)">
+        <div class="mod-num">★</div>
+        <div class="mod-body">
+          <div class="mod-title">Tips 2 : Jawab Pertanyaan Berulang Pakai AI</div>
+          <div class="mod-desc">Capek jawab harga/cara daftar terus? AI bisa jadi asisten chat.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Bonus</span>
+            <span class="mod-tag">Dibantu AI</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card accent" onclick="openModule(13)">
+        <div class="mod-num">★</div>
+        <div class="mod-body">
+          <div class="mod-title">Tips 3 : Ubah Penolakan Jadi Transfer</div>
+          <div class="mod-desc">Jangan emosi waktu ditolak. AI bantu jawab halus & nyaman.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Bonus</span>
+            <span class="mod-tag">Dibantu AI</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      <div class="mod-card accent" onclick="openModule(14)">
+        <div class="mod-num">★</div>
+        <div class="mod-body">
+          <div class="mod-title">Tips 4 : Cara Follow Up Biar Segera TF</div>
+          <div class="mod-desc">Reminder yang gak maksa, bikin calon pembeli adem & TF.</div>
+          <div class="mod-meta">
+            <span class="mod-tag yl">Bonus</span>
+            <span class="mod-tag">Dibantu AI</span>
+          </div>
+        </div>
+        <div class="mod-chevron"><svg width="16" height="16"><use href="#ico-arrow"/></svg></div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="detail" class="detail"></div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" data-tab="beranda" onclick="switchTab('beranda')">
+      <svg><use href="#ico-home"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-item" data-tab="modul" onclick="switchTab('modul')">
+      <svg><use href="#ico-modul"/></svg>
+      <span>Modul</span>
+    </button>
+    <button class="nav-item" data-tab="bonus" onclick="switchTab('bonus')">
+      <svg><use href="#ico-bonus"/></svg>
+      <span>Bonus</span>
+    </button>
+    <button class="nav-item" onclick="window.open('https://wa.me/6281237523626','_blank')">
+      <svg><use href="#ico-chat"/></svg>
+      <span>Kontak</span>
+    </button>
+  </div>
+
+  <a class="fab-wa" href="https://wa.me/6281237523626" target="_blank" aria-label="WhatsApp Teh Vini">
+    <svg><use href="#ico-wa"/></svg>
+  </a>
+
+</div>
+
+<script>
+  function ytBox(title, subtitle, videoId) {
+    const id = videoId || '';
+    return `<div class="yt-box">
+      <div class="yt-player" data-video-id="${id}" onclick="playVideo(this)">
+        <span class="yt-badge">▶ YouTube</span>
+        <svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+        <div class="yt-play" aria-label="Play"></div>
+        <span class="yt-badge dur">HD</span>
+      </div>
+      <div class="yt-cap">
+        <div class="yt-cap-ico"></div>
+        <div class="yt-cap-text">
+          <div class="yt-cap-title">${title}</div>
+          <div class="yt-cap-sub">${subtitle || 'Video Tutorial oleh Teh Vini'}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+  function playVideo(el) {
+    const id = el.getAttribute('data-video-id');
+    if (!id) {
+      alert('Video tutorial akan segera hadir 💛\nTeh Vini lagi rekam dulu, ya Kak!');
+      return;
+    }
+    el.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope" allowfullscreen></iframe>`;
+  }
+
+  // ============ MODULES — 14 SECTIONS ============
+  const modules = {
+    1: {
+      badge: 'KATA PENGANTAR',
+      title: `KATA PENGANTAR — WAJIB BACA INI SAMPAI TUNTAS!`,
+      stick: 'stick-wave',
+      content: () => `<div class="mat-block"><div class="nb-callout"><strong>WAJIB BACA INI SAMPAI TUNTAS !!</strong></div><div class="materi-img-wrap"><img src="modulkatapengantar.webp" alt="" class="materi-img" loading="lazy"></div><p>Coba lihat mindmap ini ya&hellip;</p><p>Masalah kebanyakan orang sebenarnya bukan kurang ilmu. </p><p>Ilmunya udah banyak. <br>Kelas udah beli banyak. <br>Tapi prakteknya sedikit.</p><p>Banyak juga yang baru jualan sekali, <br>belum ada yang beli, langsung merasa gagal. <br>Padahal proses itu memang perlu waktu.</p><p>Terus ada yang kelihatannya sibuk banget. <br>Ganti logo, ganti nama brand, scroll TikTok terus&hellip; <br>tapi jualannya belum jalan juga.</p><p>Nah inti dari mindmap ini sederhana:<br>orang itu bukan butuh teori tambahan terus-terusan. <br>Orang butuh dituntun supaya mulai praktek.</p><p>Makanya fokusnya pakai alat simpel aja:</p><ul><li>WhatsApp buat jualan</li><li>Claude AI buat bantu kerja lebih cepat.</li></ul><p>Dan kalau mau hasil berubah, urutannya jangan kebalik:<br>praktek dulu,<br>amati,<br>tiru,<br>baru modifikasi.</p><p>Karena kalau cuma jadi penonton terus, <br>3 bulan lagi hidupnya kemungkinan masih sama.&rdquo;</p></div><div class="next-cta" onclick="openModule(2)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 1 — Persiapan Alat & Bahan</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    2: {
+      badge: 'MODUL 1',
+      title: `Modul 1 : Persiapan Alat & Bahan`,
+      stick: 'stick-laptop',
+      content: () => `<div class="mat-block"><h3 class="mat-section-title">MODUL 1: PERSIAPAN ALAT DAN BAHAN</h3><div class="materi-img-wrap"><img src="modul1.webp" alt="" class="materi-img" loading="lazy"></div><p>Di materi ini, <br>intinya kita cuma perlu menyiapkan 3 alat utama dulu <br>sebelum mulai jualan produk digital.</p><p>Yang pertama, WhatsApp Bisnis.<br>Ini dipakai buat komunikasi <br>dan closing dengan lebih profesional.</p><p>Yang kedua, Claude AI.<br> AI ini dipakai buat bantu bikin tulisan, cari ide, <br>sampai bikin landing page, <br>bahkan kalau belum bisa coding pun tetap bisa jalan.</p><p>Yang ketiga, Netlify.<br>Ini tempat untuk upload website <br>supaya berubah jadi link online yang bisa dibagikan ke orang lain.</p><p>Jadi sebenarnya tools-nya sederhana banget.<br>Sekarang jualan digital itu bukan soal siapa paling jago coding, <br>tapi siapa yang mau belajar memakai alat yang sudah ada.</p><div class="yt-cap-pre">Selengapnya Pelajari Video Modul 1</div><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="IDXAc3uX0Vk" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(3)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 2 — Ide Membuat Produk Digital</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    3: {
+      badge: 'MODUL 2',
+      title: `Modul 2 : Ide Membuat Produk Digital`,
+      stick: 'stick-think',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Ide Membuat Produk Digital</h2><div class="materi-img-wrap"><img src="modul2.webp" alt="" class="materi-img" loading="lazy"></div><p>Di materi ini, <br>kita belajar bagaimana cara menyusun ilmu atau pengalaman <br>menjadi produk digital yang bisa dijual.</p><p>Intinya sederhana:<br>apa yang kita pahami, <br>kita pecah jadi beberapa langkah kecil <br>supaya orang lain mudah mengikuti.</p><p>Setiap tahap dijelaskan step by step <br>dan direkam dalam bentuk video <br>supaya pembeli tidak bingung.</p><p>Format paling aman biasanya:<br>modul &rarr; penjelasan &rarr; video tutorial.</p><p>Dan yang paling penting:<br>lebih bagus memakai pengalaman asli sendiri dibanding hanya copas hasil AI.</p><p>AI boleh membantu mempercepat kerja, <br>tapi pengalaman pribadi itulah yang membuat materi <br>terasa lebih bernilai dan lebih dipercaya pembeli.</p><p>Nanti semua materi itu bisa diubah menjadi LMS atau kursus online <br>supaya tampil lebih profesional dan siap dijual.</p><div class="yt-cap-pre">Selengkapnya Pelajari Video Modul 2</div><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="b6XVyTx4YGo" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(4)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 3 — Bikin Nama Produk + Deskripsi</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    4: {
+      badge: 'MODUL 3',
+      title: `Modul 3 : Bikin Nama Produk + Deskripsi`,
+      stick: 'stick-think',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Bikin Nama Produk + Deskripsinya Dibantu AI</h2><div class="materi-img-wrap"><img src="modul3.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini, <br>kita belajar bagaimana cara membuat nama produk digital <br>yang lebih menarik dan lebih menjual.</p><p>Setelah materi selesai disusun,<br>jangan langsung dijual mentah-mentah.</p><p>Kasih nama yang jelas, unik, dan bikin orang penasaran.</p><p>Kalau bingung cari nama produknya, <br>gunakan Claude AI untuk bantu membuat:</p><ul><li>nama produk</li><li>deskripsi</li><li>target market</li><li>strategi harga</li><li>bahkan alur jualannya di WhatsApp.</li></ul><p>Tapi ingat, AI itu cuma alat bantu.<br> Isi materinya tetap harus berasal dari pengalaman atau pemahaman kita sendiri supaya terasa lebih bernilai.</p><p>Dan format materi yang paling aman tetap sama:<br>MODUL &rarr; PENJELASAN TEKS &rarr; VIDEO TUTORIAL.</p><p>Jadi tujuan modul ini sebenarnya bukan cuma bikin nama produk, tapi membuat produk digital kita terlihat lebih profesional, lebih jelas, dan lebih siap dijual.</p><div class="yt-cap-pre">Selengkapnya Pelajari Video Modul 3</div><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="zVMtDfYTodU" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(5)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 4 — Ubah Materi Jadi Web LMS</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    5: {
+      badge: 'MODUL 4',
+      title: `Modul 4 : Ubah Materi Jadi Web LMS`,
+      stick: 'stick-laptop',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Ubah Materi menjadi web LMS</h2><div class="materi-img-wrap"><img src="modul4.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini, <br>kita mulai mengubah materi yang sudah dibuat <br>menjadi website LMS menggunakan AI.</p><p>Jadi sekarang materi tidak lagi berantakan di chat atau folder, <br>tapi berubah jadi tempat belajar yang lebih profesional <br>dan enak diakses pembeli.</p><p>Menariknya, <br>semua ini bisa dibuat tanpa harus jago coding <br>dan tanpa harus paham IT.</p><p>Caranya sederhana:</p><p>kita cukup minta Claude AI membuatkan tampilan LMS sesuai keinginan kita.</p><p>Mulai dari:</p><ul><li>warna website</li><li>desain tampilan</li><li>isi materi</li><li>tombol WhatsApp</li><li>sampai struktur modulnya</li></ul><p>Semua bisa diarahkan hanya lewat chat.</p><p>Setelah LMS selesai dibuat oleh AI, file website-nya tinggal:</p><ul><li>download</li><li>upload ke Netlify</li></ul><p>lalu website langsung online dan bisa dibuka siapa saja.</p><p>Jadi inti modul ini adalah:</p><p>AI membantu kita membuat website kelas sendiri dengan cara yang jauh lebih mudah, murah, dan cepat.</p><div class="yt-cap-pre">Selengkapnya Pelajari Video Modul 4</div><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="siqgfXbbgBQ" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(6)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 5 — Membuat Landing Page</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    6: {
+      badge: 'MODUL 5',
+      title: `Modul 5 : Membuat Landing Page`,
+      stick: 'stick-phone',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Membuat LANDINGPAGE</h2><div class="materi-img-wrap"><img src="modul5.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini, <br>kita belajar membuat landing page <br>atau halaman penjualan menggunakan AI.</p><p>Kalau LMS itu tempat belajar materinya, <br>maka landing page ini tugasnya membuat orang tertarik dan akhirnya klik daftar.</p><p>Caranya cukup simpel:<br>kita tinggal kasih perintah ke Claude AI tentang landing page yang kita inginkan.</p><p>Misalnya:</p><ul><li>desainnya seperti aplikasi Gojek</li><li>warna ungu</li><li>tampilannya simpel</li><li>CTA diarahkan ke WhatsApp</li></ul><p>Lalu AI akan langsung membuatkan file landing page-nya secara otomatis.</p><p>Setelah selesai:</p><ul><li>file landing page di-download</li><li>disatukan dengan file LMS</li><li>lalu di-upload ke Netlify</li></ul><p>Hasil akhirnya kita punya:</p><ul><li>halaman penjualan</li><li>tombol WhatsApp</li><li>website materi LMS</li></ul><p>Semua sudah online dan siap dijual.</p><p>Jadi inti modul ini sebenarnya:<br>AI membantu kita membuat sistem jualan digital yang terlihat profesional tanpa harus jago coding atau bikin website manual.</p><div class="yt-cap-pre">Selengkapnya Pelajari Video Modul 5</div><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="vedWj-QCsC8" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(7)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 6 — Buat Kolam Aset Grup WA</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    7: {
+      badge: 'MODUL 6',
+      title: `Modul 6 : Buat Kolam Aset Grup WA`,
+      stick: 'stick-fish',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Buat Kola Aset GRUP WA</h2><div class="materi-img-wrap"><img src="modul6.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini, <br>kita mulai belajar strategi jualan menggunakan konsep &lsquo;mancing ikan&rsquo;.</p><p>Intinya:<br>jangan langsung jualan kalau belum punya kolam dan belum punya isi.</p><p>Urutannya harus benar:</p><ol><li>buat kolam</li><li>masukin ikan</li><li>kasih makan</li><li>baru mulai mancing</li></ol><p>Kolam di sini artinya grup WhatsApp.</p><p>Jadi sebelum jualan, <br>kita bikin dulu grup WA yang isinya calon pembeli dengan niche yang sesuai.</p><p>Lalu grup itu jangan langsung diisi promosi terus.<br> Kasih dulu konten yang bermanfaat:</p><ul><li>tips</li><li>edukasi</li><li>tutorial</li><li>inspirasi</li><li>hasil member</li></ul><p>Tujuannya supaya orang nyaman, percaya, dan betah di grup.</p><p>Baru setelah hubungan dan trust mulai terbentuk, <br>kita arahkan mereka ke landing page atau penawaran produk.</p><p>Karena kalau langsung jualan di kolam kosong, ya wajar nggak ada yang beli.</p><p>Selengkapnya Pelajari Video Modul 6</p><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="zQG_wkfzWUg" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(8)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 7 — Cara Ajak Ke Kolam Dibantu AI</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    8: {
+      badge: 'MODUL 7',
+      title: `Modul 7 : Cara Ajak Ke Kolam Dibantu AI`,
+      stick: 'stick-phone',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Cara Ajak Ke Kolam Dibantu AI</h2><div class="materi-img-wrap"><img src="modul7.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini, kita belajar bagaimana cara mengajak calon pembeli masuk ke grup WhatsApp menggunakan bantuan AI.</p><p>Jadi setelah kolamnya jadi, tugas berikutnya adalah mendatangkan ikan ke kolam.</p><p>Caranya bukan langsung hard selling, tapi pakai pendekatan yang lebih natural:</p><ul><li>kasih umpan</li><li>kasih manfaat</li><li>baru ajak masuk grup</li></ul><p>AI membantu membuat:</p><ul><li>ide status WhatsApp</li><li>broadcast chat</li><li>lead magnet</li><li>kata-kata ajakan</li><li>bahkan strategi kontennya</li></ul><p>Sumber calon membernya bisa dari:</p><ul><li>TikTok</li><li>status WhatsApp</li><li>Facebook</li><li>komunitas</li><li>teman sendiri</li></ul><p>Lalu setelah mereka masuk grup, jangan langsung jualan terus.<br> Isi grup dengan:</p><ul><li>edukasi</li><li>inspirasi</li><li>sharing</li><li>tips</li><li>diskusi</li></ul><p>Tujuannya supaya mereka nyaman, percaya, dan merasa grup itu bermanfaat.</p><p>Baru setelah trust terbentuk, kita mulai soft selling dan arahkan ke landing page atau produk kita</p><p>Selengkapnya Pelajari Video Modul 7</p><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="MsTqlnuuqIE" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(9)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 8 — Cara Ngasih Makan Di Kolam</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    9: {
+      badge: 'MODUL 8',
+      title: `Modul 8 : Cara Ngasih Makan Di Kolam`,
+      stick: 'stick-think',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Cara Ngasih Makan Di kolam (Ngonten Di grup WA)</h2><div class="materi-img-wrap"><img src="modul8.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini, <br>kita belajar bagaimana cara memberi &lsquo;makan&rsquo; ke member grup WhatsApp <br>lewat konten yang bermanfaat.</p><p>Karena setelah orang masuk ke grup, <br>tugas kita bukan langsung jualan terus, <br>tapi bikin mereka nyaman dan betah dulu.</p><p>Konten di grup bisa berupa:</p><ul><li>tips</li><li>tutorial</li><li>inspirasi</li><li>sharing pengalaman</li><li>studi kasus</li><li>info menarik</li></ul><p>Kalau bingung bikin konten, tinggal minta bantuan Claude AI.<br> AI bisa bantu membuat puluhan ide konten yang tinggal diedit lalu dibagikan ke grup.</p><p>Tapi jangan copy mentah-mentah.<br> Tetap sesuaikan dengan gaya bahasa dan niche grup masing-masing.</p><p>Tujuan utama ngonten di grup itu:</p><ul><li>membangun trust</li><li>membuat member aktif</li><li>membuat grup terasa hidup</li><li>dan bikin orang merasa terbantu</li></ul><p>Karena orang yang merasa terbantu <br>biasanya akan lebih mudah percaya dan akhirnya membeli</p><div class="yt-cap-pre">Selengkapnya Pelajari Video Modul 8</div><div class="yt-box portrait">
+<div class="yt-player portrait" data-video-id="TtJ18uSYqtQ" onclick="playVideo(this)">
+<span class="yt-badge">▶ YouTube</span>
+<svg class="yt-stick-bg"><use href="#stick-watch"/></svg>
+<div class="yt-play" aria-label="Play"></div>
+<span class="yt-badge dur">VIDEO</span>
+</div>
+</div></div><div class="next-cta" onclick="openModule(10)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">MODUL 9 — Mulai Mancing Ikan Di Kolam</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    10: {
+      badge: 'MODUL 9',
+      title: `Modul 9 : Mulai Mancing Ikan Di Kolam`,
+      stick: 'stick-fish',
+      content: () => `<div class="mat-block"><h2 class="mat-subtitle">Mulai Mancing Ikan Di Kolam</h2><div class="materi-img-wrap"><img src="modul9.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini kita masuk ke tahap:<br>mulai &ldquo;mancing ikan&rdquo;</p><p>Artinya:<br>mulai jualan di grup WhatsApp</p><p>Tapi ingat ya&hellip;<br>jualan di grup itu jangan brutal</p><p>Karena kalau grup isinya promo terus,<br>orang lama-lama:</p><ul><li>mute grup</li><li>males baca</li><li>bahkan keluar diam-diam</li></ul><p>Makanya sebelum jualan,<br>pastikan dulu:<br>membernya sudah:<br>&#9989; kenal<br>&#9989; nyaman<br>&#9989; percaya</p><p>Biasanya setelah:<br>7-14 hari dikasih edukasi &amp; sharing dulu</p><h3 class="mat-section-title">Gunakan Angle Jualan</h3><p>Produk yang sama bisa terasa menarik&hellip;<br>atau biasa aja.</p><p>Bedanya ada di:<br>ANGLE</p><p>Contohnya:</p><p>&#9989; Angle masalah</p><p>&ldquo;Capek bikin konten tapi gak ada yang beli?&rdquo;</p><p>&#9989; Angle hasil</p><p>&ldquo;Cuma pakai WA + AI bisa mulai jualan.&rdquo;</p><p>&#9989; Angle pemula</p><p>&ldquo;Gaptek juga bisa ikut.&rdquo;</p><p>&#9989; Angle cerita</p><p>&ldquo;Dulu saya juga bingung mulai dari mana&hellip;&rdquo;</p><p>&#9989; Angle FOMO</p><p>&ldquo;Yang daftar tadi malam sudah mulai praktek.&rdquo;</p><p>Jadi jangan jualan flat terus </p><h3 class="mat-section-title">Struktur Penawaran Di Grup WA</h3><p>Formula paling aman itu begini:</p><p>1&#65039;&#8419; Pembukaan hangat<br>Jangan langsung hard selling.</p><p>2&#65039;&#8419; Angkat masalah mereka<br>Pakai bahasa yang relate.</p><p>3&#65039;&#8419; Kasih solusi<br>Baru masukin produk.</p><p>4&#65039;&#8419; Sebut benefit<br>Jelaskan mereka dapat apa.</p><p>5&#65039;&#8419; Sebut harga + bonus<br>Bonus bikin orang makin tertarik</p><p>6&#65039;&#8419; Kasih urgensi<br>Biar orang gak menunda terus.</p><p>7&#65039;&#8419; CTA jelas<br>Contoh:</p><p>&ldquo;Kalau mau ikut, ketik DAFTAR ya&rdquo;</p><h3 class="mat-section-title">Trigger Yang Bikin Orang Mau Beli</h3><p>Biasanya orang beli karena:<br>&#9989; trust<br>&#9989; emosi<br>&#9989; bukti/testimoni<br>&#9989; urgensi<br>&#9989; komunitas<br>&#9989; penjelasan yang simpel</p><h3 class="mat-section-title">Gunakan AI Untuk Membuat Materi Penawaran</h3><p>Nah&hellip;<br>daripada bingung bikin caption jualan terus</p><p>kerjain aja pake AI</p><p>AI bisa bantu bikin:</p><ul><li>caption jualan</li><li>broadcast WA</li><li>CTA</li><li>script closing</li><li>materi penawaran.</li></ul><h3 class="mat-section-title">Contoh Prompt Ke AI</h3><p>&ldquo;Saya punya produk digital belajar jualan dibantu AI untuk pemula.<br>Buatkan materi penawaran untuk grup WhatsApp dengan gaya santai, hangat, dan tidak terlalu hard selling.&rdquo;</p><p>Nanti AI langsung bantu bikin</p><h3 class="mat-section-title">Intinya Gini&hellip;</h3><p>Jualan di grup WA itu bukan:<br>siapa paling keras promosi.</p><p>Tapi:<br>siapa yang paling bisa bikin orang:</p><ul><li>nyaman</li><li>percaya</li><li>dan merasa:</li></ul><p>&ldquo;produk ini memang cocok buat saya.&rdquo;</p></div><div class="next-cta" onclick="openModule(11)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">TIPS 1 — Cara Melayani Pendaftaran Biar GERCEP</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    11: {
+      badge: 'TIPS 1',
+      title: `Tips 1 : Cara Melayani Pendaftaran Biar GERCEP`,
+      stick: 'stick-phone',
+      content: () => `<div class="mat-block"><h3 class="mat-section-title">Cara Melayani Pendaftaran Biar GERCEP</h3><div class="materi-img-wrap"><img src="tips1.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini kita bahas sesuatu yang kelihatannya sepele&hellip;<br>tapi sebenarnya ngaruh banget ke closing.</p><p>Yaitu:<br>cara melayani chat pendaftaran biar GERCEP di WhatsApp Bisnis.</p><p>Karena jujur aja&hellip;<br>banyak orang gagal closing bukan karena produknya jelek.</p><p>Tapi karena:</p><ul><li>balasnya lama</li><li>chatnya bikin bingung</li><li>adminnya dingin</li><li>atau pembelinya nunggu terlalu lama.</li></ul><p>Padahal di era sekarang,<br>orang maunya serba cepat.</p><p>Kalau respon lambat,<br>mood beli bisa langsung turun &#128517;</p><p>Makanya kita harus mulai pakai sistem.<br>Jangan semuanya manual terus.</p><h3 class="mat-section-title">1. Gunakan Quick Reply di WhatsApp Bisnis</h3><p>Ini fitur kecil&hellip;<br>tapi penyelamat hidup admin,<br>Karena pertanyaan pembeli itu biasanya muter di situ-situ aja:</p><ul><li>harga berapa?</li><li>cara daftarnya gimana?</li><li>dapat bonus apa?</li><li>aksesnya lewat mana?</li></ul><p>Kalau ngetik ulang terus,<br>lama-lama capek sendiri.</p><p>Makanya simpan jawaban otomatis pakai fitur Quick Reply.</p><p>Contoh:<br>/harga<br>&#10145;&#65039; otomatis keluar info harga</p><p>/daftar<br>&#10145;&#65039; otomatis keluar cara daftar</p><p>/akses<br>&#10145;&#65039; otomatis keluar cara akses kelas</p><p>Jadi kerja lebih cepat,<br>chat lebih rapi,<br>dan pembeli juga merasa dilayani dengan profesional</p><h3 class="mat-section-title">2. Gunakan AI Sebagai CS Bantuan</h3><p>Sekarang sudah banyak tools AI yang bisa bantu jadi admin WhatsApp otomatis.</p><p>Contohnya:</p><ul><li>Bablast.com</li><li>Cekat AI</li><li>Balesotomatis.id</li><li>dan lain-lain.</li></ul><p>AI bisa bantu:<br>&#9989; jawab FAQ<br>&#9989; balas chat otomatis<br>&#9989; follow up pembeli<br>&#9989; kirim link pembayaran<br>&#9989; jawab pertanyaan berulang</p><p>Jadi admin gak terlalu kewalahan.</p><p>Tapi ingat ya&hellip;<br>AI itu asisten.<br>Bukan pengganti manusia sepenuhnya.</p><p>Karena orang tetap suka ngobrol dengan manusia &#128516;</p><p>Makanya paling bagus:<br>AI bantu teknis,<br>manusia bantu closing &amp; kenyamanan.</p><h3 class="mat-section-title">3. Jangan Bikin Pembeli Bingung</h3><p>Kesalahan seller pemula:<br>semua dijelaskan panjang banget</p><p>Padahal pembeli cuma pengen tahu:</p><ul><li>ini produk apa</li><li>manfaatnya apa</li><li>cara daftarnya gimana.</li></ul><p>Jadi jawab singkat,<br>jelas,<br>dan manusiawi.</p><p>Contoh:<br>&#10060; &ldquo;Ini adalah sistem digital berbasis AI&hellip;&rdquo;</p><p>&#9989; &ldquo;Ini kelas belajar jualan digital dibantu AI kak &#128522;&rdquo;</p><p>Lebih ringan dibaca.<br>Lebih enak di chat.</p><h3 class="mat-section-title">4. Buat Aturan Main Pelayanan CS</h3><p>Nah ini penting banget.</p><p>Karena kalau gak ada aturan&hellip;<br>lama-lama admin bisa burnout &#128565;</p><p>Contohnya:</p><ul><li>chat jam 2 pagi</li><li>spam &ldquo;P&rdquo;</li><li>marah kalau belum dibalas 3 menit.</li></ul><p>Makanya bikin aturan dari awal.</p><p>Contoh:<br>Jam operasional:<br>08.00 - 21.00 WIB</p><p>&#128204; Chat dibalas maksimal 5-30 menit saat jam operasional.</p><p>&#128204; Mohon tidak spam chat ya &#128522;<br>Admin bantu satu per satu.</p><p>Kelihatannya sederhana&hellip;<br>tapi bikin bisnis jauh lebih rapi.</p><h3 class="mat-section-title">5. Bedakan Yang Serius dan Yang Cuma Iseng</h3><p>Ini pahit&hellip;<br>tapi nyata</p><p>Ada orang yang serius beli,<br>biasanya tanya seperlunya.</p><p>Ada juga yang:<br>tanya panjang banget&hellip;<br>ujungnya hilang</p><p>Makanya gunakan:</p><ul><li>template</li><li>quick reply</li><li>bantuan AI</li></ul><p>Biar energi admin gak habis cuma buat chat yang muter-muter.</p><h3 class="mat-section-title">=== Intinya Gini&hellip;====</h3><p>Yang dijual itu bukan cuma produk.</p><p>Tapi juga:</p><ul><li>pelayanan</li><li>kenyamanan</li><li>rasa diperhatikan.</li></ul><p>Kadang orang closing bukan karena produk paling murah.</p><p>Tapi karena:<br>&ldquo;cara melayaninya paling enak.&rdquo;</p></div><div class="next-cta" onclick="openModule(12)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">TIPS 2 — Jawab Pertanyaan Berulang Pakai AI</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    12: {
+      badge: 'TIPS 2',
+      title: `Tips 2 : Jawab Pertanyaan Berulang Pakai AI`,
+      stick: 'stick-thumbs',
+      content: () => `<div class="mat-block"><h3 class="mat-section-title">Kalau Ada Yang tanya-tanya berulang Tapi Males Jawabnya Dibantu AI terpintar</h3><div class="materi-img-wrap"><img src="tips2.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini kita bahas sesuatu yang pasti nanti akan kalian rasakan sendiri waktu mulai jualan di WhatsApp</p><p>Yaitu:<br>capek jawab pertanyaan yang sama berulang-ulang.</p><p>Awalnya mungkin masih semangat.</p><p>Ada yang chat:</p><ul><li>&ldquo;Harga berapa kak?&rdquo;</li><li>&ldquo;Masih bisa daftar?&rdquo;</li><li>&ldquo;Belajarnya lewat mana?&rdquo;</li><li>&ldquo;Cocok buat pemula gak?&rdquo;</li></ul><p>Masih dibalas satu-satu dengan penuh cinta</p><p>Tapi kalau chat mulai banyak&hellip;<br>lama-lama mulai muncul penyakit:</p><p>&ldquo;Duh&hellip; males jawab lagi&rdquo;</p><p>Dan ini normal.</p><p>Karena yang bikin capek di bisnis digital kadang bukan jualannya&hellip;</p><p>Tapi:<br>ngeladenin chat yang muter-muter</p><h3 class="mat-section-title">Masalahnya Bukan di Pembeli</h3><p>Kadang kita kesel karena:<br>&ldquo;kok nanya terus sih&hellip;&rdquo;</p><p>Padahal sebenarnya:<br>mereka cuma butuh diyakinkan.</p><p>Orang yang banyak tanya biasanya:</p><ul><li>tertarik</li><li>penasaran</li><li>tapi masih butuh rasa aman.</li></ul><p>Jadi jangan langsung emosi</p><div class="sep-line"></div><p>Solusinya?<br>Pakai AI &#128293;</p><p>Sekarang AI sudah bisa jadi &ldquo;asisten chat&rdquo; buat bantu jawab pertanyaan berulang.</p><p>Jadi bukan berarti kita malas&hellip;</p><p>Tapi kita bikin kerja lebih efisien.</p><p>AI bisa bantu:<br>&#9989; bikin jawaban FAQ<br>&#9989; bikin template chat<br>&#9989; bikin jawaban penolakan<br>&#9989; bikin follow up<br>&#9989; bikin chat closing lebih nyaman</p><p>Jadi kita gak perlu mikir dari nol terus.</p><h3 class="mat-section-title">Contoh Penggunaan AI</h3><p>Misalnya ada yang chat:</p><p>&ldquo;Kak ini cocok buat pemula gak?&rdquo;</p><p>Daripada bengong mikir jawaban</p><p>Tinggal buka AI lalu kasih perintah:</p><p>&ldquo;Buatkan jawaban WhatsApp yang ramah untuk calon pembeli yang takut karena masih pemula.&rdquo;</p><p>Nanti AI langsung bantu bikin jawabannya.</p><p>Contohnya seperti ini:</p><p>&ldquo;Tenang kak &#128522;<br>Kelas ini memang dibuat untuk pemula juga kok.<br>Penjelasannya step by step dan pelan-pelan jadi lebih mudah diikuti &#128591;&rdquo;</p><p>Lebih enak dibaca.<br>Lebih hangat.<br>Dan gak bikin capek mikir &#128516;</p><h3 class="mat-section-title">Tapi Jangan Copy Mentah-Mentah</h3><p>Nah ini penting.</p><p>Kesalahan banyak orang:<br>semua hasil AI langsung dikirim tanpa diedit.</p><p>Akhirnya chat terasa:</p><ul><li>terlalu formal</li><li>kaku</li><li>kayak robot &#128557;</li></ul><p>Makanya tetap edit sedikit.</p><p>Sesuaikan dengan:</p><ul><li>gaya bahasa kalian</li><li>cara ngobrol kalian</li><li>karakter pembeli kalian.</li></ul><p>AI itu helper.<br>Bukan pengganti kepribadian kalian.</p><h3 class="mat-section-title">Kombinasikan Dengan Quick Reply</h3><p>Ini combo favorit banget</p><p>AI bantu bikin jawaban.<br>WhatsApp Bisnis bantu menyimpan jawabannya.</p><p>Jadi tinggal ketik:</p><ul><li>/harga</li><li>/bonus</li><li>/akses</li><li>/pemula</li></ul><p>langsung muncul otomatis</p><p>Kerja jadi lebih cepat.<br>Admin lebih waras.<br>Pembeli juga lebih nyaman.</p><h3 class="mat-section-title">=== Intinya Gini&hellip;===</h3><p>Di bisnis digital modern,<br>yang bikin capek itu bukan selalu jualannya.</p><p>Tapi:<br>chat yang masuk terus-menerus</p><p>Makanya sekarang seller pintar mulai memakai:</p><ul><li>AI</li><li>template</li><li>quick reply</li><li>automasi sederhana.</li></ul><p>Tapi supaya:<br>tetap bisa melayani dengan baik tanpa burnout</p></div><div class="next-cta" onclick="openModule(13)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">TIPS 3 — Ubah Penolakan Jadi Transfer</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    13: {
+      badge: 'TIPS 3',
+      title: `Tips 3 : Ubah Penolakan Jadi Transfer`,
+      stick: 'stick-thumbs',
+      content: () => `<div class="mat-block"><h3 class="mat-section-title">Cara Mengubah Penolakan Menjadi Transfer Dibantu AI terpintar</h3><div class="materi-img-wrap"><img src="tips3.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini kita bahas sesuatu yang pasti akan sering kalian temui waktu jualan&hellip;</p><p>Yaitu:<br>DITOLAK</p><p>Tenang&hellip;<br>ditolak itu normal banget di dunia jualan.</p><p>Jangan baru ada yang bilang:</p><p>&ldquo;Nanti dulu ya kak&hellip;&rdquo;</p><p>langsung merasa:</p><p>&ldquo;wah produknya jelek.&rdquo;</p><p>Belum tentu</p><p>Kadang orang nolak karena:</p><ul><li>belum yakin</li><li>takut gagal</li><li>belum percaya</li><li>belum punya uang sekarang</li><li>atau cuma butuh diyakinkan sedikit lagi.</li></ul><h3 class="mat-section-title">Kesalahan Seller Pemula</h3><p>Begitu ada yang nolak&hellip;</p><p>langsung:</p><ul><li>nge-push</li><li>spam promo</li><li>maksa transfer</li><li>debat panjang &#128557;</li></ul><p>Padahal orang gak suka dipaksa.</p><p>Semakin ditekan,<br>biasanya semakin menjauh.</p><p>Makanya jangan lawan penolakan dengan emosi.</p><p>Tapi:<br>pahami dulu alasannya &#128522;</p><h3 class="mat-section-title">Penolakan Itu Seringnya Bukan &ldquo;Tidak Mau&rdquo;</h3><p>Contohnya:</p><p>&ldquo;Belum ada uangnya kak&hellip;&rdquo;</p><p>Kadang artinya:</p><ul><li>belum yakin nilainya</li><li>takut rugi</li><li>atau belum merasa butuh banget.</li></ul><p>Atau misalnya:</p><p>&ldquo;Takut gak bisa kak&hellip;&rdquo;</p><p>Biasanya mereka cuma:</p><ul><li>minder</li><li>takut gaptek</li><li>takut gagal.</li></ul><p>Nah&hellip;<br>di sini tugas kita bukan marah.</p><p>Tapi membantu mereka merasa lebih tenang</p><h3 class="mat-section-title">Nah Ini Gunanya AI</h3><p>Daripada bingung jawab apa&hellip;</p><p>kerjain aja pake AI</p><p>AI bisa bantu:<br>&#9989; bikin jawaban penolakan<br>&#9989; bikin chat lebih halus<br>&#9989; bikin kata-kata lebih nyaman<br>&#9989; bikin closing gak terasa maksa</p><p>Jadi kita gak perlu mikir keras setiap kali ada chat penolakan</p><h3 class="mat-section-title">Contoh Pakai AI</h3><p>Misalnya ada pembeli bilang:</p><p>&ldquo;Maaf kak belum ada uangnya&rdquo;</p><p>Tinggal buka AI lalu kasih prompt:</p><p>&ldquo;Buatkan jawaban WhatsApp yang lembut dan tidak memaksa untuk calon pembeli yang bilang belum punya uang.&rdquo;</p><p>Nanti AI bantu buat jawabannya.</p><p>Contohnya seperti ini:</p><p>&ldquo;Siap kak<br>Santai aja gak perlu dipaksakan.</p><p>Yang penting kakak sudah tahu dulu ilmunya<br>Kalau nanti memang sudah siap, insyaAllah saya bantu prosesnya ya.&rdquo;</p><p>Nah&hellip;<br>lebih adem kan</p><p>Tidak maksa.<br>Tidak bikin risih.<br>Tapi hubungan tetap bagus.</p><h3 class="mat-section-title">Jangan Langsung Fokus Closing</h3><p>Kadang seller terlalu buru-buru pengen transfer</p><p>Padahal orang itu butuh:</p><ul><li>rasa nyaman</li><li>rasa aman</li><li>rasa dipahami.</li></ul><p>Makanya fokus bantu dulu.</p><p>Contoh:</p><p>&ldquo;Kalau ada yang masih bingung boleh tanya aja ya kak&rdquo;</p><p>Kalimat sederhana&hellip;<br>tapi bikin orang lebih nyaman lanjut ngobrol.</p><h3 class="mat-section-title">Validasi Dulu Perasaan Mereka</h3><p>Ini penting banget.</p><p>Jangan langsung:</p><p>&ldquo;Ah masa gak punya uang&hellip;&rdquo;</p><p>Malah bikin orang ilfeel.</p><p>Lebih baik:</p><p>&ldquo;Wajar kok kak kalau masih mikir dulu&rdquo;</p><p>Orang suka ketika dipahami.<br>Bukan dihakimi.</p><h3 class="mat-section-title">Kadang Orang Tinggal Butuh Dorongan Kecil</h3><p>Misalnya:</p><ul><li>cicilan</li><li>bonus tambahan</li><li>paket hemat</li><li>atau mulai dari produk kecil dulu.</li></ul><p>Makanya jangan kaku.</p><h3 class="mat-section-title">Penolakan Itu Bukan Akhir</h3><p>Ini yang harus dipahami.</p><p>Kadang:</p><p>&ldquo;belum sekarang&rdquo;</p><p>&ldquo;gak akan beli.&rdquo;</p><p>Banyak closing justru terjadi setelah:</p><ul><li>follow up pelan-pelan</li><li>ngobrol santai</li><li>dan hubungan mulai nyaman.</li></ul><h3 class="mat-section-title">Intinya Gini&hellip;</h3><p>Yang bikin orang transfer itu bukan selalu:</p><ul><li>harga murah</li><li>bonus banyak</li><li>desain keren.</li></ul><p>Tapi seringnya:<br>karena mereka merasa:</p><p>&ldquo;nyaman ngobrol sama kita.&rdquo;</p><p>Jadi jangan buru-buru ngegas waktu ditolak</p><p>Kadang closing terbaik datang dari:<br>kesabaran + komunikasi yang nyaman</p></div><div class="next-cta" onclick="openModule(14)">
+<div class="next-cta-text">
+<div class="next-cta-lbl">LANJUT KE</div>
+<div class="next-cta-title">TIPS 4 — Cara Follow Up Biar Segera TF</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    },
+
+    14: {
+      badge: 'TIPS 4',
+      title: `Tips 4 : Cara Follow Up Biar Segera TF`,
+      stick: 'stick-thumbs',
+      content: () => `<div class="mat-block"><h3 class="mat-section-title">Cara Follow Up biar TF Sekarang juga Dibantu AI</h3><div class="materi-img-wrap"><img src="tips4.webp" alt="" class="materi-img" loading="lazy"></div><p>Di modul ini kita bahas sesuatu yang sering bikin seller stres</p><p>Yaitu&hellip;</p><p>calon pembeli yang bilang:</p><p>&ldquo;Nanti saya transfer ya kak&rdquo;</p><p>&hellip;lalu hilang.</p><p>Online iya.<br>Story update iya.<br>Tapi transfernya ghaib</p><p>Tenang&hellip;<br>ini normal banget di dunia jualan</p><p>Makanya di sini kita belajar:<br>cara follow up yang nyaman,<br>tidak maksa,<br>tapi tetap bikin peluang TF lebih besar</p><h3 class="mat-section-title">Kesalahan Seller Pemula</h3><p>Begitu calon pembeli belum transfer&hellip;</p><p>langsung:</p><ul><li>spam chat</li><li>nelpon terus</li><li>kirim &ldquo;jadi gak kak?&rdquo;</li><li>ngejar tiap jam</li></ul><p>Akibatnya?<br>Orang malah ilfeel.</p><p>Karena tidak ada yang suka ditekan.</p><h3 class="mat-section-title">&nbsp;Follow Up Itu Bukan Ngejar</h3><p>Ini penting banget dipahami.</p><p>Follow up itu:<br>bukan maksa orang transfer.</p><p>Tapi:<br>mengingatkan dengan nyaman</p><p>Karena kadang orang itu:</p><ul><li>lupa</li><li>sibuk</li><li>uangnya kepakai dulu</li><li>atau masih butuh diyakinkan sedikit lagi.</li></ul><h3 class="mat-section-title">Nah Ini Gunanya AI</h3><p>Daripada bingung ngomong apa&hellip;</p><p>kerjain aja pake AI</p><p>AI bisa bantu bikin:<br>&#9989; chat follow up<br>&#9989; reminder halus<br>&#9989; kata-kata closing<br>&#9989; follow up yang gak awkward<br>&#9989; follow up yang lebih manusiawi</p><p>Jadi kita gak asal ngechat</p><h3 class="mat-section-title">Contoh Prompt ke AI</h3><p>&ldquo;Buatkan follow up WhatsApp yang sopan, santai, dan tidak memaksa untuk calon pembeli yang bilang nanti transfer.&rdquo;</p><p>Nanti AI bantu buat jawabannya</p><h3 class="mat-section-title">Contoh Hasil AI</h3><p>&ldquo;Halo kak<br>Semoga harinya lancar ya.</p><p>Kemarin kakak sempat tertarik sama kelasnya<br>Kalau ada yang masih bikin bingung atau ditanyakan, boleh chat aja ya&rdquo;</p><p>Nah&hellip;<br>lebih adem kan</p><p>Tidak terasa nagih utang.<br>Tidak bikin risih.<br>Tapi tetap mengingatkan.</p><h3 class="mat-section-title">Jangan Langsung Bahas Transfer</h3><p>Kesalahan besar:<br>baru follow up langsung:</p><p>&ldquo;Jadi transfer gak kak?&rdquo;</p><p>Canggung banget.</p><p>Lebih bagus:</p><ul><li>bangun obrolan dulu</li><li>kasih perhatian dulu</li><li>baru arahkan pelan-pelan.</li></ul><h3 class="mat-section-title">Gunakan Momentum</h3><p>Kadang follow up paling bagus itu:<br>saat orang lagi hangat.</p><p>Contohnya:</p><ul><li>habis lihat konten kita</li><li>habis respon story</li><li>habis aktif di grup</li><li>habis tanya produk.</li></ul><p>Jangan follow up random terus</p><h3 class="mat-section-title">Kasih Alasan Untuk Follow Up</h3><p>Misalnya:</p><ul><li>bonus mau ditutup</li><li>harga mau naik</li><li>slot terbatas</li><li>ada update baru.</li></ul><p>Tapi ingat&hellip;<br>jangan ngarang scarcity palsu</p><p>Karena kalau ketahuan bohong,<br>trust langsung turun.</p><h3 class="mat-section-title">Follow Up Jangan Terlalu Sering</h3><p>Kalau tiap hari ngechat:</p><p>&ldquo;Jadi gak kak?&rdquo;</p><p>ya kabur</p><p>Idealnya:</p><ul><li>santai</li><li>berkala</li><li>tetap manusiawi.</li></ul><h3 class="mat-section-title">Kombinasikan Dengan Konten</h3><p>Follow up terbaik kadang bukan lewat chat langsung.</p><p>Tapi lewat:</p><ul><li>status WhatsApp</li><li>testimoni</li><li>hasil member</li><li>edukasi ringan.</li></ul><p>Karena itu bisa bikin calon pembeli &ldquo;panas lagi&rdquo; </p><h3 class="mat-section-title">&nbsp;Intinya Gini&hellip;</h3><p>Banyak closing sebenarnya gagal&hellip;</p><p>Tapi karena:<br>seller lupa follow up Padahal banyak orang beli itu:<br>bukan saat pertama lihat produk.</p><p>Tapi setelah:</p><ul><li>diingatkan</li><li>diyakinkan</li><li>dan merasa nyaman.</li></ul><p>Jadi jangan takut follow up</p><p>Asal caranya:</p><ul><li>sopan</li><li>santai</li><li>tidak memaksa</li><li>dan tetap manusiawi</li></ul></div><div class="shout">
+<h3>LANGSUNG PRAKTEK!</h3>
+<p>SIAPKAN DULU BAHAN-BAHANNYA</p>
+<p>LANGSUNG GAS MANCING!</p>
+</div>
+<div class="next-cta" onclick="goHome()">
+<div class="next-cta-text">
+<div class="next-cta-lbl">SUDAH SAMPAI AKHIR</div>
+<div class="next-cta-title">Kembali ke Beranda</div>
+</div>
+<div class="next-cta-arrow"><svg width="18" height="18"><use href="#ico-arrow"/></svg></div>
+</div>`
+    }
+  };
+
+  function switchTab(tab) {
+    // Hide detail if active
+    const detail = document.getElementById('detail');
+    detail.classList.remove('active');
+    detail.innerHTML = '';
+    document.getElementById('home').classList.remove('hidden');
+
+    // Switch tab pane
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+    const pane = document.getElementById('tab-' + tab);
+    if (pane) pane.classList.add('active');
+
+    // Switch nav active state
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+    const navBtn = document.querySelector('.bottom-nav .nav-item[data-tab="' + tab + '"]');
+    if (navBtn) navBtn.classList.add('active');
+
+    window.scrollTo(0, 0);
+    history.pushState({ tab: tab }, '', '#tab-' + tab);
+  }
+
+  function renderDetail(id) {
+    const mod = modules[id];
+    if (!mod) return;
+    const detail = document.getElementById('detail');
+    detail.innerHTML = `
+      <div class="detail-top">
+        <button class="back-btn" onclick="goHome()" aria-label="Kembali">
+          <svg><use href="#ico-back"/></svg>
+        </button>
+        <div class="detail-top-title">${mod.badge}</div>
+      </div>
+      <div class="detail-hero">
+        <span class="dh-badge">${mod.badge}</span>
+        <div class="dh-title">${mod.title}</div>
+        <svg class="dh-stick"><use href="#${mod.stick}"/></svg>
+      </div>
+      <div class="content-wrap">
+        ${mod.content()}
+      </div>
+    `;
+  }
+
+  function openModule(id) {
+    renderDetail(id);
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('detail').classList.add('active');
+    window.scrollTo(0, 0);
+    history.pushState({ module: id }, '', `#modul-${id}`);
+  }
+
+  function goHome() {
+    const detail = document.getElementById('detail');
+    detail.classList.remove('active');
+    detail.innerHTML = '';
+    document.getElementById('home').classList.remove('hidden');
+    // Default back to beranda tab
+    switchTab('beranda');
+  }
+
+  window.addEventListener('popstate', () => {
+    const hash = window.location.hash;
+    const mModul = hash.match(/#modul-(\d+)/);
+    const mTab = hash.match(/#tab-(\w+)/);
+    if (mModul && modules[mModul[1]]) {
+      renderDetail(mModul[1]);
+      document.getElementById('home').classList.add('hidden');
+      document.getElementById('detail').classList.add('active');
+    } else if (mTab) {
+      switchTab(mTab[1]);
+    } else {
+      document.getElementById('detail').classList.remove('active');
+      document.getElementById('detail').innerHTML = '';
+      document.getElementById('home').classList.remove('hidden');
+      // ensure beranda visible
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      const pane = document.getElementById('tab-beranda');
+      if (pane) pane.classList.add('active');
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash;
+    const mModul = hash.match(/#modul-(\d+)/);
+    const mTab = hash.match(/#tab-(\w+)/);
+    if (mModul && modules[mModul[1]]) {
+      openModule(mModul[1]);
+    } else if (mTab) {
+      switchTab(mTab[1]);
+    }
+  });
+</script>
+</body>
+</html>

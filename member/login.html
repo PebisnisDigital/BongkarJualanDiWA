@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <title>Login Member — PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #FAFAFA;
+      --muted: #666; --err: #FF3B3B; --ok: #28a745;
+    }
+    html, body {
+      font-family: "Space Grotesk", -apple-system, system-ui, sans-serif;
+      background: var(--bg); color: var(--b); min-height: 100vh;
+    }
+    .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .box {
+      width: 100%; max-width: 440px; background: var(--w);
+      border: 3px solid var(--b); border-radius: 14px;
+      padding: 30px 26px; box-shadow: 8px 8px 0 var(--b);
+    }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .brand .logo {
+      font-family: "Archivo", sans-serif; font-weight: 900; font-size: 22px;
+      background: var(--b); color: var(--y); display: inline-block;
+      padding: 5px 12px; border-radius: 5px; letter-spacing: -0.02em;
+    }
+    .brand .sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    h1 { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 4px; }
+    .desc { color: var(--muted); font-size: 13px; text-align: center; margin-bottom: 18px; line-height: 1.5; }
+    .desc b { color: var(--b); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 11px 13px; font-size: 15px; font-family: inherit;
+      border: 2px solid var(--b); border-radius: 8px; background: var(--w);
+    }
+    .field input:focus { outline: none; box-shadow: 4px 4px 0 var(--y); }
+    .field .help { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .field.has-error input { border-color: var(--err); background: #fff5f5; }
+    .field .err-msg { font-size: 12px; color: var(--err); font-weight: 500; margin-top: 4px; display: none; }
+    .field.has-error .err-msg { display: block; }
+
+    .submit {
+      width: 100%; padding: 14px; font-size: 15px; font-weight: 800;
+      font-family: "Archivo", sans-serif; background: var(--b); color: var(--y);
+      border: 3px solid var(--b); border-radius: 10px; cursor: pointer;
+      margin-top: 12px; letter-spacing: 0.03em; transition: all 0.15s;
+    }
+    .submit:hover:not(:disabled) {
+      background: var(--y); color: var(--b);
+      box-shadow: 6px 6px 0 var(--b); transform: translate(-3px, -3px);
+    }
+    .submit:disabled { opacity: 0.6; cursor: wait; }
+
+    .alert { padding: 11px 13px; border-radius: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 500; display: none; }
+    .alert.show { display: block; }
+    .alert-err { background: #fff5f5; border: 2px solid var(--err); color: #8b1a1a; line-height: 1.5; }
+    .alert-ok  { background: #f0f9f4; border: 2px solid var(--ok); color: #155724; }
+
+    .footer {
+      text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted);
+      border-top: 1px dashed #ddd; padding-top: 14px;
+    }
+    .footer a { color: var(--b); font-weight: 600; }
+
+    .help-card {
+      background: #f9f9f9; border-left: 3px solid var(--y);
+      padding: 10px 12px; margin-top: 14px; border-radius: 6px;
+      font-size: 12px; color: #444; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <div class="brand">
+        <div class="logo">PEBISNIS.DIGITAL</div>
+        <div class="sub">Member Area · Edisi 2026</div>
+      </div>
+      <h1>Login Member</h1>
+      <p class="desc">Masuk pakai <b>nama, email, dan no WA</b> yang kamu daftarkan.<br>Tidak perlu password.</p>
+
+      <div id="alert" class="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" data-field="nama">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" required autocomplete="name" placeholder="Sama dengan saat daftar">
+          <div class="err-msg"></div>
+        </div>
+        <div class="field" data-field="email">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="email@kamu.com">
+          <div class="err-msg"></div>
+        </div>
+        <div class="field" data-field="no_wa">
+          <label for="no_wa">No. WhatsApp</label>
+          <input type="tel" id="no_wa" name="no_wa" required autocomplete="tel" inputmode="numeric" placeholder="08xxxxxxxxx">
+          <div class="help">Nomor yang sama dengan saat daftar</div>
+          <div class="err-msg"></div>
+        </div>
+
+        <button type="submit" class="submit" id="btnLogin">MASUK →</button>
+      </form>
+
+      <div class="help-card">
+        💡 <b>Lupa data daftar?</b> Cek WA chat dengan admin Vini — di sana ada konfirmasi pendaftaran kamu lengkap.
+      </div>
+
+      <div class="footer">
+        © 2026 PEBISNIS.DIGITAL · <a href="https://wa.me/6281237523626" target="_blank">Hubungi Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showAlert(msg, type) {
+      const a = document.getElementById('alert');
+      a.className = 'alert show alert-' + (type || 'err');
+      a.textContent = msg;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function clearErrors() {
+      document.querySelectorAll('.field').forEach(f => {
+        f.classList.remove('has-error');
+        const e = f.querySelector('.err-msg'); if (e) e.textContent = '';
+      });
+      const a = document.getElementById('alert');
+      a.className = 'alert';
+      a.textContent = '';
+    }
+    function setFieldError(name, msg) {
+      const f = document.querySelector(`[data-field="${name}"]`);
+      if (!f) return;
+      f.classList.add('has-error');
+      const e = f.querySelector('.err-msg'); if (e) e.textContent = msg;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.textContent = 'MEMERIKSA...';
+
+      try {
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/member-login.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          showAlert('✓ Login sukses! Mengarahkan ke dashboard...', 'ok');
+          setTimeout(() => { window.location.href = json.redirect || '/member/'; }, 600);
+        } else {
+          if (json.fields) {
+            Object.entries(json.fields).forEach(([k, v]) => setFieldError(k, v));
+          }
+          showAlert(json.error || 'Login gagal.', 'err');
+          btn.disabled = false;
+          btn.textContent = 'MASUK →';
+        }
+      } catch (err) {
+        showAlert('Koneksi bermasalah. Cek internet.', 'err');
+        btn.disabled = false;
+        btn.textContent = 'MASUK →';
+      }
+    });
+
+    // Auto-redirect kalau sudah login (cek session via API)
+    (async () => {
+      try {
+        const res = await fetch('/api/member-validate.php', { method: 'GET', credentials: 'same-origin' });
+        if (res.ok) {
+          const j = await res.json();
+          if (j.ok) window.location.href = '/member/';
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

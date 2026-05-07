@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member — Admin PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #F5F5F5;
+      --card: #FFF; --muted: #666; --border: #E5E5E5;
+      --reg: #6b7280; --vip: #1a1a1a;
+    }
+    html, body { font-family: "Space Grotesk", system-ui, sans-serif; background: var(--bg); color: var(--b); min-height: 100vh; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--b); color: var(--w); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sb-brand { padding: 0 20px 20px; border-bottom: 1px solid #333; margin-bottom: 16px; }
+    .sb-brand .logo { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 16px; background: var(--y); color: var(--b); padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .sb-brand .sub { font-size: 11px; color: #888; margin-top: 6px; }
+    .sb-section { padding: 0 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; margin: 16px 0 8px; }
+    .sb-link { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; color: #ccc; text-decoration: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .sb-link:hover { background: #1a1a1a; color: var(--w); }
+    .sb-link.active { background: var(--y); color: var(--b); font-weight: 700; }
+    .sb-badge { background: rgba(255,255,255,.1); color: var(--w); font-size: 11px; padding: 2px 7px; border-radius: 99px; font-weight: 600; }
+    .sb-link.active .sb-badge { background: rgba(0,0,0,.15); color: var(--b); }
+    .main { padding: 20px 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .topbar h1 { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; }
+    .topbar .who { font-size: 12px; color: var(--muted); text-align: right; }
+    .topbar .who b { color: var(--b); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--card); padding: 14px 16px; border-radius: 10px; border: 2px solid var(--b); }
+    .stat .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .stat .val { font-family: "Archivo", sans-serif; font-size: 24px; font-weight: 800; margin-top: 2px; }
+    .stat.vip .val { color: var(--vip); }
+    .stat.reg .val { color: var(--reg); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toolbar input, .toolbar select { padding: 8px 12px; font-size: 13px; font-family: inherit; border: 2px solid var(--b); border-radius: 7px; background: var(--w); }
+    .toolbar input:focus, .toolbar select:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .toolbar .search { flex: 1; min-width: 180px; }
+    .toolbar .reload { background: var(--b); color: var(--y); border: 2px solid var(--b); padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .table-wrap { background: var(--card); border: 2px solid var(--b); border-radius: 10px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #1a1a1a; color: var(--w); }
+    th, td { padding: 10px 12px; text-align: left; font-size: 13px; }
+    th { font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    tbody tr { border-top: 1px solid var(--border); cursor: pointer; }
+    tbody tr:hover { background: #fff9d6; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge-VIP { background: var(--b); color: var(--y); }
+    .badge-REGULER { background: #e5e7eb; color: var(--b); }
+    .empty { padding: 60px 20px; text-align: center; color: var(--muted); }
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: var(--w); border: 3px solid var(--b); border-radius: 14px; max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 8px 8px 0 var(--b); }
+    .modal-head { padding: 16px 20px; border-bottom: 2px solid var(--b); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { font-family: "Archivo", sans-serif; font-size: 17px; font-weight: 800; }
+    .modal-close { background: none; border: 0; font-size: 22px; cursor: pointer; line-height: 1; }
+    .modal-body { padding: 16px 20px; }
+    .modal-foot { padding: 12px 20px; border-top: 2px solid var(--b); background: var(--bg); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .group-title { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: .05em; margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 1px dashed var(--border); }
+    .group-title:first-child { margin-top: 0; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; font-size: 14px; font-family: inherit; border: 2px solid var(--b); border-radius: 6px; background: var(--w); resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .field textarea { min-height: 60px; }
+    .alert { padding: 11px 13px; border-radius: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 500; display: none; }
+    .alert.show { display: block; }
+    .alert-err { background: #fff5f5; border: 2px solid #ef4444; color: #8b1a1a; }
+    .alert-ok { background: #f0f9f4; border: 2px solid #10b981; color: #155724; }
+    .btn { padding: 10px 18px; font-size: 13px; font-weight: 700; border: 2px solid var(--b); border-radius: 7px; cursor: pointer; font-family: inherit; transition: all .15s; }
+    .btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--b); }
+    .btn-primary { background: var(--b); color: var(--y); }
+    .btn-secondary { background: var(--w); color: var(--b); }
+    .info-meta { background: var(--bg); border: 1.5px solid var(--b); border-radius: 7px; padding: 8px 12px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+    .info-meta b { color: var(--b); }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .stats { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="logo">PEBISNIS.DIGITAL</div>
+        <div class="sub">Admin Panel</div>
+      </div>
+      <div class="sb-section">Penjualan</div>
+      <a class="sb-link" href="/admin/index.html"><span>📋 Pendaftar</span></a>
+      <div class="sb-section">Affiliate</div>
+      <a class="sb-link" href="/admin/komisi.html"><span>💰 Komisi</span></a>
+      <div class="sb-section">Database</div>
+      <a class="sb-link active" href="/admin/member.html">
+        <span>👥 Member</span>
+        <span class="sb-badge" id="badge-total">0</span>
+      </a>
+      <div class="sb-section">Promo</div>
+      <a class="sb-link" href="/admin/kupon.html"><span>🎟️ Kupon</span></a>
+      <div class="sb-section">Lainnya</div>
+      <a class="sb-link" href="/admin/setting.html"><span>⚙️ Setting</span></a>
+      <a class="sb-link" id="btnLogout"><span>🚪 Logout</span></a>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <h1>Member Database</h1>
+        <div class="who">Login sebagai<br><b id="adminName">—</b></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="lbl">Total Member</div>
+          <div class="val" id="stat-total">—</div>
+        </div>
+        <div class="stat vip">
+          <div class="lbl">Member VIP</div>
+          <div class="val" id="stat-vip">—</div>
+        </div>
+        <div class="stat reg">
+          <div class="lbl">Member Reguler</div>
+          <div class="val" id="stat-reg">—</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="paketFilter">
+          <option value="ALL">Semua Paket</option>
+          <option value="VIP">VIP</option>
+          <option value="REGULER">REGULER</option>
+        </select>
+        <input type="text" id="search" class="search" placeholder="Cari nama, WA, email, kota, kode affiliate...">
+        <button class="reload" id="btnReload">🔄 Reload</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>WA</th>
+              <th>Email</th>
+              <th>Kota</th>
+              <th>Paket</th>
+              <th>Affiliate</th>
+              <th>Last Login</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="8" class="empty">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL EDIT MEMBER -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Edit Member</h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="alertEdit" class="alert"></div>
+        <div class="info-meta" id="metaInfo"></div>
+        <form id="formEdit" autocomplete="off">
+          <input type="hidden" name="member_id" id="f-member_id">
+
+          <div class="group-title">Identitas</div>
+          <div class="field-row">
+            <div class="field"><label>Nama Lengkap *</label><input type="text" name="nama" id="f-nama" required></div>
+            <div class="field"><label>Email *</label><input type="email" name="email" id="f-email" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>No. WhatsApp *</label><input type="tel" name="no_wa" id="f-no_wa" required></div>
+            <div class="field"><label>Kota</label><input type="text" name="kota" id="f-kota"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Tempat Lahir</label><input type="text" name="tempat_lahir" id="f-tempat_lahir"></div>
+            <div class="field"><label>Tanggal Lahir</label><input type="date" name="tanggal_lahir" id="f-tanggal_lahir"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Jenis Kelamin</label>
+              <select name="jenis_kelamin" id="f-jenis_kelamin">
+                <option value="">— pilih —</option>
+                <option value="L">Laki-laki</option>
+                <option value="P">Perempuan</option>
+                <option value="OTHER">Lainnya / tidak ingin disebut</option>
+              </select>
+            </div>
+            <div class="field"><label>Pekerjaan</label><input type="text" name="pekerjaan" id="f-pekerjaan" placeholder="IRT / Karyawan / dll"></div>
+          </div>
+          <div class="field"><label>Alamat Lengkap</label><textarea name="alamat" id="f-alamat" placeholder="Alamat untuk pengiriman / dokumen kalau perlu"></textarea></div>
+
+          <div class="group-title">Sosial Media (Marketing)</div>
+          <div class="field-row">
+            <div class="field"><label>Instagram</label><input type="text" name="instagram" id="f-instagram" placeholder="@username (tanpa @)"></div>
+            <div class="field"><label>TikTok</label><input type="text" name="tiktok" id="f-tiktok" placeholder="@username"></div>
+          </div>
+
+          <div class="group-title">Catatan & Status</div>
+          <div class="field"><label>Catatan Marketing</label><textarea name="catatan_marketing" id="f-catatan_marketing" placeholder="Mis. ketertarikan, history pembelian, follow-up next campaign, dll"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Paket</label>
+              <select name="paket" id="f-paket">
+                <option value="REGULER">REGULER</option>
+                <option value="VIP">VIP</option>
+              </select>
+            </div>
+            <div class="field"><label>Status Aktif</label>
+              <select name="aktif" id="f-aktif">
+                <option value="1">AKTIF</option>
+                <option value="0">NONAKTIF (suspended)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSave">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRows = [];
+
+    function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+    async function loadList() {
+      const params = new URLSearchParams({
+        paket:  document.getElementById('paketFilter').value,
+        search: document.getElementById('search').value.trim(),
+        limit:  '200',
+      });
+      try {
+        const res = await fetch('/api/admin-member-list.php?' + params);
+        const json = await res.json();
+        if (!json.ok) {
+          if (res.status === 401) { window.location.href = '/admin/login.html'; return; }
+          alert(json.error || 'Gagal load');
+          return;
+        }
+        currentRows = json.data;
+        renderTable(json.data);
+        renderStats(json.summary, json.total);
+      } catch (e) {
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="8" class="empty">Gagal load.</td></tr>';
+      }
+    }
+
+    function renderTable(rows) {
+      const tb = document.getElementById('tableBody');
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="8" class="empty">Tidak ada member.</td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.map(r => `
+        <tr data-id="${r.member_id}">
+          <td>#${r.member_id}</td>
+          <td><b>${esc(r.nama)}</b></td>
+          <td><a href="${r.no_wa_link}" target="_blank" onclick="event.stopPropagation()">${esc(r.no_wa)}</a></td>
+          <td style="font-size:11px">${esc(r.email)}</td>
+          <td>${esc(r.kota || '-')}</td>
+          <td><span class="badge badge-${r.paket}">${r.paket}</span></td>
+          <td><code style="font-size:11px">${esc(r.affiliate_kode)}</code></td>
+          <td style="font-size:11px;color:#666">${esc(r.last_login_fmt)}</td>
+        </tr>
+      `).join('');
+      tb.querySelectorAll('tr[data-id]').forEach(tr => {
+        tr.addEventListener('click', () => openEdit(parseInt(tr.dataset.id)));
+      });
+    }
+
+    function renderStats(summary, total) {
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-vip').textContent   = summary.VIP || 0;
+      document.getElementById('stat-reg').textContent   = summary.REGULER || 0;
+      document.getElementById('badge-total').textContent = total;
+    }
+
+    function openEdit(id) {
+      const r = currentRows.find(x => x.member_id === id);
+      if (!r) return;
+      document.getElementById('modalTitle').textContent = `Edit Member #${id} — ${r.nama}`;
+      document.getElementById('metaInfo').innerHTML =
+        `Kode affiliate: <b>${esc(r.affiliate_kode)}</b> · Member sejak <b>${esc(r.member_created_fmt)}</b> · Last login: <b>${esc(r.last_login_fmt)}</b>`;
+
+      // Populate form
+      document.getElementById('f-member_id').value     = r.member_id;
+      document.getElementById('f-nama').value          = r.nama || '';
+      document.getElementById('f-email').value         = r.email || '';
+      document.getElementById('f-no_wa').value         = r.no_wa || '';
+      document.getElementById('f-kota').value          = r.kota === '-' ? '' : (r.kota || '');
+      document.getElementById('f-tempat_lahir').value  = r.tempat_lahir || '';
+      document.getElementById('f-tanggal_lahir').value = r.tanggal_lahir || '';
+      document.getElementById('f-jenis_kelamin').value = r.jenis_kelamin || '';
+      document.getElementById('f-pekerjaan').value     = r.pekerjaan || '';
+      document.getElementById('f-alamat').value        = r.alamat || '';
+      document.getElementById('f-instagram').value     = r.instagram || '';
+      document.getElementById('f-tiktok').value        = r.tiktok || '';
+      document.getElementById('f-catatan_marketing').value = r.catatan_marketing || '';
+      document.getElementById('f-paket').value         = r.paket || 'REGULER';
+      document.getElementById('f-aktif').value         = String(r.aktif || 1);
+
+      document.getElementById('alertEdit').className = 'alert';
+      document.getElementById('modal').classList.add('show');
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+    document.getElementById('btnSave').addEventListener('click', async () => {
+      const btn = document.getElementById('btnSave');
+      btn.disabled = true; btn.textContent = 'MENYIMPAN...';
+      const a = document.getElementById('alertEdit');
+      a.className = 'alert';
+
+      try {
+        const fd = new FormData(document.getElementById('formEdit'));
+        const res = await fetch('/api/admin-member-update.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          a.className = 'alert show alert-ok';
+          a.textContent = '✓ Tersimpan!';
+          setTimeout(() => { closeModal(); loadList(); }, 700);
+        } else {
+          a.className = 'alert show alert-err';
+          a.textContent = json.error || 'Gagal simpan';
+        }
+      } catch (e) {
+        a.className = 'alert show alert-err';
+        a.textContent = 'Koneksi error: ' + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Simpan';
+      }
+    });
+
+    document.getElementById('btnReload').addEventListener('click', loadList);
+    document.getElementById('paketFilter').addEventListener('change', loadList);
+    let st;
+    document.getElementById('search').addEventListener('input', () => {
+      clearTimeout(st); st = setTimeout(loadList, 300);
+    });
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (!confirm('Logout?')) return;
+      try { const r = await fetch('/api/admin-logout.php', { method:'POST' }); const j = await r.json(); window.location.href = j.redirect || '/admin/login.html'; }
+      catch { window.location.href = '/admin/login.html'; }
+    });
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+    loadList();
+  </script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>PEBISNIS.DIGITAL — Mini Class</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-soft:#3a3a3a;
+    --muted:#7a7a7a;
+    --line:#e9e9e9;
+    --soft:#f6f6f6;
+    --yellow:#FFCD00;
+    --yellow-soft:#FFF6CC;
+    --yellow-deep:#E6B800;
+    --green:#1aa97a;
+    --radius:16px;
+    --radius-lg:22px;
+    --shadow:0 8px 24px rgba(0,0,0,.06);
+    --shadow-strong:0 16px 40px rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:#eeeeee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;color:var(--ink);}
+  body{min-height:100vh;display:flex;justify-content:center;padding:24px 12px;}
+  .app{
+    width:500px;max-width:100%;background:var(--bg);
+    border-radius:28px;overflow:hidden;
+    box-shadow:var(--shadow-strong);
+    position:relative;display:flex;flex-direction:column;
+    min-height:900px;
+  }
+  /* status bar mock */
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 22px 6px;font-size:13px;color:var(--ink);font-weight:600;
+  }
+  .statusbar .right{display:flex;gap:6px;align-items:center;}
+  .dot{width:6px;height:6px;background:var(--ink);border-radius:50%;}
+  .battery{width:22px;height:11px;border:1.5px solid var(--ink);border-radius:3px;position:relative;}
+  .battery:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--ink);border-radius:0 1px 1px 0;}
+  .battery .lvl{position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:var(--ink);border-radius:1px;}
+  /* header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 20px 14px;
+  }
+  .topbar .brand{font-weight:800;font-size:14px;letter-spacing:1.5px;color:var(--ink);}
+  .topbar .brand .y{background:var(--yellow);padding:2px 6px;border-radius:6px;}
+  .topbar .icon-btn{
+    width:38px;height:38px;border-radius:50%;background:var(--soft);
+    display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;
+  }
+  /* content */
+  .content{flex:1;padding:0 20px 110px;overflow-y:auto;}
+  /* bottom nav */
+  .bottomnav{
+    position:absolute;left:0;right:0;bottom:0;
+    background:#fff;border-top:1px solid var(--line);
+    display:flex;justify-content:space-around;padding:10px 8px 14px;
+  }
+  .navbtn{
+    background:none;border:none;display:flex;flex-direction:column;align-items:center;
+    gap:4px;font-size:11px;color:var(--muted);cursor:pointer;font-weight:600;
+    padding:6px 10px;border-radius:12px;
+  }
+  .navbtn.active{color:var(--ink);}
+  .navbtn.active .navicon{background:var(--yellow);}
+  .navicon{
+    width:38px;height:38px;border-radius:50%;background:var(--soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  /* screens */
+  .screen{display:none;animation:fadeIn .25s ease;}
+  .screen.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  /* hero */
+  .hero{
+    background:#fff;border-radius:var(--radius-lg);padding:18px 18px 6px;
+    border:1.5px solid var(--ink);position:relative;overflow:hidden;
+  }
+  .hero h1{margin:0;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.5px;}
+  .hero h1 em{font-style:normal;background:var(--yellow);padding:0 6px;border-radius:6px;}
+  .hero p{margin:8px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.5;}
+  .hero .heroart{display:flex;justify-content:center;margin-top:6px;}
+  /* greeting */
+  .greet{display:flex;align-items:center;gap:12px;margin:18px 0 12px;}
+  .greet .avatar{
+    width:46px;height:46px;border-radius:50%;background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);
+  }
+  .greet .name{font-weight:800;font-size:15px;line-height:1.2;}
+  .greet .sub{font-size:12px;color:var(--muted);}
+  /* progress card */
+  .progress-card{
+    background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;
+    margin:6px 0 18px;position:relative;overflow:hidden;
+  }
+  .progress-card .small{font-size:11px;letter-spacing:1.5px;color:var(--yellow);font-weight:800;}
+  .progress-card .big{font-size:18px;font-weight:800;margin-top:4px;line-height:1.25;}
+  .progress-card .bar{height:6px;background:#333;border-radius:3px;margin-top:14px;overflow:hidden;}
+  .progress-card .bar i{display:block;height:100%;width:14%;background:var(--yellow);border-radius:3px;}
+  .progress-card .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#bbb;}
+  /* section title */
+  .section-title{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin:18px 0 10px;
+  }
+  .section-title h2{margin:0;font-size:17px;font-weight:800;}
+  .section-title .link{font-size:12px;color:var(--ink);font-weight:700;}
+  /* lesson list */
+  .lesson{
+    display:flex;align-items:center;gap:12px;
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:var(--radius);padding:12px;margin-bottom:10px;
+    cursor:pointer;transition:transform .12s ease, border-color .12s ease;
+  }
+  .lesson:active{transform:scale(.99);}
+  .lesson:hover{border-color:var(--ink);}
+  .lesson .num{
+    width:46px;height:46px;border-radius:14px;background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:18px;border:1.5px solid var(--ink);flex-shrink:0;
+  }
+  .lesson .info{flex:1;min-width:0;}
+  .lesson .info .t{font-weight:800;font-size:14px;line-height:1.2;}
+  .lesson .info .d{font-size:11px;color:var(--muted);margin-top:2px;}
+  .lesson .badge{
+    font-size:10px;padding:3px 8px;border-radius:8px;
+    background:var(--yellow-soft);color:#5a4a00;font-weight:700;
+    border:1px solid var(--yellow);
+  }
+  .lesson .badge.done{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .lesson .chev{color:var(--muted);font-size:18px;}
+  /* lesson detail */
+  .back{
+    display:inline-flex;align-items:center;gap:6px;background:none;border:none;
+    color:var(--ink);font-weight:700;font-size:14px;padding:6px 0 12px;cursor:pointer;
+  }
+  .lesson-hero{
+    background:var(--yellow);border:1.5px solid var(--ink);border-radius:var(--radius-lg);
+    padding:18px 18px 8px;margin-bottom:14px;position:relative;
+  }
+  .lesson-hero .tag{font-size:11px;font-weight:800;letter-spacing:1.5px;}
+  .lesson-hero h2{margin:6px 0 4px;font-size:22px;font-weight:900;line-height:1.2;}
+  .lesson-hero .sub{font-size:13px;color:var(--ink-soft);}
+  .lesson-hero .art{display:flex;justify-content:center;margin-top:6px;}
+  .lesson-body{padding:6px 0;}
+  .lesson-body h3{margin:18px 0 8px;font-size:15px;font-weight:800;}
+  .lesson-body p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-soft);}
+  .lesson-body ul{margin:0 0 12px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6;}
+  .lesson-body ul li{margin-bottom:4px;}
+  .lesson-body ul li::marker{color:var(--yellow-deep);font-weight:900;}
+  /* prompt box */
+  .prompt-box{
+    background:#fff;border:1.5px dashed var(--ink);border-radius:14px;
+    padding:14px 14px 12px;margin:10px 0 14px;font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.55;color:var(--ink);
+  }
+  .prompt-box .pl{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--yellow-deep);
+    font-family:-apple-system,sans-serif;display:block;margin-bottom:6px;}
+  /* callout */
+  .callout{
+    background:var(--yellow-soft);border-left:5px solid var(--yellow);border-radius:12px;
+    padding:12px 14px;margin:10px 0 14px;font-size:13.5px;line-height:1.5;color:var(--ink);
+  }
+  .callout strong{display:block;margin-bottom:4px;font-weight:800;}
+  /* big CTA */
+  .cta-card{
+    background:var(--ink);color:#fff;border-radius:var(--radius-lg);padding:18px;
+    margin:18px 0 8px;position:relative;overflow:hidden;
+  }
+  .cta-card .label{font-size:10px;letter-spacing:2px;color:var(--yellow);font-weight:800;}
+  .cta-card h3{margin:6px 0 6px;font-size:19px;font-weight:900;line-height:1.2;}
+  .cta-card p{font-size:13px;color:#cfcfcf;line-height:1.5;margin:0 0 12px;}
+  .cta-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--yellow);color:var(--ink);font-weight:900;
+    padding:14px;border-radius:14px;text-decoration:none;font-size:15px;
+    border:1.5px solid var(--yellow);width:100%;cursor:pointer;
+    transition:transform .1s ease;
+  }
+  .cta-btn:active{transform:scale(.98);}
+  .cta-btn svg{flex-shrink:0;}
+  .cta-btn.ghost{background:transparent;color:#fff;border-color:#fff;}
+  /* tracks */
+  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 18px;}
+  .track-pill{
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;
+    padding:10px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--ink);
+    cursor:pointer;
+  }
+  .track-pill .ic{font-size:18px;display:block;margin-bottom:3px;}
+  /* finish */
+  .finish-card{
+    background:var(--yellow);border:1.5px solid var(--ink);border-radius:var(--radius-lg);
+    padding:18px;text-align:center;margin-bottom:14px;
+  }
+  .finish-card h3{margin:8px 0 6px;font-size:20px;font-weight:900;}
+  .finish-card p{margin:0 0 10px;font-size:13px;color:var(--ink-soft);}
+  /* glossary screen */
+  .gloss{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;}
+  .gloss .term{font-weight:800;font-size:14px;}
+  .gloss .def{font-size:13px;color:var(--ink-soft);margin-top:3px;line-height:1.45;}
+  /* prompts library list */
+  .promptcat{font-size:11px;letter-spacing:1.5px;color:var(--yellow-deep);font-weight:800;margin:14px 0 8px;}
+  /* footer note */
+  .footer-note{font-size:11px;color:var(--muted);text-align:center;margin:18px 0 6px;line-height:1.5;}
+  /* utility */
+  .center{text-align:center;}
+  .mt-12{margin-top:12px;} .mt-18{margin-top:18px;} .mt-24{margin-top:24px;}
+  .mb-6{margin-bottom:6px;}
+  .row{display:flex;gap:8px;align-items:center;}
+  .pill{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--yellow);color:var(--ink);margin-right:4px;letter-spacing:.5px;}
+
+  /* On small phones, scale down */
+  @media(max-width:520px){
+    body{padding:0;}
+    .app{border-radius:0;min-height:100vh;}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Status bar mock -->
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="right">
+      <span style="font-size:11px;font-weight:700;">PEBISNIS.DIGITAL</span>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="battery"><div class="lvl"></div></div>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand">CLAUDE <span class="y">CUAN</span> CLASS</div>
+    <button class="icon-btn" aria-label="info" onclick="nav('about')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    </button>
+  </div>
+
+  <div class="content" id="content">
+
+    <!-- HOME -->
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#7a6300;">FREE MINI CLASS</div>
+        <h1>Belajar Claude AI dari <em>nol</em> sampai cuan.</h1>
+        <p>7 sesi pendek + bonus prompt. Cocok buat kreator, pebisnis, dan pemula yang gak mau ketinggalan AI.</p>
+        <div class="heroart">
+          <!-- stickman thinking + lightbulb -->
+          <svg width="160" height="120" viewBox="0 0 160 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="36" r="14"/>
+            <path d="M60 50 L60 86"/>
+            <path d="M60 60 L40 76"/>
+            <path d="M60 60 L80 70"/>
+            <path d="M60 86 L46 110"/>
+            <path d="M60 86 L74 110"/>
+            <!-- thought bubble line -->
+            <path d="M82 36 q14 -8 24 0" stroke-dasharray="3 3"/>
+            <!-- lightbulb -->
+            <path d="M120 30 a14 14 0 1 1 14 0 v10 h-14 z"/>
+            <path d="M122 44 h10"/>
+            <path d="M124 50 h6"/>
+            <path d="M127 22 v8"/>
+            <path d="M127 16 l4 4"/>
+            <path d="M127 16 l-4 4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="greet">
+        <div class="avatar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div>
+          <div class="name">Halo, calon AI Master 👋</div>
+          <div class="sub">Mau mulai dari mana hari ini?</div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="small">PROGRESS BELAJAR</div>
+        <div class="big">Hari 1: Kenalan dengan Claude</div>
+        <div class="bar"><i id="progress-bar-fill" style="width:0%"></i></div>
+        <div class="meta"><span id="progress-text">0 dari 7 sesi selesai</span><span>~10 menit/sesi</span></div>
+      </div>
+
+      <div class="section-title">
+        <h2>Materi Mini Class</h2>
+        <span class="link" onclick="nav('belajar')">Lihat semua →</span>
+      </div>
+
+      <div id="lesson-list-home"></div>
+
+      <!-- Big CTA: waiting list -->
+      <div class="cta-card">
+        <div class="label">⚡ KELAS SPESIAL 2026</div>
+        <h3>PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI TERPINTAR</h3>
+        <p>Mini class ini cuma pemanasan. Versi lengkapnya bongkar cara closing harian via WA pakai AI sampai cuan ngalir. Tempat terbatas.</p>
+        <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#111"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Join Waiting List Kelas Spesial
+        </a>
+      </div>
+
+      <p class="footer-note">© 2026 PEBISNIS.DIGITAL • Mini Class Edisi Pemanasan</p>
+    </section>
+
+    <!-- BELAJAR (semua materi) -->
+    <section class="screen" id="belajar">
+      <div class="hero" style="border-color:var(--yellow);background:var(--yellow-soft);">
+        <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#7a6300;">RUANG BELAJAR</div>
+        <h1>7 sesi + bonus.<br><em>Pelan tapi pasti.</em></h1>
+        <p>Tiap sesi cuma 5–10 menit. Cocok dibaca pas ngopi pagi atau nunggu antrean.</p>
+      </div>
+
+      <div class="section-title"><h2>Pilih Sesi</h2></div>
+      <div id="lesson-list-full"></div>
+
+      <div class="section-title mt-18"><h2>Bonus</h2></div>
+      <div class="lesson" onclick="nav('bonus-prompts')">
+        <div class="num">★</div>
+        <div class="info"><div class="t">Library Prompt</div><div class="d">15 prompt siap pakai</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="lesson" onclick="nav('bonus-glosarium')">
+        <div class="num">A</div>
+        <div class="info"><div class="t">Glosarium AI</div><div class="d">12 istilah penting</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="lesson" onclick="nav('bonus-faq')">
+        <div class="num">?</div>
+        <div class="info"><div class="t">Troubleshooting</div><div class="d">7 masalah & solusinya</div></div>
+        <div class="chev">›</div>
+      </div>
+
+      <div class="cta-card mt-18">
+        <div class="label">SUDAH PANAS? MASUK KE LEVEL CUAN</div>
+        <h3>Kelas PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI 2026</h3>
+        <p>Mini class = teori dasar. Kelas spesial = workflow harian closing via WA. Slot terbatas.</p>
+        <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">Gabung Waiting List Sekarang</a>
+      </div>
+    </section>
+
+    <!-- LESSON DETAIL CONTAINER -->
+    <section class="screen" id="lesson-detail">
+      <button class="back" onclick="nav('belajar')">← Kembali</button>
+      <div id="lesson-detail-body"></div>
+    </section>
+
+    <!-- BONUS: PROMPTS -->
+    <section class="screen" id="bonus-prompts">
+      <button class="back" onclick="nav('belajar')">← Kembali</button>
+      <div class="lesson-hero">
+        <div class="tag">⚡ LIBRARY</div>
+        <h2>15 Prompt Siap Pakai</h2>
+        <div class="sub">Copy. Paste. Edit sesuai kebutuhan kamu.</div>
+      </div>
+
+      <div class="promptcat">KONTEN KREATOR</div>
+      <div class="prompt-box"><span class="pl">PROMPT 1 — 30 IDE KONTEN</span>Saya konten kreator di niche [NICHE]. Audiens saya [DESKRIPSI]. Tolong kasih 30 ide konten Reels/TikTok untuk 30 hari ke depan. Format: tanggal | hook | nilai utama | CTA. Tone: santai, relatable.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 2 — SCRIPT REELS 60 DETIK</span>Buatkan script Reels 60 detik untuk topik "[TOPIK]". Pakai struktur HOOK (5 detik) - VALUE (45 detik) - CTA (10 detik). Tulis dengan timestamp dan saran B-roll.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 3 — CAPTION IG STOP-THE-SCROLL</span>Buatkan 5 versi caption Instagram untuk konten tentang [TOPIK]. Setiap caption: 1 hook kalimat pertama, 3 kalimat value, 1 CTA. Tone: santai, sedikit lucu, relatable.</div>
+
+      <div class="promptcat">PEBISNIS & UMKM</div>
+      <div class="prompt-box"><span class="pl">PROMPT 4 — SALES COPY AIDA</span>Buatkan sales copy struktur AIDA (Attention-Interest-Desire-Action) untuk produk [PRODUK] dengan harga [HARGA]. Target audiens: [TARGET]. Tone: persuasif tapi gak pushy.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 5 — BALAS KOMPLAIN CUSTOMER</span>Saya pemilik [TIPE BISNIS]. Customer komplain via WA: "[KOMPLAIN]". Buatkan balasan yang: empati di awal, akui kesalahan kalau ada, kasih solusi konkret, ending tetap profesional. Tone: hangat tapi tegas.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 6 — ANALISA KOMPETITOR</span>Saya jualan [PRODUK]. Kompetitor utama saya: [NAMA + LINK IG/WEB]. Tolong bantu saya bandingkan: USP, harga, gaya komunikasi, gap yang bisa saya isi. Format: tabel.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 7 — TEMPLATE FOLLOW UP CALON BUYER</span>Bikin 5 template follow up WhatsApp untuk calon buyer yang udah tanya tapi belum closing. Variasi: H+1, H+3, H+7, soft offer, last reminder. Tone: ramah, no pushy.</div>
+
+      <div class="promptcat">PRODUKTIVITAS</div>
+      <div class="prompt-box"><span class="pl">PROMPT 8 — RINGKAS DOKUMEN</span>Saya kasih dokumen [JUDUL]. Tolong ringkas dalam 3 bagian: (1) 5 poin utama, (2) action items konkret untuk saya, (3) pertanyaan yang masih perlu saya cari jawabannya.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 9 — DRAFT EMAIL FORMAL</span>Bantu saya draft email ke [PENERIMA] untuk tujuan [TUJUAN]. Konteks tambahan: [KONTEKS]. Tone: profesional, tidak terlalu kaku, langsung ke poin.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 10 — DAILY PLAN</span>Hari ini saya punya prioritas: [LIST]. Total waktu kerja saya 8 jam. Tolong bantu susun jadwal blok waktu dengan teknik time-blocking + buffer 15 menit antar tugas. Format: tabel jam-aktivitas.</div>
+
+      <div class="promptcat">PEMULA</div>
+      <div class="prompt-box"><span class="pl">PROMPT 11 — JELASIN SEPERTI 5 TAHUN</span>Jelaskan konsep "[TOPIK]" kepada saya seakan-akan saya umur 5 tahun. Pakai analogi sederhana yang ada di kehidupan sehari-hari Indonesia.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 12 — TUTOR PRIBADI</span>Saya ingin belajar [TOPIK] dari nol. Buat saya kurikulum mini 7 hari, masing-masing 30 menit. Tiap hari: 1 konsep utama, 1 contoh, 1 latihan kecil, 1 cek pemahaman.</div>
+
+      <div class="promptcat">JUALAN VIA WHATSAPP</div>
+      <div class="prompt-box"><span class="pl">PROMPT 13 — BUKA OBROLAN PROSPEK BARU</span>Saya jualan [PRODUK] ke target [TARGET]. Bantu bikin 5 opening message WhatsApp yang TIDAK terdengar spam, terasa personal, dan memancing balasan. Bukan langsung jualan.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 14 — JAWAB OBJEKSI HARGA</span>Calon buyer bilang: "kemahalan, di tempat lain lebih murah". Bantu jawab dengan struktur: validasi perasaan + bedakan harga vs nilai + kasih bukti + kasih opsi. Tone: tenang, percaya diri.</div>
+      <div class="prompt-box"><span class="pl">PROMPT 15 — CLOSING SOFT</span>Buyer udah kepo tapi belum bilang YES. Bikin pesan closing soft: kasih ringkasan benefit, kasih opsi A/B, kasih mini deadline (logical, bukan menekan), tutup dengan opsi "kalau ada yang masih bingung, saya bantu jawab".</div>
+
+      <div class="cta-card mt-18">
+        <div class="label">PROMPT JUALAN INI BARU PEMANASAN</div>
+        <h3>Kelas Spesial: 100+ prompt jualan WA + workflow harian closing</h3>
+        <p>Di kelas PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI 2026, kamu dapet template lengkap dari opening sampai closing.</p>
+        <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">Saya Mau Akses Kelas Spesial</a>
+      </div>
+    </section>
+
+    <!-- BONUS: GLOSARIUM -->
+    <section class="screen" id="bonus-glosarium">
+      <button class="back" onclick="nav('belajar')">← Kembali</button>
+      <div class="lesson-hero">
+        <div class="tag">📖 GLOSARIUM</div>
+        <h2>12 Istilah AI yang Sering Bikin Bingung</h2>
+        <div class="sub">Versi Bahasa Indonesia santai, biar kamu gak mantengin Wikipedia.</div>
+      </div>
+
+      <div class="gloss"><div class="term">LLM (Large Language Model)</div><div class="def">"Otak" AI yang dilatih baca milyaran teks. Claude, ChatGPT, Gemini semuanya LLM.</div></div>
+      <div class="gloss"><div class="term">Prompt</div><div class="def">Instruksi yang kamu kasih ke AI. Makin jelas prompt, makin sesuai jawabannya.</div></div>
+      <div class="gloss"><div class="term">Token</div><div class="def">Satuan teks yang dibaca AI. 1 token ≈ 4 huruf. Penting kalau pakai versi berbayar.</div></div>
+      <div class="gloss"><div class="term">Context Window</div><div class="def">Berapa banyak teks yang bisa AI "ingat" dalam 1 percakapan. Claude punya yang sangat besar.</div></div>
+      <div class="gloss"><div class="term">Hallucination</div><div class="def">Saat AI ngarang fakta padahal salah. Wajar terjadi — selalu cek ulang info penting.</div></div>
+      <div class="gloss"><div class="term">Few-shot Prompting</div><div class="def">Kasih AI 2-3 contoh dulu, baru minta dia bikin yang ke-4. Hasil jadi lebih sesuai gaya kamu.</div></div>
+      <div class="gloss"><div class="term">Chain-of-Thought</div><div class="def">Minta AI mikir step-by-step dulu sebelum kasih jawaban. Jawaban jadi lebih akurat.</div></div>
+      <div class="gloss"><div class="term">Role-playing Prompt</div><div class="def">Suruh AI jadi peran tertentu ("kamu adalah copywriter senior..."). Hasil jadi lebih spesifik.</div></div>
+      <div class="gloss"><div class="term">Artifact</div><div class="def">Fitur Claude untuk bikin tools/dashboard interaktif langsung di chat.</div></div>
+      <div class="gloss"><div class="term">Project</div><div class="def">"Folder" di Claude untuk simpan konteks proyek long-term (misal: bisnis kamu).</div></div>
+      <div class="gloss"><div class="term">MCP</div><div class="def">Cara Claude konek ke aplikasi luar (Gmail, Calendar, dsb). Powerfull buat automasi.</div></div>
+      <div class="gloss"><div class="term">Skill</div><div class="def">Kemampuan khusus yang kamu kasih ke Claude untuk tugas berulang.</div></div>
+
+      <div class="cta-card mt-18">
+        <div class="label">⚡ ISTILAH INI BARU PERMUKAAN</div>
+        <h3>Mau pakai AI buat NGEJAR cuan beneran?</h3>
+        <p>Di kelas PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI 2026, kamu praktek langsung — bukan cuma teori istilah.</p>
+        <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">Daftar Waiting List Kelas Spesial</a>
+      </div>
+    </section>
+
+    <!-- BONUS: FAQ -->
+    <section class="screen" id="bonus-faq">
+      <button class="back" onclick="nav('belajar')">← Kembali</button>
+      <div class="lesson-hero">
+        <div class="tag">🛟 TROUBLESHOOTING</div>
+        <h2>7 Masalah Tersering + Solusi Cepat</h2>
+        <div class="sub">Kalo Claude bertingkah, cek ini dulu.</div>
+      </div>
+
+      <div class="callout"><strong>1. Claude jawab terlalu panjang/bertele-tele</strong>Tambahin di prompt: "Jawab maksimal 100 kata. Langsung ke poin."</div>
+      <div class="callout"><strong>2. Hasil terlalu kaku/formal</strong>Tambahin: "Tone santai, kayak ngobrol sama temen, boleh sedikit lucu."</div>
+      <div class="callout"><strong>3. Bahasa Indonesia campur Inggris</strong>Tambahin: "Tulis 100% Bahasa Indonesia. Hindari istilah asing kecuali tidak ada padanannya."</div>
+      <div class="callout"><strong>4. Hasil keliatan generic / mirip orang lain</strong>Kasih konteks personal: nama brand, gaya, audiens, contoh tulisan kamu sebelumnya. Few-shot prompting ngebantu banget.</div>
+      <div class="callout"><strong>5. Claude "lupa" konteks chat sebelumnya</strong>Mungkin kepanjangan. Bikin chat baru, atau ringkas konteks penting di awal.</div>
+      <div class="callout"><strong>6. Saya udah upload PDF tapi Claude bilang gak baca</strong>Cek ukuran file (max sesuai limit), pastikan PDF text (bukan scan). Kalau scan: convert ke text dulu via tools online gratis.</div>
+      <div class="callout"><strong>7. Hasil jawaban terasa "ngarang"</strong>Wajar (hallucination). Selalu cek info penting di sumber lain. Untuk angka/data: minta Claude sebutkan kalau dia tidak yakin.</div>
+
+      <div class="cta-card mt-18">
+        <div class="label">MASALAH HARIAN PAKAI AI BUAT JUALAN?</div>
+        <h3>Di kelas spesial ada SOP troubleshooting + workflow harian</h3>
+        <p>Kamu gak akan mentok lagi. Setiap masalah ada playbook-nya.</p>
+        <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">Join Waiting List</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="screen" id="about">
+      <button class="back" onclick="nav('home')">← Kembali</button>
+      <div class="lesson-hero">
+        <div class="tag">TENTANG</div>
+        <h2>Mini Class ini buat siapa?</h2>
+        <div class="sub">Versi pemanasan dari kelas PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI 2026.</div>
+      </div>
+      <div class="lesson-body">
+        <p>Mini class ini gratis. Isinya inti dari belajar Claude AI — cukup buat bikin kamu kenal dan langsung praktek pakai. Tapi kalau kamu mau levelnya beda — mau bener-bener jualan via WhatsApp pakai AI sampai hasilnya keliatan di rekening — itu tugasnya kelas spesial.</p>
+        <h3>Apa beda mini class vs kelas spesial?</h3>
+        <ul>
+          <li><strong>Mini class:</strong> 7 sesi pendek, kenalan + skill dasar.</li>
+          <li><strong>Kelas spesial 2026:</strong> workflow harian closing via WA + 100+ prompt jualan + studi kasus + komunitas.</li>
+        </ul>
+        <h3>Kenapa harus join waiting list dulu?</h3>
+        <p>Slot kelas spesial terbatas. Yang di waiting list dapet info pertama kali ketika pendaftaran dibuka, plus harga early bird khusus.</p>
+        <div class="cta-card">
+          <div class="label">⚡ BATCH SPESIAL 2026</div>
+          <h3>Gabung waiting list — gratis, gak ada komitmen</h3>
+          <p>Tinggal klik tombol di bawah, masuk grup WA, tunggu info pendaftaran dibuka.</p>
+          <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">Saya Mau Join Waiting List</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELESAI -->
+    <section class="screen" id="selesai">
+      <button class="back" onclick="nav('belajar')">← Kembali</button>
+      <div class="finish-card">
+        <svg width="80" height="80" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="50" cy="32" r="12"/>
+          <path d="M30 22 l40 0 l-20 -10 z" fill="#111"/>
+          <path d="M30 22 l-3 7 l3 -2"/>
+          <path d="M50 44 l0 30"/>
+          <path d="M50 50 l-15 8"/>
+          <path d="M50 50 l15 8"/>
+          <path d="M50 74 l-12 18"/>
+          <path d="M50 74 l12 18"/>
+        </svg>
+        <h3>Selamat! 🎉</h3>
+        <p>Kamu udah selesain mini class. Sekarang kamu udah lebih siap dari 90% temen kerja kamu.</p>
+      </div>
+
+      <div class="lesson-body">
+        <h3>Tapi… ini baru pemanasan.</h3>
+        <p>Yang kamu pelajari di mini class ini = TEORI dasar. Yang bikin orang BENERAN cuan dari AI bukan teori — tapi WORKFLOW harian yang konsisten.</p>
+        <p>Di kelas PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI 2026, kamu bakal dapet:</p>
+        <ul>
+          <li>Workflow harian closing via WA pakai AI</li>
+          <li>100+ template prompt khusus jualan</li>
+          <li>Studi kasus orang yang udah berhasil</li>
+          <li>Komunitas alumni untuk tanya kapanpun</li>
+          <li>Update berkala saat fitur Claude baru rilis</li>
+        </ul>
+      </div>
+
+      <div class="cta-card">
+        <div class="label">⚡ SLOT TERBATAS</div>
+        <h3>Step selanjutnya: Join waiting list</h3>
+        <p>Yang di waiting list dapat akses pertama + harga early bird.</p>
+        <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#111"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          Gabung Grup Waiting List
+        </a>
+        <button class="cta-btn ghost mt-12" onclick="nav('home')">← Kembali ke Home</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottomnav">
+    <button class="navbtn active" data-target="home" onclick="nav('home')">
+      <span class="navicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+      Home
+    </button>
+    <button class="navbtn" data-target="belajar" onclick="nav('belajar')">
+      <span class="navicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      Belajar
+    </button>
+    <button class="navbtn" data-target="bonus-prompts" onclick="nav('bonus-prompts')">
+      <span class="navicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg></span>
+      Prompt
+    </button>
+    <button class="navbtn" data-target="about" onclick="nav('about')">
+      <span class="navicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span>
+      Tentang
+    </button>
+  </nav>
+</div>
+
+<script>
+  // ---------- DATA: 7 LESSONS ----------
+  const LESSONS = [
+    {
+      id: 1, title: "Kenalan dengan Claude", duration: "8 menit",
+      tag: "HARI 1", color: "#FFCD00",
+      art: stickmanReading(),
+      hook: "Sebelum bisa jualan pakai AI, kamu wajib kenal dulu siapa Claude — dan kenapa dia beda dari ChatGPT atau Gemini.",
+      sections: [
+        { h: "Apa itu Claude?",
+          p: "Claude adalah AI buatan Anthropic. Dia jago banget di: tulis panjang yang konteksnya nyambung, analisa dokumen, ngobrol ramah, dan ngerti instruksi rumit." },
+        { h: "Kenapa dipilih buat jualan?",
+          ul: ["Konteks panjang — bisa baca PDF/transkrip jualan kamu", "Tone-nya bisa diatur — gak kaku robot", "Aman & jujur — gak suka ngarang berlebihan", "Punya Artifacts & Projects — bisa bikin tools, bukan cuma jawab"] },
+        { h: "Cara mulai (3 menit doang)",
+          ol: ["Buka claude.ai", "Daftar pakai email atau Google", "Verifikasi nomor HP", "Selamat — kamu udah punya asisten AI gratis"] },
+      ],
+      prompt: "Halo Claude, perkenalkan diri kamu seperti kita baru ketemu di kafe. Tone santai, maksimal 80 kata.",
+      action: "Coba prompt di atas, terus tanya Claude: 'Kalau saya jualan online di WA, bantuan apa yang paling powerful kamu kasih?'"
+    },
+    {
+      id: 2, title: "Anatomi Prompt: CRAFT", duration: "10 menit",
+      tag: "HARI 2", color: "#FFCD00",
+      art: stickmanWriting(),
+      hook: "90% prompt orang gagal karena cuma nyuruh tanpa ngasih konteks. CRAFT bikin Claude jauh lebih nurut.",
+      sections: [
+        { h: "Formula CRAFT",
+          ul: [
+            "C — Context: latar belakang & situasinya apa",
+            "R — Role: Claude jadi siapa (copywriter? guru?)",
+            "A — Action: tugas spesifik (bukan 'bantu', tapi 'buat 5 caption')",
+            "F — Format: bentuk hasil (tabel? bullet? script?)",
+            "T — Tone: gaya bahasa (santai? profesional?)"
+          ] },
+        { h: "Contoh BURUK vs BAGUS",
+          p: "BURUK: 'Bikin caption IG buat jualan baju.'\n\nBAGUS: 'Saya jualan baju anak premium (C). Kamu copywriter UMKM (R). Buatkan 3 caption IG untuk produk dress motif bunga (A). Format: judul + body 3 kalimat + CTA + 5 hashtag (F). Tone: hangat, kayak ibu nasihatin teman (T).'" },
+      ],
+      prompt: `(C) Saya jualan [PRODUK] target [TARGET].
+(R) Kamu copywriter berpengalaman 10 tahun di UMKM.
+(A) Buatkan 5 ide caption IG yang menjual tanpa terkesan jualan.
+(F) Format: judul + 3 kalimat body + 1 CTA + 5 hashtag relevan.
+(T) Tone: santai, relatable, sedikit humor.`,
+      action: "Pilih 1 produk yang kamu jual. Tulis prompt CRAFT lengkap. Bandingkan hasilnya dengan prompt lama kamu."
+    },
+    {
+      id: 3, title: "Claude untuk Konten Kreator", duration: "9 menit",
+      tag: "HARI 3", color: "#FFCD00",
+      art: stickmanCreator(),
+      hook: "Brainstorm 30 ide konten dalam 5 menit. Bukan rekayasa — banyak kreator UMKM udah pakai cara ini.",
+      sections: [
+        { h: "Framework HOOK-VALUE-CTA",
+          ul: [
+            "HOOK (5 detik pertama): pertanyaan menggelitik / fakta mengejutkan",
+            "VALUE (45 detik): jawaban / story / tips konkret",
+            "CTA (10 detik): suruh follow / komen / DM / klik link"
+          ] },
+        { h: "Repurposing 1 = 10",
+          p: "Satu Reels bisa jadi: caption IG, thread X, story, carousel, blog, email, script TikTok, post LinkedIn, voice note WA, gambar quotes. Claude yang bantu ubah formatnya." },
+      ],
+      prompt: `Saya konten kreator niche [NICHE]. Audiens saya [DESKRIPSI]. Tolong kasih 30 ide konten Reels untuk 30 hari ke depan. Format: tanggal | hook (1 kalimat) | value utama | CTA. Tone: santai, relatable.`,
+      action: "Generate 30 ide. Pilih 5 yang paling menarik. Bikin 1 script Reels lengkap dari salah satunya."
+    },
+    {
+      id: 4, title: "Claude untuk Pebisnis & UMKM", duration: "10 menit",
+      tag: "HARI 4", color: "#FFCD00",
+      art: stickmanBusiness(),
+      hook: "Sales copy yang convert. Balas customer 5x lebih cepat. Analisa kompetitor instant.",
+      sections: [
+        { h: "AIDA — formula sales copy klasik",
+          ul: [
+            "A — Attention: hook yang bikin berhenti scroll",
+            "I — Interest: kenapa produk ini relevan buat dia",
+            "D — Desire: bikin dia ngerasa butuh",
+            "A — Action: kasih CTA yang jelas"
+          ] },
+        { h: "Template balas customer",
+          p: "Bikin 5 template: tanya stok, tanya harga, komplain, retur, garansi. Simpan di Notes HP — tinggal copy-paste sambil edit nama." },
+      ],
+      prompt: `Saya pemilik [TIPE BISNIS]. Customer komplain via WA: "[KOMPLAIN]". Buatkan balasan yang: empati di awal, akui kesalahan kalau ada, kasih solusi konkret, ending tetap profesional. Tone: hangat tapi tegas. Maksimal 100 kata.`,
+      action: "Pilih 1 produk unggulan kamu. Minta Claude bikin sales copy AIDA. Tes posting / kirim ke 3 calon buyer."
+    },
+    {
+      id: 5, title: "Produktivitas Harian", duration: "8 menit",
+      tag: "HARI 5", color: "#FFCD00",
+      art: stickmanJuggle(),
+      hook: "Yang biasa makan 1 jam jadi 10 menit. Email, ringkasan dokumen, planning, sampai jurnal.",
+      sections: [
+        { h: "5 hal yang bisa kamu delegasi ke Claude tiap hari",
+          ul: [
+            "Draft email yang macet → 2 menit jadi",
+            "Ringkasan dokumen panjang → langsung dapat poin utama",
+            "Daily planning → time-blocking otomatis",
+            "Belajar topik baru → tutor pribadi 24 jam",
+            "Refleksi malam → coach personal sebelum tidur"
+          ] },
+      ],
+      prompt: `Hari ini saya punya 6 prioritas: [LIST]. Total waktu kerja 8 jam. Susun jadwal time-blocking + buffer 15 menit antar tugas. Format: tabel jam-aktivitas-output yang diharapkan.`,
+      action: "Pakai 1 prompt produktivitas hari ini. Catat berapa menit yang kamu hemat. Itu jadi bukti pribadi kamu."
+    },
+    {
+      id: 6, title: "Fitur Lanjutan: Projects & Artifacts", duration: "10 menit",
+      tag: "HARI 6", color: "#FFCD00",
+      art: stickmanMagic(),
+      hook: "Banyak yang gak tau: Claude bisa bikin TOOLS, bukan cuma jawab. Ini yang bikin dia beda level.",
+      sections: [
+        { h: "Projects — 'folder' untuk bisnismu",
+          p: "Bikin Project khusus untuk bisnismu. Upload PDF brand guidelines, gaya copy, harga produk. Claude jadi 'inget' selamanya tanpa kamu jelasin ulang tiap chat." },
+        { h: "Artifacts — Claude bikin tools beneran",
+          ul: [
+            "Kalkulator BEP usaha kuliner",
+            "Form brief klien yang bisa kamu kirim",
+            "Dashboard tracking goal pribadi",
+            "Quiz interaktif buat audience"
+          ] },
+      ],
+      prompt: `Bikinkan kalkulator BEP (Break-Even Point) sederhana untuk usaha [TIPE USAHA]. Input: biaya tetap, biaya per unit, harga jual. Output: berapa unit yang harus terjual buat balik modal.`,
+      action: "Coba minta Claude bikin 1 Artifact yang berguna buat bisnis/kerjaan kamu. Screenshot hasilnya."
+    },
+    {
+      id: 7, title: "Graduation: Workflow Tahan Lama", duration: "7 menit",
+      tag: "HARI 7", color: "#FFCD00",
+      art: stickmanGraduate(),
+      hook: "Kelas selesai. Tapi kerja sama Claude baru mulai. Ini cara biar kamu konsisten 6 bulan ke depan.",
+      sections: [
+        { h: "Framework 3D-Check (harian)",
+          ul: [
+            "Daily — 1 prompt produktivitas (email/ringkasan/planning)",
+            "Deep — 1 sesi 30 menit untuk 1 project besar",
+            "Done — refleksi 5 menit: apa yang dibantu Claude hari ini?"
+          ] },
+        { h: "4 jalur lanjutan",
+          ul: [
+            "Deepen — fokus ke 1 use case sampai expert",
+            "Broaden — coba semua fitur Claude (Skills, MCP)",
+            "Automate — sambungkan Claude ke tools harian (Gmail, Notion)",
+            "Build — bikin produk/jasa baru pakai Claude (jasa caption AI, dsb)"
+          ] },
+      ],
+      prompt: `Saya udah belajar Claude 7 hari. Background saya: [JOB]. Goals 90 hari: [GOAL]. Bantu saya bikin rencana belajar lanjutan, fokus 1 jalur dari Deepen/Broaden/Automate/Build, dengan milestone mingguan.`,
+      action: "Tulis 1 kalimat: 'Setelah mini class ini, saya akan ___ tiap hari.' Komitmen kecil > intensitas tinggi."
+    }
+  ];
+
+  // ---------- STICKMAN SVGs ----------
+  function stickmanReading(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="40" r="14"/><path d="M60 54 L60 90"/><path d="M60 64 L48 84"/><path d="M60 64 L72 80"/><path d="M60 90 L48 112"/><path d="M60 90 L72 112"/><rect x="80" y="62" width="38" height="28" fill="#FFCD00" stroke="#111"/><path d="M99 62 L99 90"/><path d="M84 70 L94 70"/><path d="M84 76 L94 76"/><path d="M84 82 L92 82"/><path d="M104 70 L114 70"/><path d="M104 76 L114 76"/><path d="M104 82 L112 82"/></svg>`;}
+  function stickmanWriting(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="38" r="14"/><path d="M56 52 L56 88"/><path d="M56 62 L40 78"/><path d="M56 62 L78 76"/><path d="M56 88 L44 110"/><path d="M56 88 L68 110"/><rect x="86" y="58" width="50" height="34" fill="#fff" stroke="#111"/><path d="M92 68 L130 68"/><path d="M92 74 L126 74"/><path d="M92 80 L122 80"/><path d="M78 76 L92 64" stroke-width="3"/><path d="M76 78 L74 84 L80 82 z" fill="#FFCD00" stroke="#111"/></svg>`;}
+  function stickmanCreator(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="38" r="14"/><path d="M60 52 L60 88"/><path d="M60 62 L40 76"/><path d="M60 62 L78 72"/><path d="M60 88 L48 112"/><path d="M60 88 L72 112"/><rect x="92" y="46" width="30" height="50" rx="4" fill="#FFCD00" stroke="#111"/><circle cx="107" cy="60" r="3" fill="#111"/><circle cx="107" cy="88" r="2"/><path d="M99 70 L115 70"/><path d="M99 76 L115 76"/><path d="M78 72 L92 70"/></svg>`;}
+  function stickmanBusiness(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="38" r="14"/><path d="M60 52 L60 88"/><path d="M60 62 L42 76"/><path d="M60 62 L80 76"/><path d="M60 88 L48 112"/><path d="M60 88 L72 112"/><path d="M48 60 L72 60"/><circle cx="120" cy="74" r="18" fill="#FFCD00" stroke="#111"/><text x="120" y="80" font-family="Arial" font-size="18" font-weight="900" text-anchor="middle" fill="#111" stroke="none">Rp</text><path d="M80 76 L102 74"/></svg>`;}
+  function stickmanJuggle(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="85" cy="44" r="14"/><path d="M85 58 L85 92"/><path d="M85 66 L70 50"/><path d="M85 66 L100 50"/><path d="M85 92 L72 114"/><path d="M85 92 L98 114"/><circle cx="60" cy="40" r="6" fill="#FFCD00" stroke="#111"/><circle cx="110" cy="40" r="6" fill="#FFCD00" stroke="#111"/><circle cx="85" cy="20" r="6" fill="#FFCD00" stroke="#111"/></svg>`;}
+  function stickmanMagic(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="40" r="14"/><path d="M60 54 L60 90"/><path d="M60 64 L42 78"/><path d="M60 64 L82 56"/><path d="M60 90 L46 112"/><path d="M60 90 L74 112"/><path d="M82 56 L120 32" stroke-width="3"/><circle cx="120" cy="32" r="3" fill="#FFCD00" stroke="#111"/><path d="M126 26 l4 -4 M132 32 l5 0 M126 38 l4 4 M114 26 l-4 -4 M108 32 l-5 0" stroke="#FFCD00" stroke-width="2"/></svg>`;}
+  function stickmanGraduate(){return `<svg width="170" height="120" viewBox="0 0 170 120" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="42" r="14"/><polygon points="62,32 98,32 80,22" fill="#111"/><path d="M98 32 l3 8 l-3 -2"/><path d="M80 56 L80 90"/><path d="M80 66 L62 80"/><path d="M80 66 L98 80"/><path d="M80 90 L66 112"/><path d="M80 90 L94 112"/><circle cx="105" cy="68" r="3" fill="#FFCD00" stroke="#111"/></svg>`;}
+
+  // ---------- RENDER LESSON LISTS ----------
+  function renderLessonList(targetId, slice){
+    const el = document.getElementById(targetId);
+    if(!el) return;
+    const items = LESSONS.slice(0, slice || LESSONS.length);
+    el.innerHTML = items.map(L => {
+      const done = window.completed && window.completed.has(L.id);
+      return `<div class="lesson" onclick="openLesson(${L.id})">
+        <div class="num">${L.id}</div>
+        <div class="info">
+          <div class="t">${L.title}</div>
+          <div class="d">${L.tag} • ${L.duration}</div>
+        </div>
+        <span class="badge ${done?'done':''}">${done?'✓ Selesai':'Mulai'}</span>
+        <span class="chev">›</span>
+      </div>`;
+    }).join("");
+  }
+
+  // ---------- OPEN LESSON ----------
+  window.completed = new Set();
+  function openLesson(id){
+    const L = LESSONS.find(x => x.id === id);
+    if(!L) return;
+    const body = document.getElementById("lesson-detail-body");
+    const sectionsHTML = L.sections.map(s => {
+      let inner = `<h3>${s.h}</h3>`;
+      if(s.p){ inner += s.p.split("\n").map(line => `<p>${line || "&nbsp;"}</p>`).join(""); }
+      if(s.ul){ inner += `<ul>${s.ul.map(li => `<li>${li}</li>`).join("")}</ul>`; }
+      if(s.ol){ inner += `<ul style="list-style:decimal;">${s.ol.map(li => `<li>${li}</li>`).join("")}</ul>`; }
+      return inner;
+    }).join("");
+
+    const isLast = L.id === 7;
+    body.innerHTML = `
+      <div class="lesson-hero">
+        <div class="tag">${L.tag} • ${L.duration}</div>
+        <h2>${L.title}</h2>
+        <div class="sub">${L.hook}</div>
+        <div class="art">${L.art}</div>
+      </div>
+      <div class="lesson-body">
+        ${sectionsHTML}
+        <h3>🎯 Coba Sekarang</h3>
+        <div class="prompt-box"><span class="pl">PROMPT</span>${L.prompt}</div>
+        <div class="callout"><strong>Tugas Praktek</strong>${L.action}</div>
+        <button class="cta-btn" onclick="markDone(${L.id})">✓ Tandai Selesai</button>
+
+        <div class="cta-card mt-18">
+          <div class="label">⚡ KELAS SPESIAL 2026</div>
+          <h3>Mau bikin AI ini hasilkan CUAN beneran lewat WA?</h3>
+          <p>Mini class = teori dasar. Kelas PEBISNIS.DIGITAL — RAHASIA JUALAN DI WHATSAPP DIBANTU AI 2026 = praktek workflow harian sampai closing.</p>
+          <a class="cta-btn" href="https://chat.whatsapp.com/GLT3uD2fCtY7KzAMUz21pC" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#111"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            Join Waiting List Kelas Spesial
+          </a>
+        </div>
+      </div>
+    `;
+    nav("lesson-detail");
+    document.getElementById("content").scrollTop = 0;
+  }
+
+  function markDone(id){
+    window.completed.add(id);
+    updateProgress();
+    if(window.completed.size === LESSONS.length){
+      nav("selesai");
+    } else {
+      nav("belajar");
+    }
+  }
+
+  function updateProgress(){
+    const done = window.completed.size;
+    const pct = Math.round((done / LESSONS.length) * 100);
+    const fill = document.getElementById("progress-bar-fill");
+    const txt = document.getElementById("progress-text");
+    if(fill) fill.style.width = pct + "%";
+    if(txt) txt.textContent = `${done} dari ${LESSONS.length} sesi selesai`;
+    // re-render lists to update badges
+    renderLessonList("lesson-list-home", 4);
+    renderLessonList("lesson-list-full");
+  }
+
+  // ---------- NAV ----------
+  function nav(id){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById(id);
+    if(target) target.classList.add("active");
+    document.querySelectorAll(".navbtn").forEach(b => b.classList.remove("active"));
+    // map detail screens to nav highlight
+    const navMap = {
+      "home":"home", "belajar":"belajar", "lesson-detail":"belajar",
+      "bonus-prompts":"bonus-prompts", "bonus-glosarium":"belajar",
+      "bonus-faq":"belajar", "about":"about", "selesai":"belajar"
+    };
+    const navId = navMap[id] || id;
+    const navBtn = document.querySelector(`.navbtn[data-target="${navId}"]`);
+    if(navBtn) navBtn.classList.add("active");
+    document.getElementById("content").scrollTop = 0;
+  }
+
+  // ---------- INIT ----------
+  renderLessonList("lesson-list-home", 4);
+  renderLessonList("lesson-list-full");
+  updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Admin — PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #FAFAFA;
+      --muted: #666; --err: #FF3B3B; --ok: #28a745;
+    }
+    html, body {
+      font-family: "Space Grotesk", -apple-system, system-ui, sans-serif;
+      background: var(--bg); color: var(--b); min-height: 100vh;
+    }
+    .wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%; max-width: 400px; background: var(--w);
+      border: 3px solid var(--b); border-radius: 14px;
+      padding: 32px 28px; box-shadow: 8px 8px 0 var(--b);
+    }
+    .brand {
+      text-align: center; margin-bottom: 28px;
+    }
+    .brand .logo {
+      font-family: "Archivo", sans-serif; font-weight: 900; font-size: 22px;
+      background: var(--b); color: var(--y); display: inline-block;
+      padding: 5px 12px; border-radius: 5px; letter-spacing: -0.02em;
+    }
+    .brand .sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    h1 {
+      font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800;
+      margin-bottom: 4px; text-align: center;
+    }
+    .desc { color: var(--muted); font-size: 13px; text-align: center; margin-bottom: 24px; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%; padding: 11px 13px; font-size: 15px; font-family: inherit;
+      border: 2px solid var(--b); border-radius: 8px; background: var(--w);
+    }
+    .field input:focus {
+      outline: none; box-shadow: 4px 4px 0 var(--y);
+    }
+    .submit {
+      width: 100%; padding: 14px; font-size: 15px; font-weight: 800;
+      font-family: "Archivo", sans-serif; background: var(--b); color: var(--y);
+      border: 3px solid var(--b); border-radius: 10px; cursor: pointer;
+      margin-top: 8px; letter-spacing: 0.03em; transition: all 0.15s;
+    }
+    .submit:hover:not(:disabled) {
+      background: var(--y); color: var(--b);
+      box-shadow: 6px 6px 0 var(--b); transform: translate(-3px, -3px);
+    }
+    .submit:disabled { opacity: 0.6; cursor: wait; }
+    .alert {
+      padding: 11px 13px; border-radius: 7px; margin-bottom: 14px;
+      font-size: 13px; font-weight: 500; display: none;
+    }
+    .alert.show { display: block; }
+    .alert-err { background: #fff5f5; border: 2px solid var(--err); color: #8b1a1a; }
+    .alert-ok  { background: #f0f9f4; border: 2px solid var(--ok); color: #155724; }
+    .footer {
+      text-align: center; margin-top: 16px; font-size: 11px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <div class="brand">
+        <div class="logo">PEBISNIS.DIGITAL</div>
+        <div class="sub">Admin Panel · Edisi 2026</div>
+      </div>
+      <h1>Login Admin</h1>
+      <p class="desc">Masuk untuk mengelola pendaftar & komisi</p>
+
+      <div id="alert" class="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required autocomplete="username" autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="submit" id="btnLogin">MASUK →</button>
+      </form>
+
+      <div class="footer">
+        © 2026 PEBISNIS.DIGITAL — restricted area
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showAlert(msg, type) {
+      const a = document.getElementById('alert');
+      a.className = 'alert show alert-' + (type || 'err');
+      a.textContent = msg;
+    }
+    function clearAlert() {
+      const a = document.getElementById('alert');
+      a.className = 'alert';
+      a.textContent = '';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.textContent = 'MEMPROSES...';
+
+      const fd = new FormData(e.target);
+      try {
+        const res = await fetch('/api/admin-login.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          showAlert('✓ Login sukses, mengarahkan...', 'ok');
+          if (json.must_change_password) {
+            sessionStorage.setItem('must_change_password', '1');
+          }
+          setTimeout(() => { window.location.href = json.redirect || '/admin/index.html'; }, 500);
+        } else {
+          showAlert(json.error || 'Login gagal', 'err');
+          btn.disabled = false;
+          btn.textContent = 'MASUK →';
+        }
+      } catch (err) {
+        console.error(err);
+        showAlert('Koneksi bermasalah. Cek internet.', 'err');
+        btn.disabled = false;
+        btn.textContent = 'MASUK →';
+      }
+    });
+  </script>
+</body>
+</html>

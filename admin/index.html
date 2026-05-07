@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin — PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #F5F5F5;
+      --card: #FFF; --muted: #666; --border: #E5E5E5;
+      --pending: #f59e0b; --lunas: #10b981; --ditolak: #ef4444; --expired: #6b7280;
+    }
+    html, body {
+      font-family: "Space Grotesk", -apple-system, system-ui, sans-serif;
+      background: var(--bg); color: var(--b); min-height: 100vh; font-size: 14px;
+    }
+    .layout {
+      display: grid; grid-template-columns: 220px 1fr; min-height: 100vh;
+    }
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--b); color: var(--w); padding: 20px 0; position: sticky; top: 0;
+      height: 100vh; overflow-y: auto;
+    }
+    .sb-brand {
+      padding: 0 20px 20px; border-bottom: 1px solid #333; margin-bottom: 16px;
+    }
+    .sb-brand .logo {
+      font-family: "Archivo", sans-serif; font-weight: 900; font-size: 16px;
+      background: var(--y); color: var(--b); padding: 4px 10px; border-radius: 5px;
+      display: inline-block;
+    }
+    .sb-brand .sub { font-size: 11px; color: #888; margin-top: 6px; }
+    .sb-section {
+      padding: 0 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #888; font-weight: 600; margin: 16px 0 8px;
+    }
+    .sb-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 20px; color: #ccc; text-decoration: none; font-size: 13px;
+      font-weight: 500; cursor: pointer;
+    }
+    .sb-link:hover { background: #1a1a1a; color: var(--w); }
+    .sb-link.active { background: var(--y); color: var(--b); font-weight: 700; }
+    .sb-badge {
+      background: rgba(255,255,255,0.1); color: var(--w);
+      font-size: 11px; padding: 2px 7px; border-radius: 99px; font-weight: 600;
+    }
+    .sb-link.active .sb-badge { background: rgba(0,0,0,0.15); color: var(--b); }
+    .sb-link.danger { color: #f87171; }
+
+    /* MAIN */
+    .main { padding: 20px 24px; overflow-y: auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    .topbar h1 {
+      font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800;
+    }
+    .topbar .who { font-size: 12px; color: var(--muted); text-align: right; }
+    .topbar .who b { color: var(--b); }
+
+    /* STATS CARDS */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stat {
+      background: var(--card); padding: 14px 16px; border-radius: 10px;
+      border: 2px solid var(--b);
+    }
+    .stat .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .stat .val { font-family: "Archivo", sans-serif; font-size: 24px; font-weight: 800; margin-top: 2px; }
+    .stat.pending .val { color: var(--pending); }
+    .stat.lunas .val { color: var(--lunas); }
+    .stat.ditolak .val { color: var(--ditolak); }
+
+    /* TOOLBAR */
+    .toolbar {
+      display: flex; gap: 10px; align-items: center; margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar input, .toolbar select {
+      padding: 8px 12px; font-size: 13px; font-family: inherit;
+      border: 2px solid var(--b); border-radius: 7px; background: var(--w);
+    }
+    .toolbar input:focus, .toolbar select:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .toolbar .search { flex: 1; min-width: 200px; }
+    .toolbar .reload {
+      background: var(--b); color: var(--y); border: 2px solid var(--b);
+      padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      background: var(--card); border: 2px solid var(--b); border-radius: 10px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #1a1a1a; color: var(--w); }
+    th, td { padding: 10px 12px; text-align: left; font-size: 13px; }
+    th { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr { border-top: 1px solid var(--border); }
+    tbody tr:hover { background: #fff9d6; cursor: pointer; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 99px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .badge-PENDING { background: #fef3c7; color: #92400e; }
+    .badge-LUNAS   { background: #d1fae5; color: #065f46; }
+    .badge-DITOLAK { background: #fee2e2; color: #991b1b; }
+    .badge-EXPIRED { background: #e5e7eb; color: #374151; }
+    .badge-VIP { background: var(--b); color: var(--y); }
+    .badge-REGULER { background: #e5e7eb; color: var(--b); }
+    .empty { padding: 60px 20px; text-align: center; color: var(--muted); }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--w); border: 3px solid var(--b); border-radius: 14px;
+      max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;
+      box-shadow: 8px 8px 0 var(--b);
+    }
+    .modal-head {
+      padding: 18px 22px; border-bottom: 2px solid var(--b);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-head h2 { font-family: "Archivo", sans-serif; font-size: 18px; font-weight: 800; }
+    .modal-close {
+      background: none; border: 0; font-size: 24px; cursor: pointer; line-height: 1;
+    }
+    .modal-body { padding: 18px 22px; }
+    .modal-foot {
+      padding: 14px 22px; border-top: 2px solid var(--b); background: var(--bg);
+      display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;
+    }
+    .info-grid { display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; font-size: 13px; }
+    .info-grid .lbl { color: var(--muted); font-weight: 600; }
+    .info-grid .val { font-weight: 500; word-break: break-word; }
+    .info-grid .val a { color: #1a73e8; text-decoration: none; }
+    .info-grid .val a:hover { text-decoration: underline; }
+    .info-section { margin-bottom: 16px; }
+    .info-section h3 {
+      font-size: 12px; text-transform: uppercase; color: var(--muted);
+      font-weight: 700; margin-bottom: 8px; letter-spacing: 0.04em;
+    }
+    .textarea {
+      width: 100%; padding: 10px 12px; font-family: inherit; font-size: 13px;
+      border: 2px solid var(--b); border-radius: 7px; resize: vertical;
+      min-height: 60px;
+    }
+    .textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .btn {
+      padding: 10px 18px; font-size: 13px; font-weight: 700;
+      border: 2px solid var(--b); border-radius: 7px; cursor: pointer;
+      font-family: inherit; transition: all 0.15s;
+    }
+    .btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--b); }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+    .btn-primary { background: #10b981; color: var(--w); }
+    .btn-danger  { background: var(--ditolak); color: var(--w); }
+    .btn-secondary { background: var(--w); color: var(--b); }
+    .btn-link {
+      background: var(--y); color: var(--b);
+      display: inline-block; text-decoration: none;
+    }
+    .result-box {
+      background: #f0f9f4; border: 2px solid #10b981; border-radius: 8px;
+      padding: 14px; margin-top: 12px;
+    }
+    .result-box.err { background: #fff5f5; border-color: var(--ditolak); }
+    .copy-block {
+      background: var(--bg); border: 1px dashed var(--muted); border-radius: 6px;
+      padding: 10px 12px; font-family: monospace; font-size: 12px;
+      white-space: pre-wrap; word-break: break-all; margin-top: 8px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; padding-bottom: 8px; }
+      .sb-section { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .main { padding: 14px; }
+      .table-wrap { font-size: 12px; overflow-x: auto; }
+      th, td { padding: 8px; font-size: 12px; }
+      .info-grid { grid-template-columns: 1fr; gap: 4px; }
+      .info-grid .lbl { margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="logo">PEBISNIS.DIGITAL</div>
+        <div class="sub">Admin Panel</div>
+      </div>
+
+      <div class="sb-section">Pendaftar</div>
+      <a class="sb-link active" data-filter="ALL">
+        <span>Semua</span>
+        <span class="sb-badge" id="badge-all">0</span>
+      </a>
+      <a class="sb-link" data-filter="PENDING">
+        <span>⏳ Pending</span>
+        <span class="sb-badge" id="badge-PENDING">0</span>
+      </a>
+      <a class="sb-link" data-filter="LUNAS">
+        <span>✅ Lunas</span>
+        <span class="sb-badge" id="badge-LUNAS">0</span>
+      </a>
+      <a class="sb-link" data-filter="DITOLAK">
+        <span>❌ Ditolak</span>
+        <span class="sb-badge" id="badge-DITOLAK">0</span>
+      </a>
+
+      <div class="sb-section">Affiliate</div>
+      <a class="sb-link" href="/admin/komisi.html"><span>💰 Komisi</span></a>
+
+      <div class="sb-section">Database</div>
+      <a class="sb-link" href="/admin/member.html"><span>👥 Member</span></a>
+
+      <div class="sb-section">Promo</div>
+      <a class="sb-link" href="/admin/kupon.html"><span>🎟️ Kupon</span></a>
+
+      <div class="sb-section">Lainnya</div>
+      <a class="sb-link" href="/admin/setting.html"><span>⚙️ Setting</span></a>
+      <a class="sb-link" id="btnLogout"><span>🚪 Logout</span></a>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+
+      <div class="topbar">
+        <h1>Dashboard Pendaftar</h1>
+        <div class="who">
+          Login sebagai<br>
+          <b id="adminName">—</b>
+        </div>
+      </div>
+
+      <!-- PERIOD TOGGLE untuk OMSET / PROFIT -->
+      <div style="margin-bottom:10px;display:flex;gap:6px;align-items:center">
+        <span style="font-size:12px;color:var(--muted);font-weight:600">Periode:</span>
+        <button class="btn btn-secondary period-btn active" data-period="all" style="padding:5px 12px;font-size:12px">Semua Waktu</button>
+        <button class="btn btn-secondary period-btn" data-period="month" style="padding:5px 12px;font-size:12px">Bulan Ini</button>
+      </div>
+
+      <!-- STATS UTAMA: Omset, Profit, Komisi -->
+      <div class="stats" style="margin-bottom:10px">
+        <div class="stat" style="border-left:6px solid #10b981">
+          <div class="lbl">💰 Omset</div>
+          <div class="val" id="stat-omset" style="color:#10b981;font-size:20px">—</div>
+        </div>
+        <div class="stat" style="border-left:6px solid #1a73e8">
+          <div class="lbl">📈 Profit</div>
+          <div class="val" id="stat-profit" style="color:#1a73e8;font-size:20px">—</div>
+        </div>
+        <div class="stat" style="border-left:6px solid #f59e0b">
+          <div class="lbl">💸 Komisi Cair</div>
+          <div class="val" id="stat-komisi" style="color:#f59e0b;font-size:20px">—</div>
+        </div>
+        <div class="stat" style="border-left:6px solid #6b7280">
+          <div class="lbl">👥 Total Member</div>
+          <div class="val" id="stat-member" style="color:#1a1a1a;font-size:20px">—</div>
+        </div>
+      </div>
+
+      <!-- STATS PENDAFTAR -->
+      <div class="stats">
+        <div class="stat pending">
+          <div class="lbl">Menunggu Verifikasi</div>
+          <div class="val" id="stat-PENDING">—</div>
+        </div>
+        <div class="stat lunas">
+          <div class="lbl">Sudah Lunas</div>
+          <div class="val" id="stat-LUNAS">—</div>
+        </div>
+        <div class="stat ditolak">
+          <div class="lbl">Ditolak</div>
+          <div class="val" id="stat-DITOLAK">—</div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Total Pendaftar</div>
+          <div class="val" id="stat-TOTAL">—</div>
+        </div>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <input type="text" id="search" class="search" placeholder="Cari nama, WA, email, atau kode..." />
+        <select id="paketFilter">
+          <option value="ALL">Semua Paket</option>
+          <option value="REGULER">REGULER</option>
+          <option value="VIP">VIP</option>
+        </select>
+        <button class="reload" id="btnReload">🔄 Reload</button>
+        <button class="reload" id="btnAdd" style="background:#10b981;color:#fff">+ Tambah Manual</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tanggal</th>
+              <th>Nama</th>
+              <th>WA</th>
+              <th>Paket</th>
+              <th>Nominal</th>
+              <th>Affiliate</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="9" class="empty">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============ MODAL DETAIL ============ -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Detail Pendaftar</h2>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        Loading...
+      </div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentFilter = 'ALL';
+    let currentData = [];
+
+    // ============ INIT ============
+    async function init() {
+      await loadList();
+      // Bind filter clicks
+      document.querySelectorAll('[data-filter]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.querySelectorAll('[data-filter]').forEach(x => x.classList.remove('active'));
+          el.classList.add('active');
+          currentFilter = el.dataset.filter;
+          loadList();
+        });
+      });
+      document.getElementById('btnReload').addEventListener('click', loadList);
+      document.getElementById('btnAdd').addEventListener('click', openAddModal);
+      document.getElementById('paketFilter').addEventListener('change', loadList);
+      // Search debounced
+      let st;
+      document.getElementById('search').addEventListener('input', () => {
+        clearTimeout(st); st = setTimeout(loadList, 300);
+      });
+      document.getElementById('btnLogout').addEventListener('click', logout);
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      document.getElementById('modal').addEventListener('click', (e) => {
+        if (e.target.id === 'modal') closeModal();
+      });
+    }
+
+    // ============ LOAD LIST ============
+    async function loadList() {
+      const params = new URLSearchParams({
+        status: currentFilter,
+        paket: document.getElementById('paketFilter').value,
+        search: document.getElementById('search').value.trim(),
+        limit: '100'
+      });
+      try {
+        const res = await fetch('/api/admin-pendaftar-list.php?' + params);
+        const json = await res.json();
+        if (!json.ok) {
+          if (res.status === 401) { window.location.href = '/admin/login.html'; return; }
+          alert(json.error || 'Gagal memuat data');
+          return;
+        }
+        currentData = json.data;
+        renderTable(json.data);
+        renderStats(json.summary, json.total);
+        renderBadges(json.summary, json.total);
+        loadStatsCards(); // refresh omset/profit setiap loadList
+      } catch (err) {
+        console.error(err);
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="9" class="empty">Gagal load. Cek koneksi.</td></tr>';
+      }
+    }
+
+    // Period toggle untuk Omset/Profit cards
+    let currentPeriod = 'all';
+    let lastStats = null;
+    async function loadStatsCards() {
+      try {
+        const res = await fetch('/api/admin-stats.php');
+        const j = await res.json();
+        if (!j.ok) return;
+        lastStats = j.summary;
+        renderStatsCards();
+      } catch (e) { console.error(e); }
+    }
+    function renderStatsCards() {
+      if (!lastStats) return;
+      const s = lastStats;
+      const isMonth = currentPeriod === 'month';
+      document.getElementById('stat-omset').textContent  = isMonth ? s.omset_month_fmt  : s.omset_total_fmt;
+      document.getElementById('stat-profit').textContent = isMonth ? s.profit_month_fmt : s.profit_total_fmt;
+      document.getElementById('stat-komisi').textContent = isMonth ? s.komisi_cair_month_fmt : s.komisi_cair_fmt;
+      document.getElementById('stat-member').textContent = s.total_member;
+    }
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPeriod = btn.dataset.period;
+        renderStatsCards();
+      });
+    });
+
+    function renderTable(rows) {
+      const tb = document.getElementById('tableBody');
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="9" class="empty">Tidak ada data.</td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.map(r => {
+        const refCol = r.referrer_nama
+          ? `<span style="font-size:11px"><b>${esc(r.referrer_nama)}</b><br><code style="color:#666">${esc(r.ref_kode)}</code></span>`
+          : (r.ref_kode ? `<code style="font-size:10px;color:#999">${esc(r.ref_kode)}</code><br><span style="font-size:10px;color:#ef4444">(referrer N/A)</span>` : '<span style="color:#bbb">—</span>');
+        return `
+        <tr data-id="${r.id}">
+          <td>#${r.id}</td>
+          <td>${r.tanggal_fmt}</td>
+          <td><b>${esc(r.nama)}</b></td>
+          <td><a href="${r.no_wa_link}" target="_blank" onclick="event.stopPropagation()">${esc(r.no_wa)}</a></td>
+          <td><span class="badge badge-${r.paket}">${r.paket}</span></td>
+          <td>${r.nominal_fmt}</td>
+          <td>${refCol}</td>
+          <td><span class="badge badge-${r.status}">${r.status}</span></td>
+          <td><button class="btn btn-secondary" onclick="event.stopPropagation(); openDetail(${r.id})">Detail</button></td>
+        </tr>
+      `;
+      }).join('');
+      // Klik row buka detail juga
+      tb.querySelectorAll('tr[data-id]').forEach(tr => {
+        tr.addEventListener('click', () => openDetail(parseInt(tr.dataset.id)));
+      });
+    }
+
+    function renderStats(s, total) {
+      document.getElementById('stat-PENDING').textContent = s.PENDING || 0;
+      document.getElementById('stat-LUNAS').textContent   = s.LUNAS   || 0;
+      document.getElementById('stat-DITOLAK').textContent = s.DITOLAK || 0;
+      const all = (s.PENDING||0) + (s.LUNAS||0) + (s.DITOLAK||0) + (s.EXPIRED||0);
+      document.getElementById('stat-TOTAL').textContent = all;
+    }
+
+    function renderBadges(s, total) {
+      const all = (s.PENDING||0) + (s.LUNAS||0) + (s.DITOLAK||0) + (s.EXPIRED||0);
+      document.getElementById('badge-all').textContent     = all;
+      document.getElementById('badge-PENDING').textContent = s.PENDING || 0;
+      document.getElementById('badge-LUNAS').textContent   = s.LUNAS   || 0;
+      document.getElementById('badge-DITOLAK').textContent = s.DITOLAK || 0;
+    }
+
+    // ============ DETAIL MODAL ============
+    async function openDetail(id) {
+      document.getElementById('modal').classList.add('show');
+      document.getElementById('modalBody').innerHTML = 'Loading…';
+      document.getElementById('modalFoot').innerHTML = '';
+
+      try {
+        const res = await fetch('/api/admin-pendaftar-detail.php?id=' + id);
+        const json = await res.json();
+        if (!json.ok) {
+          document.getElementById('modalBody').innerHTML = '<div class="result-box err">' + esc(json.error || 'Gagal load') + '</div>';
+          return;
+        }
+        renderDetail(json);
+      } catch (err) {
+        document.getElementById('modalBody').innerHTML = '<div class="result-box err">Koneksi error: ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function renderDetail(d) {
+      const p = d.pendaftar, m = d.member, r = d.referrer;
+      document.getElementById('modalTitle').textContent = `Detail #${p.id} — ${p.nama}`;
+
+      let html = `
+        <div class="info-section">
+          <h3>Data Pendaftar</h3>
+          <div class="info-grid">
+            <div class="lbl">Kode unik</div><div class="val"><code>${esc(p.kode_unik)}</code></div>
+            <div class="lbl">Nama</div><div class="val"><b>${esc(p.nama)}</b></div>
+            <div class="lbl">WhatsApp</div><div class="val"><a href="${p.no_wa_link}" target="_blank">${esc(p.no_wa)}</a></div>
+            <div class="lbl">Email</div><div class="val">${esc(p.email)}</div>
+            <div class="lbl">Kota</div><div class="val">${esc(p.kota || '-')}</div>
+            <div class="lbl">Paket</div><div class="val"><span class="badge badge-${p.paket}">${p.paket}</span></div>
+            <div class="lbl">Nominal</div><div class="val"><b>${p.nominal_fmt}</b></div>
+            <div class="lbl">Status</div><div class="val"><span class="badge badge-${p.status}">${p.status}</span></div>
+            <div class="lbl">Tanggal daftar</div><div class="val">${p.tanggal_fmt}</div>
+            ${p.ref_kode ? `<div class="lbl">Ref kode (affiliate)</div><div class="val"><code>${esc(p.ref_kode)}</code></div>` : ''}
+          </div>
+        </div>
+      `;
+
+      if (r) {
+        html += `
+          <div class="info-section">
+            <h3>Direferral oleh</h3>
+            <div class="info-grid">
+              <div class="lbl">Nama</div><div class="val">${esc(r.nama)}</div>
+              <div class="lbl">Kode affiliate</div><div class="val"><code>${esc(r.affiliate_kode)}</code></div>
+              <div class="lbl">Paket referrer</div><div class="val"><span class="badge badge-${r.paket}">${r.paket}</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (m) {
+        html += `
+          <div class="info-section">
+            <h3>Akses Member (LUNAS)</h3>
+            <div class="info-grid">
+              <div class="lbl">Token akses</div><div class="val"><code style="font-size:11px">${esc(m.token)}</code></div>
+              <div class="lbl">Affiliate kode</div><div class="val"><code>${esc(m.affiliate_kode)}</code></div>
+              <div class="lbl">Link member</div><div class="val"><a href="${esc(m.member_url)}" target="_blank">${esc(m.member_url)}</a></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (p.status === 'PENDING') {
+        html += `
+          <div class="info-section">
+            <h3>Catatan / Alasan</h3>
+            <textarea class="textarea" id="catatanInput" placeholder="(opsional) Tulis catatan internal atau alasan tolak..."></textarea>
+          </div>
+          <div id="resultArea"></div>
+        `;
+        document.getElementById('modalFoot').innerHTML = `
+          <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+          <button class="btn" style="background:#fee2e2;color:#991b1b;border-color:#991b1b" onclick="hapusPendaftar(${p.id}, '${esc(p.nama)}')">🗑️ Hapus</button>
+          <button class="btn btn-danger" onclick="verifikasi(${p.id}, 'tolak')">❌ Tolak</button>
+          <button class="btn btn-primary" onclick="verifikasi(${p.id}, 'lunas')">✅ Verifikasi LUNAS</button>
+        `;
+      } else {
+        document.getElementById('modalFoot').innerHTML = `
+          <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+          <button class="btn" style="background:#fee2e2;color:#991b1b;border-color:#991b1b" onclick="hapusPendaftar(${p.id}, '${esc(p.nama)}')">🗑️ Hapus</button>
+        `;
+      }
+
+      // Log riwayat (kalau ada)
+      if (d.log && d.log.length) {
+        html += `
+          <div class="info-section">
+            <h3>Riwayat (${d.log.length})</h3>
+            <div style="max-height:160px;overflow-y:auto;font-size:12px">
+              ${d.log.map(l => `
+                <div style="padding:6px 0;border-bottom:1px dashed #ddd">
+                  <b>${esc(l.aksi)}</b> · ${esc(l.waktu_fmt)} ${l.admin_username ? '· @'+esc(l.admin_username) : ''}
+                  <div style="color:#666;font-size:11px">${esc(l.detail)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('modalBody').innerHTML = html;
+    }
+
+    async function verifikasi(id, aksi) {
+      const labelAksi = aksi === 'lunas' ? 'verifikasi LUNAS' : 'TOLAK';
+      if (!confirm(`Yakin mau ${labelAksi} pendaftar #${id}? Aksi ini tidak bisa di-undo.`)) return;
+
+      const catatan = document.getElementById('catatanInput')?.value || '';
+      const fd = new FormData();
+      fd.append('id', id);
+      fd.append('aksi', aksi);
+      fd.append('catatan', catatan);
+
+      const buttons = document.querySelectorAll('.modal-foot .btn');
+      buttons.forEach(b => b.disabled = true);
+
+      try {
+        const res = await fetch('/api/admin-verifikasi.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (!json.ok) {
+          alert(json.error || 'Gagal verifikasi');
+          buttons.forEach(b => b.disabled = false);
+          return;
+        }
+
+        // Show result
+        const ra = document.getElementById('resultArea');
+        let resultHtml = `<div class="result-box">`;
+        if (aksi === 'lunas') {
+          resultHtml += `<b>✅ LUNAS!</b> Member sudah dibuat.<br>`;
+          if (json.komisi) {
+            resultHtml += `<br>💰 Komisi affiliate dibuat: <b>Rp ${json.komisi.nominal_komisi.toLocaleString('id-ID')}</b> untuk <b>${esc(json.komisi.referrer_nama)}</b> (${esc(json.komisi.referrer_kode)})<br>`;
+          }
+          resultHtml += `<br>📱 <b>Kirim akses ke user via WA:</b><br>`;
+          resultHtml += `<a href="${esc(json.wa_link)}" target="_blank" class="btn btn-link" style="margin-top:6px">Buka WhatsApp Web</a>`;
+          resultHtml += `<div style="font-size:11px;margin-top:8px;color:#666">Atau copy-paste pesan ini manual:</div>`;
+          resultHtml += `<div class="copy-block">${esc(json.wa_message)}</div>`;
+        } else {
+          resultHtml += `<b>❌ Ditolak.</b> Status pendaftar diubah ke DITOLAK.<br>`;
+          resultHtml += `<br><a href="${esc(json.wa_link)}" target="_blank" class="btn btn-link">Kirim notifikasi via WA (opsional)</a>`;
+        }
+        resultHtml += `</div>`;
+        ra.innerHTML = resultHtml;
+
+        // Refresh list di belakang
+        loadList();
+        // Sembunyikan tombol verifikasi (sudah selesai)
+        document.getElementById('modalFoot').innerHTML = `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`;
+      } catch (err) {
+        alert('Koneksi error: ' + err.message);
+        buttons.forEach(b => b.disabled = false);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+    }
+
+    // ============ HAPUS PENDAFTAR ============
+    async function hapusPendaftar(id, nama) {
+      const c1 = confirm(`⚠️ HAPUS PENDAFTAR #${id} (${nama})?\n\nIni akan menghapus PERMANEN:\n• Data pendaftar\n• Data member (kalau ada)\n• Semua komisi affiliate terkait\n\nLanjutkan?`);
+      if (!c1) return;
+      const txt = prompt(`Untuk konfirmasi, ketik HAPUS (huruf kapital):`);
+      if (txt !== 'HAPUS') { alert('Dibatalkan — confirm text salah.'); return; }
+      const alasan = prompt('Alasan penghapusan (opsional, untuk audit log):') || '';
+
+      try {
+        const fd = new FormData();
+        fd.append('id', id);
+        fd.append('confirm_text', 'HAPUS');
+        fd.append('alasan', alasan);
+        const res = await fetch('/api/admin-pendaftar-delete.php', { method:'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          alert(`✓ Pendaftar #${id} (${nama}) dihapus permanen.`);
+          closeModal();
+          loadList();
+        } else {
+          alert(json.error || 'Gagal hapus');
+        }
+      } catch (e) { alert('Koneksi error: ' + e.message); }
+    }
+
+    // ============ MANUAL ADD ============
+    function openAddModal() {
+      const html = `
+        <div class="modal-overlay show" id="addModal" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px">
+          <div class="modal" style="background:#fff;border:3px solid #000;border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:8px 8px 0 #000">
+            <div class="modal-head" style="padding:16px 20px;border-bottom:2px solid #000;display:flex;justify-content:space-between;align-items:center">
+              <h2 style="font-family:'Archivo';font-size:17px;font-weight:800">+ Tambah Pendaftar Manual</h2>
+              <button class="modal-close" onclick="document.getElementById('addModal').remove()" style="background:none;border:0;font-size:22px;cursor:pointer">×</button>
+            </div>
+            <div class="modal-body" style="padding:16px 20px">
+              <div id="addAlert" class="alert"></div>
+              <form id="addForm" autocomplete="off">
+                <div class="field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Nama Lengkap *</label><input type="text" name="nama" required style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px"></div>
+                <div class="field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Email *</label><input type="email" name="email" required style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px"></div>
+                <div class="field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">No. WhatsApp *</label><input type="tel" name="no_wa" required style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px" placeholder="08xxxxxxxxx"></div>
+                <div class="field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Kota</label><input type="text" name="kota" style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                  <div class="field" style="margin:0"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Paket</label>
+                    <select name="paket" style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px">
+                      <option value="REGULER">REGULER</option><option value="VIP">VIP</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin:0"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Status Awal</label>
+                    <select name="status" style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px">
+                      <option value="LUNAS">LUNAS (langsung jadi member)</option>
+                      <option value="PENDING">PENDING (perlu verifikasi)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Kode Affiliate Referrer (optional)</label><input type="text" name="ref_kode" style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px" placeholder="VINIA001 — kosongkan kalau tidak ada"></div>
+                <div class="field"><label style="display:block;font-weight:600;font-size:12px;margin-bottom:4px">Catatan Admin</label><textarea name="catatan" style="width:100%;padding:9px 11px;font-size:14px;border:2px solid #000;border-radius:6px;min-height:50px" placeholder="Mis: order via Tokopedia, transfer manual, dll"></textarea></div>
+              </form>
+            </div>
+            <div class="modal-foot" style="padding:12px 20px;border-top:2px solid #000;background:#f5f5f5;display:flex;gap:10px;justify-content:flex-end">
+              <button class="btn btn-secondary" onclick="document.getElementById('addModal').remove()">Batal</button>
+              <button class="btn btn-primary" id="btnDoAdd">💾 Tambah Pendaftar</button>
+            </div>
+          </div>
+        </div>`;
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      document.body.appendChild(tmp.firstElementChild);
+      document.getElementById('btnDoAdd').addEventListener('click', submitManualAdd);
+    }
+    async function submitManualAdd() {
+      const a = document.getElementById('addAlert');
+      a.className = 'alert';
+      const btn = document.getElementById('btnDoAdd');
+      btn.disabled = true; btn.textContent = 'MENYIMPAN...';
+      try {
+        const fd = new FormData(document.getElementById('addForm'));
+        const res = await fetch('/api/admin-pendaftar-add.php', { method:'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          a.className = 'alert show alert-ok';
+          a.textContent = '✓ Pendaftar #' + json.pendaftar_id + ' berhasil ditambah!';
+          setTimeout(() => { document.getElementById('addModal').remove(); loadList(); }, 800);
+        } else {
+          a.className = 'alert show alert-err';
+          a.textContent = json.error || 'Gagal';
+        }
+      } catch (e) {
+        a.className = 'alert show alert-err';
+        a.textContent = 'Koneksi error: ' + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Tambah Pendaftar';
+      }
+    }
+
+    async function logout() {
+      if (!confirm('Logout sekarang?')) return;
+      try {
+        const res = await fetch('/api/admin-logout.php', { method: 'POST' });
+        const json = await res.json();
+        window.location.href = json.redirect || '/admin/login.html';
+      } catch (err) {
+        window.location.href = '/admin/login.html';
+      }
+    }
+
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    }
+
+    // Cek must change password reminder
+    if (sessionStorage.getItem('must_change_password') === '1') {
+      sessionStorage.removeItem('must_change_password');
+      setTimeout(() => alert('⚠️ Kamu masih pakai password default (admin12345). Segera ganti via menu Setting.'), 500);
+    }
+
+    init();
+  </script>
+</body>
+</html>

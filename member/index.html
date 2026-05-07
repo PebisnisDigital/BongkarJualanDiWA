@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member Area — PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #FAFAFA;
+      --card: #FFF; --muted: #666; --border: #E5E5E5;
+      --vip: #1a1a1a; --reg: #6b7280;
+    }
+    html, body {
+      font-family: "Space Grotesk", -apple-system, system-ui, sans-serif;
+      background: var(--bg); color: var(--b); min-height: 100vh; line-height: 1.5;
+    }
+    .page { max-width: 880px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    /* HEADER */
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px; background: var(--w); border: 2px solid var(--b);
+      border-radius: 12px; margin-bottom: 20px; box-shadow: 4px 4px 0 var(--b);
+    }
+    .header .brand .logo {
+      font-family: "Archivo", sans-serif; font-weight: 900; font-size: 16px;
+      background: var(--b); color: var(--y); padding: 4px 10px; border-radius: 5px;
+      display: inline-block; letter-spacing: -0.02em;
+    }
+    .header .brand .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .header .me { text-align: right; font-size: 13px; }
+    .header .me .nama { font-weight: 700; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 99px;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge-VIP { background: var(--b); color: var(--y); }
+    .badge-REGULER { background: #e5e7eb; color: var(--b); }
+    .btn-logout {
+      background: var(--w); color: var(--b); border: 2px solid var(--b);
+      padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      cursor: pointer; margin-left: 8px;
+    }
+
+    /* HERO WELCOME */
+    .hero {
+      background: var(--y); border: 3px solid var(--b); border-radius: 14px;
+      padding: 22px; margin-bottom: 24px; box-shadow: 6px 6px 0 var(--b);
+    }
+    .hero h1 {
+      font-family: "Archivo", sans-serif; font-size: 24px; font-weight: 900;
+      letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .hero p { margin-top: 8px; font-weight: 500; font-size: 14px; }
+
+    /* SECTION */
+    .section { margin-bottom: 28px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-family: "Archivo", sans-serif; font-size: 18px; font-weight: 800;
+    }
+    .section .meta { font-size: 12px; color: var(--muted); }
+
+    /* MATERI GRID */
+    .materi-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+    }
+    .materi-card {
+      background: var(--card); border: 2px solid var(--b); border-radius: 10px;
+      padding: 16px; cursor: pointer; transition: all 0.15s; text-decoration: none; color: var(--b);
+    }
+    .materi-card:hover {
+      transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--b);
+      background: #fff9d6;
+    }
+    .materi-card .icon { font-size: 28px; margin-bottom: 6px; }
+    .materi-card .judul { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .materi-card .desc { font-size: 12px; color: var(--muted); }
+
+    /* AFFILIATE BOX */
+    .aff-box {
+      background: var(--card); border: 3px solid var(--b); border-radius: 14px;
+      box-shadow: 6px 6px 0 var(--b); overflow: hidden;
+    }
+    .aff-head {
+      background: var(--b); color: var(--y); padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .aff-head h2 {
+      font-family: "Archivo", sans-serif; font-size: 16px; font-weight: 800;
+      color: var(--y);
+    }
+    .aff-head .badge-vip {
+      background: var(--y); color: var(--b); padding: 3px 8px; border-radius: 99px;
+      font-size: 10px; font-weight: 800;
+    }
+    .aff-body { padding: 18px; }
+    .aff-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .aff-stat {
+      background: var(--bg); border: 1.5px solid var(--b); border-radius: 8px;
+      padding: 10px 12px; min-width: 0;
+    }
+    .aff-stat .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .aff-stat .val { font-family: "Archivo", sans-serif; font-size: 18px; font-weight: 800; margin-top: 2px; word-break: break-all; }
+    .aff-stat.pending .val { color: #f59e0b; }
+    .aff-stat.cair .val { color: #10b981; }
+    .aff-stat.click .val { color: #1a73e8; }
+
+    /* Period toggle */
+    .period-toggle { display: inline-flex; gap: 4px; background: var(--bg); border: 1.5px solid var(--b); border-radius: 7px; padding: 3px; margin-bottom: 12px; }
+    .period-btn { padding: 5px 12px; font-size: 11px; font-weight: 700; background: transparent; border: 0; cursor: pointer; border-radius: 5px; font-family: inherit; color: var(--muted); }
+    .period-btn.active { background: var(--y); color: var(--b); }
+
+    /* Share toolkit */
+    .toolkit { background: #fffce0; border: 2px solid var(--b); border-radius: 10px; padding: 14px; margin: 14px 0; }
+    .toolkit h3 { font-family: "Archivo", sans-serif; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+    .toolkit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .copy-block { background: var(--w); border: 1.5px solid var(--b); border-radius: 7px; padding: 10px 12px; margin-bottom: 8px; }
+    .copy-block .copy-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .copy-block .copy-head b { font-size: 12px; font-weight: 800; }
+    .copy-block textarea { width: 100%; min-height: 70px; resize: vertical; font-family: inherit; font-size: 12px; line-height: 1.4; border: 0; padding: 0; background: transparent; outline: none; color: var(--b); }
+    .btn-pill { background: var(--b); color: var(--y); border: 0; padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-pill:hover { background: #333; }
+    .btn-pill.copied { background: #10b981; color: var(--w); }
+
+    /* Big share buttons */
+    .share-big { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .share-big a {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px; border: 2px solid var(--b); border-radius: 8px;
+      font-weight: 800; font-size: 13px; text-decoration: none; cursor: pointer;
+      transition: all .15s; font-family: inherit;
+    }
+    .share-big a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--b); }
+    .share-big .wa-share { background: #25D366; color: var(--w); }
+    .share-big .withdraw { background: var(--b); color: var(--y); }
+
+    /* Conv rate badge */
+    .conv-rate { display: inline-block; background: #1a73e8; color: var(--w); padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+
+    .aff-link-box {
+      background: var(--y); border: 2px solid var(--b); border-radius: 8px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .aff-link-box .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .aff-link-box .kode {
+      font-family: "Archivo", monospace; font-size: 22px; font-weight: 900;
+      letter-spacing: 0.05em; margin: 4px 0;
+    }
+    .aff-link-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .aff-link-row .url {
+      flex: 1; background: var(--w); border: 1.5px solid var(--b); border-radius: 6px;
+      padding: 6px 10px; font-size: 12px; font-family: monospace; word-break: break-all;
+    }
+    .btn-copy {
+      background: var(--b); color: var(--y); border: 0; padding: 6px 12px;
+      border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
+      font-family: inherit; flex-shrink: 0;
+    }
+    .btn-copy:hover { background: #333; }
+    .btn-copy.copied { background: #10b981; }
+
+    .aturan {
+      font-size: 12px; color: var(--muted); margin-bottom: 12px;
+      background: #f9f9f9; padding: 10px 12px; border-radius: 6px; border-left: 3px solid var(--b);
+    }
+    .aturan b { color: var(--b); }
+
+    /* REFERRAL LIST */
+    .ref-list { margin-top: 12px; }
+    .ref-list h3 {
+      font-size: 12px; text-transform: uppercase; color: var(--muted);
+      font-weight: 700; margin-bottom: 8px; letter-spacing: 0.04em;
+    }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ref-table th, .ref-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    .ref-table th { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .ref-table .empty { text-align: center; color: var(--muted); padding: 20px; }
+    .badge-PENDING { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 700; }
+    .badge-CAIR    { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 700; }
+    .badge-DIBATALKAN { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 700; }
+
+    /* LOADING & ERROR */
+    .loading {
+      text-align: center; padding: 80px 20px; color: var(--muted);
+    }
+    .loading-spinner {
+      width: 32px; height: 32px; border: 3px solid var(--b);
+      border-top-color: transparent; border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-box {
+      background: #fff5f5; border: 3px solid #ef4444; border-radius: 12px;
+      padding: 24px; text-align: center; margin-top: 40px;
+    }
+    .error-box h2 { font-family: "Archivo", sans-serif; color: #ef4444; margin-bottom: 8px; }
+    .error-box p { font-size: 14px; margin-bottom: 12px; }
+    .error-box .btn-back {
+      display: inline-block; background: var(--b); color: var(--y);
+      padding: 10px 20px; border-radius: 8px; text-decoration: none;
+      font-weight: 700; margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 12px; }
+      .hero h1 { font-size: 20px; }
+      .header { flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; }
+      .aff-stats { grid-template-columns: repeat(2, 1fr); }
+      .toolkit-row { grid-template-columns: 1fr; }
+      .share-big { grid-template-columns: 1fr; }
+      .ref-table { font-size: 12px; }
+      .ref-table th, .ref-table td { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- LOADING STATE -->
+    <div id="loading" class="loading">
+      <div class="loading-spinner"></div>
+      <div>Memuat dashboard kamu...</div>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div id="error" class="error-box" style="display:none">
+      <h2>Akses tidak valid</h2>
+      <p id="errorMsg">Token kamu tidak ditemukan atau sudah kadaluarsa. Hubungi admin untuk dapatkan link akses baru.</p>
+      <a href="https://wa.me/6281237523626?text=Halo%20kak%20Vini%2C%20link%20akses%20member%20saya%20tidak%20valid.%20Mohon%20dibantu." class="btn-back">📱 Hubungi Admin</a>
+    </div>
+
+    <!-- DASHBOARD CONTENT -->
+    <div id="dashboard" style="display:none">
+
+      <!-- HEADER -->
+      <div class="header">
+        <div class="brand">
+          <div class="logo">PEBISNIS.DIGITAL</div>
+          <div class="sub">Edisi 2026 · Member Area</div>
+        </div>
+        <div class="me">
+          <div class="nama" id="memberNama">—</div>
+          <span class="badge" id="memberPaketBadge">—</span>
+          <button class="btn-logout" id="btnLogout">Logout</button>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero">
+        <h1 id="heroJudul">Selamat datang!</h1>
+        <p>Klik kartu materi di bawah untuk mulai belajar. Bookmark halaman ini biar gampang akses kapan-kapan.</p>
+      </div>
+
+      <!-- MATERI -->
+      <div class="section">
+        <div class="section-head">
+          <h2>📚 Materi Kelas</h2>
+          <div class="meta" id="materiCount">— materi</div>
+        </div>
+        <div class="materi-grid" id="materiGrid"></div>
+      </div>
+
+      <!-- AFFILIATE (kalau VIP) -->
+      <div class="section" id="affiliateSection" style="display:none">
+        <div class="aff-box">
+          <div class="aff-head">
+            <h2>💰 Dashboard Affiliate</h2>
+            <span class="badge-vip">VIP MEMBER</span>
+          </div>
+          <div class="aff-body">
+
+            <div class="aff-link-box">
+              <div class="lbl">Kode Affiliate Kamu</div>
+              <div class="kode" id="affKode">—</div>
+              <div class="aff-link-row">
+                <div class="url" id="affUrl">—</div>
+                <button class="btn-copy" id="btnCopyUrl">📋 Copy</button>
+              </div>
+            </div>
+
+            <div class="aturan" id="aturanText"></div>
+
+            <!-- Period toggle -->
+            <div class="period-toggle">
+              <button class="period-btn active" data-period="all">Semua Waktu</button>
+              <button class="period-btn" data-period="month">Bulan Ini</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="aff-stats">
+              <div class="aff-stat click">
+                <div class="lbl">Klik Link</div>
+                <div class="val" id="statClicks">—</div>
+                <div style="font-size:10px;color:var(--muted)"><span id="statConvRate">0</span>% konversi</div>
+              </div>
+              <div class="aff-stat">
+                <div class="lbl">Total Refer</div>
+                <div class="val" id="statRefCount">—</div>
+                <div style="font-size:10px;color:var(--muted)">orang daftar</div>
+              </div>
+              <div class="aff-stat pending">
+                <div class="lbl">Komisi Pending</div>
+                <div class="val" id="statPendingTotal">—</div>
+                <div style="font-size:10px;color:var(--muted)" id="statPendingCount">0 refer</div>
+              </div>
+              <div class="aff-stat cair">
+                <div class="lbl">Sudah Cair</div>
+                <div class="val" id="statCairTotal">—</div>
+                <div style="font-size:10px;color:var(--muted)" id="statCairCount">0 refer</div>
+              </div>
+            </div>
+
+            <!-- Big action buttons -->
+            <div class="share-big">
+              <a id="btnWaShare" target="_blank" rel="noopener" class="wa-share">📱 Share via WhatsApp</a>
+              <a id="btnWithdraw" target="_blank" rel="noopener" class="withdraw">💸 Tarik Komisi</a>
+            </div>
+
+            <!-- Share toolkit -->
+            <div class="toolkit">
+              <h3>📝 Copy Siap Pakai (Tinggal Tempel)</h3>
+              <div class="copy-block">
+                <div class="copy-head">
+                  <b>📢 Buat Broadcast WhatsApp / Status</b>
+                  <button class="btn-pill" data-copy="wa">📋 Copy</button>
+                </div>
+                <textarea readonly id="copyWA"></textarea>
+              </div>
+              <div class="copy-block">
+                <div class="copy-head">
+                  <b>📸 Buat Caption Instagram / Facebook</b>
+                  <button class="btn-pill" data-copy="ig">📋 Copy</button>
+                </div>
+                <textarea readonly id="copyIG"></textarea>
+              </div>
+              <div class="copy-block">
+                <div class="copy-head">
+                  <b>⚡ Versi Singkat (Bio TikTok / Twitter)</b>
+                  <button class="btn-pill" data-copy="singkat">📋 Copy</button>
+                </div>
+                <textarea readonly id="copySingkat" style="min-height:50px"></textarea>
+              </div>
+              <div style="font-size:11px;color:#666;margin-top:6px;font-style:italic">💡 Tip: edit copy diatas sesuai gaya bahasamu sendiri biar lebih natural</div>
+            </div>
+
+            <div class="ref-list">
+              <h3>Riwayat Refer Kamu</h3>
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Nama Pendaftar</th>
+                    <th>Paket</th>
+                    <th>Komisi</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="refTbody">
+                  <tr><td colspan="5" class="empty">Belum ada yang daftar pakai link kamu.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+    // Get token from URL ?t= (one-click magic link dari admin) — backward compat.
+    // Setelah server validate, otomatis create session, jadi nggak perlu lagi.
+    function getTokenFromUrl() {
+      const params = new URLSearchParams(location.search);
+      const t = params.get('t');
+      if (t) {
+        // Clean URL biar token nggak nyangkut di history
+        history.replaceState(null, '', location.pathname);
+      }
+      return t || '';
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('error').style.display = 'block';
+      if (msg) document.getElementById('errorMsg').textContent = msg;
+    }
+
+    async function loadDashboard() {
+      const token = getTokenFromUrl();
+      const url = '/api/member-data.php' + (token ? '?t=' + encodeURIComponent(token) : '');
+
+      try {
+        const res = await fetch(url, { credentials: 'same-origin' });
+        const json = await res.json();
+        if (!json.ok) {
+          // Belum login / session habis → ke login form
+          if (res.status === 401) {
+            window.location.replace('/member/login.html');
+            return;
+          }
+          showError(json.error || 'Gagal load dashboard.');
+          return;
+        }
+        renderDashboard(json);
+      } catch (err) {
+        showError('Koneksi bermasalah. Cek internet & refresh.');
+      }
+    }
+
+    function renderDashboard(d) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+
+      const p = d.profile;
+
+      // Header
+      document.getElementById('memberNama').textContent = p.nama;
+      const badge = document.getElementById('memberPaketBadge');
+      badge.textContent = p.paket;
+      badge.className = 'badge badge-' + p.paket;
+
+      // Hero
+      document.getElementById('heroJudul').textContent = `Halo, ${p.nama}! 👋`;
+
+      // Materi
+      const grid = document.getElementById('materiGrid');
+      grid.innerHTML = d.materi.map(m => `
+        <a class="materi-card" href="${esc(m.file)}">
+          <div class="icon">${esc(m.icon)}</div>
+          <div class="judul">${esc(m.judul)}</div>
+          <div class="desc">${esc(m.deskripsi)}</div>
+        </a>
+      `).join('');
+      document.getElementById('materiCount').textContent = d.materi.length + ' materi';
+
+      // Affiliate (kalau ada)
+      if (d.affiliate) {
+        document.getElementById('affiliateSection').style.display = 'block';
+        const a = d.affiliate;
+        document.getElementById('affKode').textContent = a.kode;
+        document.getElementById('affUrl').textContent  = a.lp_link;
+
+        const fmt = n => 'Rp ' + (n).toLocaleString('id-ID');
+        document.getElementById('aturanText').innerHTML =
+          `<b>Aturan komisi:</b> Refer pembeli REGULER → komisi <b>${fmt(Math.round(a.aturan.harga_reguler * a.aturan.komisi_reguler_persen / 100))}</b> · Refer pembeli VIP → komisi <b>${fmt(Math.round(a.aturan.harga_vip * a.aturan.komisi_vip_persen / 100))}</b>`;
+
+        // Render stats (dengan period toggle)
+        function renderStats(period) {
+          if (period === 'month') {
+            document.getElementById('statClicks').textContent       = a.stats.clicks_this_month;
+            document.getElementById('statRefCount').textContent     = a.stats.month_count;
+            document.getElementById('statPendingTotal').textContent = a.stats.month_pending_fmt;
+            document.getElementById('statCairTotal').textContent    = a.stats.month_cair_fmt;
+          } else {
+            document.getElementById('statClicks').textContent       = a.stats.clicks_total;
+            document.getElementById('statRefCount').textContent     = a.stats.count_total;
+            document.getElementById('statPendingTotal').textContent = a.stats.total_pending_fmt;
+            document.getElementById('statCairTotal').textContent    = a.stats.total_cair_fmt;
+          }
+          document.getElementById('statPendingCount').textContent = a.stats.count_pending + ' refer';
+          document.getElementById('statCairCount').textContent    = a.stats.count_cair + ' refer';
+          document.getElementById('statConvRate').textContent     = a.stats.conv_rate;
+        }
+        renderStats('all');
+
+        // Period toggle handler
+        document.querySelectorAll('.period-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderStats(btn.dataset.period);
+          });
+        });
+
+        // Big action buttons
+        document.getElementById('btnWaShare').href  = a.wa_share;
+        document.getElementById('btnWithdraw').href = a.withdraw_wa_link;
+
+        // Pre-fill copy textareas
+        document.getElementById('copyWA').value      = a.share_copy.wa;
+        document.getElementById('copyIG').value      = a.share_copy.ig;
+        document.getElementById('copySingkat').value = a.share_copy.singkat;
+
+        // Riwayat refer table
+        const tbody = document.getElementById('refTbody');
+        if (!a.referrals.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="empty">Belum ada yang daftar pakai link kamu. Yuk share link di atas! 🚀</td></tr>`;
+        } else {
+          tbody.innerHTML = a.referrals.map(r => `
+            <tr>
+              <td>${esc(r.tanggal_fmt)}</td>
+              <td>${esc(r.pendaftar_nama)}</td>
+              <td><span class="badge badge-${r.pendaftar_paket}">${r.pendaftar_paket}</span></td>
+              <td><b>${esc(r.nominal_fmt)}</b></td>
+              <td><span class="badge-${r.status}">${r.status}</span></td>
+            </tr>
+          `).join('');
+        }
+
+        // Copy URL button (di header section)
+        document.getElementById('btnCopyUrl').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(a.lp_link);
+            const btn = document.getElementById('btnCopyUrl');
+            btn.textContent = '✓ Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+          } catch (e) { alert('Gagal copy. Klik manual di kotak URL & copy.'); }
+        });
+
+        // Copy buttons untuk share-toolkit (data-copy attr → textarea ID)
+        const copyMap = { wa: 'copyWA', ig: 'copyIG', singkat: 'copySingkat' };
+        document.querySelectorAll('[data-copy]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = copyMap[btn.dataset.copy];
+            const ta = document.getElementById(id);
+            if (!ta) return;
+            try {
+              await navigator.clipboard.writeText(ta.value);
+              const orig = btn.textContent;
+              btn.textContent = '✓ Tersalin!';
+              btn.classList.add('copied');
+              setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+            } catch (e) {
+              // Fallback: select & copy
+              ta.select();
+              try { document.execCommand('copy'); btn.textContent = '✓ Tersalin!'; setTimeout(() => btn.textContent = '📋 Copy', 2000); }
+              catch(_) { alert('Gagal copy otomatis. Select text & Ctrl+C manual ya.'); }
+            }
+          });
+        });
+      }
+    }
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (!confirm('Logout dari member area?')) return;
+      try {
+        await fetch('/api/member-logout.php', { method: 'POST', credentials: 'same-origin' });
+      } catch (_) {}
+      window.location.replace('/member/login.html');
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

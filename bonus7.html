@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/member/auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecourse Teh Vini - Bonus 7</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Animations */
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /* Styling untuk konten teks */
+        .prose { white-space: pre-wrap; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        
+        /* 10% Neobrutalism & Premium Stickman Styles */
+        .stickman-border { border: 1.5px solid #111827; }
+        .stickman-shadow { box-shadow: 2px 2px 0px 0px #111827; }
+        .stickman-shadow-sm { box-shadow: 1px 1px 0px 0px #111827; }
+        .stickman-btn { transition: all 0.15s ease-in-out; }
+        .stickman-btn:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px 0px #111827; }
+    </style>
+</head>
+<body class="flex justify-center bg-gray-50 min-h-screen font-sans text-gray-900">
+
+    <!-- Container Utama (Maksimal 500px meniru layar HP) -->
+    <div class="w-full max-w-[500px] bg-white min-h-screen relative stickman-border border-y-0 overflow-x-hidden flex flex-col shadow-2xl">
+        
+        <!-- Area Konten Dinamis yang akan di-inject oleh JavaScript -->
+        <div id="app-content" class="flex-1"></div>
+
+        <!-- Tombol Floating (WhatsApp & Instagram) -->
+        <div class="fixed bottom-6 right-4 z-40 flex flex-col gap-3" style="max-width: 500px; /* offset for centering */ left: auto; right: max(16px, calc(50% - 250px + 16px));">
+            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="bg-white stickman-border stickman-shadow text-pink-500 w-14 h-14 rounded-full flex items-center justify-center stickman-btn hover:bg-pink-50 transition-all">
+                <i data-lucide="instagram" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+            <a id="wa-button" target="_blank" rel="noopener noreferrer" class="bg-[#FFD700] stickman-border stickman-shadow text-gray-900 w-14 h-14 rounded-full flex items-center justify-center stickman-btn animate-bounce">
+                <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA KURSUS BONUS 7 ---
+        const courseData = {
+            title: "BONUS 7 - 30 KONTEN KALENDER AI",
+            subtitle: "Template Kalender Konten 1 Bulan Penuh. Claude AI yang Bikin Idenya, Kamu Tinggal Posting. (Senilai Rp 167.000)",
+            tagline: "Cara Jualan Kelas Online di WhatsApp Full Pakai AI Terpintar 2026 : panduan dari nol buat IRT, Pensiunan, Reseller, Pebisnis Digital Pemula.",
+            instructor: "Teh Vini",
+            whatsapp: "6281237523626",
+            image: "https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png",
+            modules: [
+                {
+                    id: 'm1', title: 'Fondasi & Pilar Konten', desc: 'Kenapa Butuh & Konsep 5E',
+                    lessons: [
+                        { id: 'l1', title: 'KENAPA BUTUH KALENDER KONTEN?', content: `✅ Gak bingung mau posting apa tiap hari\n✅ Konsisten (algoritma sosmed suka yang konsisten)\n✅ Konten punya ALUR cerita (bukan random)\n✅ Hemat waktu 90% (sekali plan, sebulan kerja)\n✅ Bisa siapin konten massal 1x seminggu` },
+                        { id: 'l2', title: 'KONSEP: "PILAR KONTEN 5E"', content: `🎯 PILAR 1 — EDUKASI (40% total konten)\nTips, tutorial, how-to, mitos vs fakta\nTujuan: Bangun trust sebagai AHLI\n\n🎯 PILAR 2 — ENGAGEMENT (20% total konten)\nPolling, kuis, tanya jawab, behind the scene\nTujuan: Interaksi 2 arah dengan audiens\n\n🎯 PILAR 3 — EKSPERIENSI (15% total konten)\nCerita personal, curhat, perjalanan bisnis\nTujuan: Humanize brand, relate ke audiens\n\n🎯 PILAR 4 — EVIDENCE/BUKTI (15% total konten)\nTestimoni, studi kasus, angka/hasil\nTujuan: Social proof, tingkatkan kredibilitas\n\n🎯 PILAR 5 — ECOMMERCE/OFFER (10% total konten)\nPromo, launching, CTA langsung\nTujuan: Closing, konversi\n\n⚡ RATIO KUNCI: 5 NON-SELLING : 1 SELLING\n(Jangan dibalik! Audiens lari kalau terlalu push produk.)` }
+                    ]
+                },
+                {
+                    id: 'm2', title: 'Kalender 30 Hari (Siap Copas)', desc: 'Jadwal Konten Minggu 1 s/d 4',
+                    lessons: [
+                        { id: 'l3', title: 'MINGGU 1 — FONDASI & PERKENALAN', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">📅 HARI 1 (Senin) — EDUKASI
+Topik: "3 Kesalahan Fatal Pemula [NICHE KAMU]"
+Format: Carousel 6 slide
+CTA: Save & share ke teman yang relate
+
+📅 HARI 2 (Selasa) — EKSPERIENSI
+Topik: "Cerita Gw Pertama Kali Terjun di [NICHE]"
+Format: Long caption + 1 foto dulu vs sekarang
+CTA: Tanya pengalaman audiens
+
+📅 HARI 3 (Rabu) — EDUKASI
+Topik: "Tutorial [SKILL DASAR] dalam 5 Langkah"
+Format: Reel / video vertikal 60 detik
+CTA: Follow biar dapet tutorial lainnya
+
+📅 HARI 4 (Kamis) — ENGAGEMENT
+Topik: "Kamu tim A atau tim B?" (topik niche kamu)
+Format: Polling IG Story + post carousel
+CTA: Komen pilihan + alasannya
+
+📅 HARI 5 (Jumat) — EVIDENCE
+Topik: "Testimoni Alumni: Dari [X] Jadi [Y]"
+Format: Screenshot chat + kata pengantar
+CTA: Ketik "INFO" buat cerita lengkap
+
+📅 HARI 6 (Sabtu) — EDUKASI
+Topik: "Weekend Tips: [TIPS CEPAT 1 MENIT]"
+Format: Single post dengan quote card
+CTA: Save & praktek senin
+
+📅 HARI 7 (Minggu) — EKSPERIENSI
+Topik: "Review Seminggu: Apa yang Gw Pelajarin"
+Format: Long caption santai
+CTA: Tanya apa yang audiens pelajari minggu ini</div>` },
+                        { id: 'l4', title: 'MINGGU 2 — EDUKASI MENDALAM', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">📅 HARI 8 (Senin) — EDUKASI
+Topik: "Mitos vs Fakta di [NICHE KAMU]"
+Format: Carousel 7 slide
+CTA: Komen mitos mana yang paling relate
+
+📅 HARI 9 (Selasa) — EDUKASI
+Topik: "Tools Wajib untuk [HASIL YANG DIINGINKAN]"
+Format: List post + link
+CTA: Save + share ke teman
+
+📅 HARI 10 (Rabu) — EVIDENCE
+Topik: "Studi Kasus Alumni — Bulan Ke-3 Hasilnya..."
+Format: Before after + narasi
+CTA: Ketik "STUDY" di DM
+
+📅 HARI 11 (Kamis) — ENGAGEMENT
+Topik: "Masalah Kamu Mana? A/B/C/D"
+Format: Polling IG Story + post
+CTA: Bales angka A/B/C/D
+
+📅 HARI 12 (Jumat) — EDUKASI
+Topik: "Framework Rahasia: [NAMA FRAMEWORK]"
+Format: Carousel 8 slide
+CTA: Download cheat sheet di bio
+
+📅 HARI 13 (Sabtu) — EKSPERIENSI
+Topik: "Behind the Scene Kerjaan Gw Hari Ini"
+Format: Video reel + caption santai
+CTA: DM kalau penasaran tools apa
+
+📅 HARI 14 (Minggu) — OFFER (SOFT)
+Topik: "Sneak Peek: Produk Baru Gw Akan Launch..."
+Format: Teaser + countdown
+CTA: Ketik "INTIP" biar dapet akses early bird</div>` },
+                        { id: 'l5', title: 'MINGGU 3 — PAIN POINT & SOLUSI', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">📅 HARI 15 (Senin) — EDUKASI
+Topik: "Kenapa [MASALAH UMUM] Susah Diatasi?"
+Format: Long caption + infografis
+CTA: Save + tag teman yang butuh
+
+📅 HARI 16 (Selasa) — EVIDENCE
+Topik: "Sebelum vs Sesudah Praktek Metode Gw"
+Format: Before after carousel
+CTA: Kamu mau di posisi before atau after?
+
+📅 HARI 17 (Rabu) — EDUKASI
+Topik: "5 Cara Mengatasi [MASALAH SPESIFIK]"
+Format: Carousel 7 slide
+CTA: Komen nomor mana yang paling relate
+
+📅 HARI 18 (Kamis) — ENGAGEMENT
+Topik: "Kuis Cepat: Seberapa Jago Kamu di [NICHE]?"
+Format: 5 pertanyaan IG Story
+CTA: Screenshot hasil + tag gw
+
+📅 HARI 19 (Jumat) — EDUKASI
+Topik: "Rahasia Pro yang Jarang Di-share"
+Format: Carousel 6 slide + case study
+CTA: Save + praktek akhir pekan
+
+📅 HARI 20 (Sabtu) — EKSPERIENSI
+Topik: "Cerita Kegagalan Gw yang Bikin Belajar Banyak"
+Format: Long caption
+CTA: Share cerita kegagalan audiens
+
+📅 HARI 21 (Minggu) — OFFER (WARMING UP)
+Topik: "Hari Terakhir Akses Ebook Gratis"
+Format: Single post + link landing page
+CTA: Download sebelum tutup</div>` },
+                        { id: 'l6', title: 'MINGGU 4 — LAUNCH & CLOSING', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">📅 HARI 22 (Senin) — OFFER
+Topik: "LAUNCHING: Produk [NAMA] Resmi Dibuka!"
+Format: Announcement + detail produk
+CTA: Ketik "MAU" buat detail
+
+📅 HARI 23 (Selasa) — EDUKASI
+Topik: "Apa yang Akan Kamu Dapatkan di Kelas Ini"
+Format: Carousel breakdown modul
+CTA: DM kalau ada pertanyaan
+
+📅 HARI 24 (Rabu) — EVIDENCE
+Topik: "Testimoni Alumni — 10 Cerita Cuan"
+Format: Carousel 10 slide testimoni
+CTA: Mau jadi yang ke-11?
+
+📅 HARI 25 (Kamis) — ENGAGEMENT
+Topik: "FAQ: Semua Pertanyaan Kamu Gw Jawab"
+Format: Long caption Q&A
+CTA: Komen pertanyaan yang belum terjawab
+
+📅 HARI 26 (Jumat) — OFFER (EARLY BIRD)
+Topik: "48 JAM TERAKHIR EARLY BIRD"
+Format: Countdown + harga coret
+CTA: Ketik "DAFTAR" sekarang
+
+📅 HARI 27 (Sabtu) — EVIDENCE
+Topik: "Update Peserta Hari Ini: [X] SLOT SISA"
+Format: Screenshot peserta + angka
+CTA: Amankan slot
+
+📅 HARI 28 (Minggu) — OFFER (URGENCY)
+Topik: "24 JAM LAGI HARGA NAIK"
+Format: Urgency post
+CTA: Daftar sebelum naik
+
+📅 HARI 29 (Senin) — OFFER (LAST CALL)
+Topik: "LAST CALL: Besok Tutup Pendaftaran"
+Format: Final push + bonus highlight
+CTA: Daftar atau nyesel
+
+📅 HARI 30 (Selasa) — EVIDENCE + OFFER
+Topik: "TUTUP PENDAFTARAN — Selamat untuk 100 peserta"
+Format: Thank you post + next batch teaser
+CTA: Follow buat info batch selanjutnya</div>` }
+                    ]
+                },
+                {
+                    id: 'm3', title: 'Prompt AI Master', desc: 'Prompt Claude AI Lengkap',
+                    lessons: [
+                        { id: 'l7', title: 'PROMPT #1 & #2 (KALENDER & IDE)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">PROMPT #1 — KALENDER KONTEN 30 HARI LENGKAP
+
+"Buatkan kalender konten 30 hari untuk bisnis aku.
+
+Info bisnis:
+- Niche: [TULIS NICHE KAMU]
+- Target market: [TULIS TARGET]
+- Produk utama: [TULIS PRODUK]
+- Tujuan bulan ini: [TULIS TUJUAN, misal: launching produk baru]
+
+Struktur yang aku mau:
+- Pakai 5 pilar konten: Edukasi, Engagement, Eksperiensi, Evidence, Offer
+- Rasio 40/20/15/15/10
+- Tiap hari: nomor hari, hari dalam minggu, pilar, topik spesifik,
+  format konten (post/carousel/reel/story), CTA
+
+Output: tabel 30 baris siap eksekusi.
+Gaya: santai, Indonesia banget."
+━━━━━━━━━━━━━━━━━━
+PROMPT #2 — IDE KONTEN PER PILAR
+
+"Bikinin 50 ide konten untuk pilar [PILAR TERTENTU]
+di niche [NICHE KAMU].
+
+Format output:
+- Nomor urut
+- Judul/hook menarik
+- Format rekomendasi (post/carousel/reel)
+- Angle pembahasan
+
+Pastikan ide-ide ini:
+- Belum pernah generic (jangan yang standar banget)
+- Applicable untuk target market Indonesia
+- Bisa langsung dipakai tanpa riset tambahan"</div>` },
+                        { id: 'l8', title: 'PROMPT #3, #4, #5 (VARIAN & BATCH)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">PROMPT #3 — 1 IDE JADI BANYAK KONTEN
+
+"Aku punya 1 topik ini: [TULIS TOPIK].
+
+Bantu aku PECAH jadi 10 konten berbeda dengan format:
+1. Carousel edukasi 7 slide
+2. Reel 30 detik
+3. Single post infografis
+4. Quote card motivasi
+5. Polling interaktif
+6. Story behind the scene
+7. Testimoni format
+8. Mitos vs fakta
+9. Tutorial step-by-step
+10. Q&A dari audiens
+
+Tiap konten: judul, hook, bullet isi, CTA."
+━━━━━━━━━━━━━━━━━━
+PROMPT #4 — CAPTION SIAP COPAS
+
+"Bikinin 10 caption Instagram siap copas
+untuk topik [TULIS TOPIK].
+
+Struktur tiap caption:
+- Hook 1 kalimat
+- Isi 3-5 baris
+- CTA yang jelas
+- 15 hashtag relevan Indonesia
+
+Gaya: santai, pakai emoji, panggil audiens 'kak' atau 'teman'.
+Panjang ideal: 150-200 kata per caption."
+━━━━━━━━━━━━━━━━━━
+PROMPT #5 — BATCH PRODUCTION 1 MINGGU
+
+"Aku mau batch produksi konten seminggu sekaligus.
+Niche: [NICHE KAMU]
+Minggu ke berapa: [1/2/3/4]
+
+Bantu aku bikin:
+- 7 caption siap copas (Senin-Minggu)
+- 7 topik spesifik
+- 7 ide visual untuk Canva (warna + elemen)
+- 7 CTA berbeda (jangan monoton)
+- 7 hashtag set (tiap hari beda 10 hashtag)
+
+Fokus minggu ini: [TULIS FOKUS, misal: bangun awareness / closing / engagement]"</div>` }
+                    ]
+                },
+                {
+                    id: 'm4', title: 'Workflow & Tips Eksekusi', desc: 'Cara Produksi yang Bikin Gak Capek',
+                    lessons: [
+                        { id: 'l9', title: 'TEMPLATE EXCEL & WORKFLOW IDEAL', content: `KOLOM WAJIB ADA DI EXCEL/NOTION KALENDER:\n1. Tanggal\n2. Hari (Sen-Min)\n3. Platform (IG/WA/FB/TikTok)\n4. Pilar (Edukasi/Engagement/dll)\n5. Topik\n6. Format (Post/Carousel/Reel/Story)\n7. Status (Ide/Draft/Produksi/Jadi/Posted)\n8. Caption (kolom teks panjang)\n9. Visual (link ke Canva/Google Drive)\n10. Hashtag (15-25 hashtag)\n11. CTA (Save/Share/Komen/DM/Link bio)\n12. Performa (likes/comments/shares setelah posting)\n\nWORKFLOW IDEAL PRODUKSI KONTEN:\n\n🗓️ HARI MINGGU (1 jam):\n- Review performa konten minggu lalu\n- Tentuin fokus minggu depan\n- Generate 7 ide konten dengan Claude AI\n- Fill kalender konten\n\n🗓️ HARI SENIN PAGI (2-3 jam):\n- Produksi SEMUA konten minggu ini\n- Desain di Canva 7 konten\n- Rekam reel jika perlu\n- Tulis caption lengkap\n\n🗓️ SETIAP HARI (15 menit):\n- Upload konten yang udah dijadwalkan\n- Jawab komen & DM\n- Interaksi di akun niche lain\n\n🗓️ HARI MINGGU SORE (30 menit):\n- Cek analytics\n- Catat apa yang work / nggak\n- Siapin workflow minggu depan\n\nTOTAL WAKTU: 4-5 jam/minggu untuk SEMUA konten sosmed.` },
+                        { id: 'l10', title: '6 TIPS KONSISTEN 30 HARI', content: `✅ 1. BATCH PRODUCTION\nBikin 7 konten sekaligus di 1 hari.\nLebih efisien dibanding bikin tiap hari.\n\n✅ 2. SCHEDULER TOOL\nPake Meta Business Suite (gratis).\nSetting jadwal post otomatis di IG + FB.\n\n✅ 3. CONTENT SWIPE FILE\nSimpen screenshot konten VIRAL competitor.\nReferensi ide pas kebuntuan.\n\n✅ 4. SIMPAN CAPTION WINNING\nCaption yang pernah rame, catet.\nPakai pola sama untuk konten lain.\n\n✅ 5. DON'T BREAK THE CHAIN\nTarget posting minimal 5x/minggu.\nSekali skip, gampang malas lagi.\n\n✅ 6. 80/20 RULE\n80% konten konsisten format.\n20% eksperimen format baru (biar gak bosan).` }
+                    ]
+                },
+                {
+                    id: 'm5', title: 'Multi-Platform & Caption', desc: '1 Konten untuk Semua Sosmed',
+                    lessons: [
+                        { id: 'l11', title: 'PLATFORM MATRIX (1 KONTEN → ALL)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">1 KONTEN → MULTI PLATFORM:
+
+📱 INSTAGRAM:
+- Carousel: full 7 slide
+- Caption: 150-200 kata + 20 hashtag
+- Reel: potong jadi video 30 detik
+
+📱 WHATSAPP:
+- Status: screenshot 1 slide paling kuat
+- Broadcast: ringkasan 5 baris
+- Grup: share carousel PDF
+
+📱 TIKTOK:
+- Video: ulang reel versi vertikal
+- Trend audio: sesuai konten
+- Caption: 1-2 baris + hashtag niche
+
+📱 FACEBOOK:
+- Feed: carousel sama + caption lebih panjang
+- Grup: share link + ajak diskusi
+
+📱 LINKEDIN (B2B):
+- Long post: 250-400 kata
+- Tone lebih profesional
+- Case study > testimoni
+
+📱 TWITTER/X:
+- Thread: pecah carousel jadi thread
+- Quote-tweet testimoni
+- Poll interaktif</div>` },
+                        { id: 'l12', title: 'CONTOH CAPTION BATCH (MINGGU 1)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">CAPTION HARI 1 (EDUKASI):
+━━━━━━━━━━━━━━━━━━
+3 KESALAHAN FATAL PEMULA [NICHE]
+yang bikin progress kamu lama 🧵
+
+Banyak yang tanya ke aku:
+"Kak, kenapa ya aku udah usaha tapi gak nyampe-nyampe?"
+
+Setelah audit puluhan akun,
+aku notice 3 kesalahan yang SAMA:
+
+❌ 1. [Kesalahan spesifik #1]
+❌ 2. [Kesalahan spesifik #2]
+❌ 3. [Kesalahan spesifik #3]
+
+Full breakdown di carousel 👆
+Save ya kalau relate!
+
+💬 Komen: kamu lagi di kesalahan yang mana?
+
+#hashtagniche1 #hashtagniche2 #hashtagniche3
+━━━━━━━━━━━━━━━━━━
+(Contoh ini bisa di-duplicate untuk hari lain, tinggal ganti topik)</div>` }
+                    ]
+                },
+                {
+                    id: 'm6', title: 'Checklist & KPI', desc: 'Indikator Keberhasilan Konten',
+                    lessons: [
+                        { id: 'l13', title: 'CHECKLIST PRODUKSI HARIAN', content: `SEBELUM POSTING:\n[  ] Hook di 3 detik pertama kuat?\n[  ] Format sesuai platform?\n[  ] Caption ada CTA jelas?\n[  ] Hashtag 15-25 relevan?\n[  ] Tag kolaborator jika perlu?\n[  ] Schedule di jam peak audience?\n\nSETELAH POSTING:\n[  ] Jawab 10 komen pertama (dalam 30 menit)?\n[  ] Share ke story + grup WA?\n[  ] DM teman buat share?\n[  ] Catat insight awal (likes/saves/shares)?` },
+                        { id: 'l14', title: 'KPI & TARGET BULAN PERTAMA', content: `METRIK PENTING:\n📊 SAVES — indikasi konten BERMANFAAT (algoritma suka)\n📊 SHARES — indikasi konten VIRAL-able\n📊 COMMENTS — indikasi engagement dalam\n📊 REACH — jumlah orang unik yang liat\n📊 PROFILE VISITS — indikasi orang penasaran follow\n\nTARGET REALISTIS BULAN 1:\n- Reach rata-rata: 500-2.000/post\n- Saves: 5-20/post\n- Shares: 3-15/post\n- Follower growth: +100-300/bulan\n\nBULAN 3 (kalau konsisten):\n- Reach: 2.000-10.000/post\n- Saves: 30-100/post\n- Shares: 15-50/post\n- Follower growth: +500-1.500/bulan\n\n================================================\n\nDONE.\nSekarang kamu gak akan pernah KEHABISAN IDE lagi.\n\nSenjata kamu:\n✅ Framework 5 pilar konten\n✅ Kalender 30 hari siap copas\n✅ 5 prompt Claude AI master\n✅ Workflow produksi efisien\n✅ Template multi-platform\n\nPraktek hari ini:\n1. Copas kalender 30 hari di atas\n2. Paste ke Google Sheet / Notion\n3. Ganti topik sesuai niche kamu\n4. Batch produksi minggu 1 → POSTING\n5. Repeat setiap minggu\n\nDalam 30 hari: akun kamu BERUBAH TOTAL.\n\nGaskeun!\n— PEBISNIS.DIGITAL Kelas Online WA + AI 2026` }
+                    ]
+                }
+            ]
+        };
+
+        // --- STATE MANAJEMEN ---
+        let currentView = 'home'; // 'home', 'module', 'lesson'
+        let selectedModule = null;
+        let selectedLesson = null;
+        let completedLessons = {};
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            // Set link WhatsApp
+            document.getElementById('wa-button').href = `https://wa.me/${courseData.whatsapp}?text=Halo%20Teh%20Vini,%20aku%20mau%20tanya%20soal%20Kalender%20Konten%20nih`;
+            renderHome();
+        }
+
+        // Hitung Progress Belajar
+        function getProgressPercent() {
+            const totalLessons = courseData.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
+            const completedCount = Object.values(completedLessons).filter(Boolean).length;
+            return totalLessons === 0 ? 0 : Math.round((completedCount / totalLessons) * 100);
+        }
+
+        // --- NAVIGASI & RENDER ---
+
+        function goHome() {
+            currentView = 'home';
+            selectedModule = null;
+            selectedLesson = null;
+            window.scrollTo(0, 0);
+            renderHome();
+        }
+
+        function openModule(modId) {
+            selectedModule = courseData.modules.find(m => m.id === modId);
+            currentView = 'module';
+            window.scrollTo(0, 0);
+            renderModule();
+        }
+
+        function openLesson(lessonId) {
+            selectedLesson = selectedModule.lessons.find(l => l.id === lessonId);
+            currentView = 'lesson';
+            window.scrollTo(0, 0);
+            renderLesson();
+        }
+
+        function toggleComplete(lessonId) {
+            completedLessons[lessonId] = !completedLessons[lessonId];
+            renderLesson(); // Re-render untuk ubah tombol
+        }
+
+        // RENDER: Halaman Utama (Daftar Modul)
+        function renderHome() {
+            const progress = getProgressPercent();
+            
+            let modulesHTML = '';
+            courseData.modules.forEach((mod, index) => {
+                modulesHTML += `
+                <button onclick="openModule('${mod.id}')" class="w-full bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-4 flex items-center justify-between hover:bg-yellow-50 stickman-btn text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#FFD700] stickman-border rounded-full flex items-center justify-center font-bold text-lg text-gray-900">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-0.5">${mod.title}</h4>
+                            <p class="text-xs text-gray-600 font-medium">${mod.desc} • ${mod.lessons.length} Topik</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-left" class="w-5 h-5 text-gray-400 rotate-180 stroke-[2] group-hover:text-gray-900 transition-colors"></i>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="pb-24 animate-fade-in">
+                <!-- Header Ala Gojek (Soft Stickman) -->
+                <div class="bg-[#FFD700] text-gray-900 stickman-border border-t-0 border-x-0 pt-8 pb-12 px-5 rounded-b-[2rem] relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Halo, Kak! 👋</h1>
+                            <p class="font-medium text-sm mt-1 opacity-90">Yuk bikin jadwal ngontenmu!</p>
+                        </div>
+                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center p-1 stickman-border stickman-shadow-sm overflow-hidden">
+                            <img src="${courseData.image}" alt="Teh Vini" class="w-full h-full object-cover rounded-full" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg=='" />
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm">
+                        <h2 class="font-bold text-lg leading-tight mb-2">${courseData.title}</h2>
+                        <p class="text-sm text-gray-600 mb-3 leading-relaxed">${courseData.subtitle}</p>
+                        <div class="flex items-center gap-1.5 text-xs font-bold bg-yellow-100 text-yellow-800 w-max px-2.5 py-1 rounded-md">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5 fill-current"></i>
+                            Template Jadwal 30 Hari
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Utama -->
+                <div class="px-5 -mt-4 relative z-10">
+                    
+                    <!-- Progress Card -->
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-6 flex flex-col gap-3">
+                        <div class="flex justify-between items-center text-sm font-bold text-gray-900">
+                            <span>Progress Baca Kamu</span>
+                            <span class="text-[#FFD700] drop-shadow-sm">${progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 stickman-border rounded-full h-3 overflow-hidden relative">
+                            <div class="bg-[#FFD700] h-full transition-all duration-500 border-r-[1.5px] border-[#111827]" style="width: ${progress}%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 font-medium italic">"Tinggal copas aja jadwalnya kak, biar AI yang kerja keras!"</p>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="bg-blue-50 p-4 rounded-2xl stickman-border stickman-shadow-sm mb-8 relative mt-6">
+                        <div class="absolute -top-3.5 -left-2 bg-white stickman-border rounded-full p-1 rotate-[-5deg]">
+                            <i data-lucide="calendar" class="w-5 h-5 text-blue-600 stroke-[2]"></i>
+                        </div>
+                        <div class="pt-1 pl-2">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">Pengantar Teh Vini</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Halo bestie! Capek mikirin konten tiap hari? Di modul ini aku kasih <span class="bg-[#FFD700] px-1 stickman-border rounded-md text-xs font-bold">Jadwal 30 Hari</span> komplit dengan Prompt Claude AI-nya. Tinggal salin-tempel beres!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Modul -->
+                    <h3 class="font-bold text-gray-900 mb-4 px-1 text-lg">Daftar Modul Kalender</h3>
+                    <div class="flex flex-col mt-2">
+                        ${modulesHTML}
+                    </div>
+
+                    <!-- Footer / Follow & Copyright -->
+                    <div class="mt-10 pt-8 border-t-[1.5px] border-[#111827] text-center pb-8">
+                        <p class="font-bold text-gray-900 text-sm mb-5">Yuk, ngobrol & belajar bareng Teh Vini!</p>
+                        
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 mb-6 px-4">
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/6281237523626" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-[#00AA13] hover:text-white transition-colors group">
+                                <i data-lucide="phone" class="w-5 h-5 stroke-[2.5] text-[#00AA13] group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">WhatsApp</span>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-pink-500 hover:text-white transition-colors group">
+                                <i data-lucide="instagram" class="w-5 h-5 stroke-[2.5] text-pink-500 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Instagram</span>
+                            </a>
+                            <!-- Threads -->
+                            <a href="https://www.threads.com/@teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-black hover:text-white transition-colors group">
+                                <i data-lucide="at-sign" class="w-5 h-5 stroke-[2.5] text-gray-900 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Threads</span>
+                            </a>
+                        </div>
+                        
+                        <p class="text-xs font-bold text-gray-400 tracking-wider">&copy; 2026 TEH VINI. ALL RIGHTS RESERVED.</p>
+                    </div>
+
+                </div>
+            </div>
+            `;
+            
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Modul (Daftar Materi)
+        function renderModule() {
+            let lessonsHTML = '';
+            selectedModule.lessons.forEach(lesson => {
+                const isDone = completedLessons[lesson.id];
+                const bgClass = isDone ? 'bg-yellow-50' : 'bg-white';
+                const iconHTML = isDone 
+                    ? `<i data-lucide="check-circle-2" class="w-6 h-6 text-[#FFD700] stroke-[2] fill-gray-900"></i>` 
+                    : `<i data-lucide="circle" class="w-6 h-6 text-gray-300 stroke-[2]"></i>`;
+                
+                // Cegah tampilan raw HTML di deskripsi
+                let excerpt = lesson.content.replace(/<[^>]*>?/gm, ''); 
+                
+                lessonsHTML += `
+                <button onclick="openLesson('${lesson.id}')" class="w-full p-4 rounded-2xl flex items-start gap-4 text-left transition-all mb-3 stickman-border stickman-shadow-sm stickman-btn hover:bg-gray-50 ${bgClass}">
+                    <div class="mt-0.5 shrink-0">
+                        ${iconHTML}
+                    </div>
+                    <div class="w-full overflow-hidden">
+                        <h4 class="font-bold text-sm mb-1 text-gray-900">${lesson.title}</h4>
+                        <p class="text-xs text-gray-500 font-medium line-clamp-2 leading-relaxed">
+                            ${excerpt.substring(0, 80).replace(/\n/g, ' ')}...
+                        </p>
+                    </div>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="bg-gray-50 min-h-screen pb-24 animate-slide-in">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-4 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="goHome()" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <div class="overflow-hidden">
+                        <h2 class="font-bold text-gray-900 leading-tight text-base truncate">${selectedModule.title}</h2>
+                        <p class="text-xs text-gray-500 truncate">${selectedModule.desc}</p>
+                    </div>
+                </div>
+
+                <!-- List Materi -->
+                <div class="p-5 pt-6">
+                    <div class="flex flex-col">
+                        ${lessonsHTML}
+                    </div>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Materi (Isi Copas)
+        function renderLesson() {
+            const isDone = completedLessons[selectedLesson.id];
+            const btnClass = isDone 
+                ? 'bg-gray-100 text-gray-900' 
+                : 'bg-[#FFD700] text-gray-900';
+            const btnText = isDone ? 'Sudah Selesai' : 'Tandai Selesai';
+            const iconName = isDone ? 'check-circle-2' : 'check';
+
+            const moduleShortTitle = selectedModule.title.split('—')[0].trim();
+
+            const html = `
+            <div class="bg-white min-h-screen pb-32 animate-slide-in relative">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-3 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="openModule('${selectedModule.id}')" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <h2 class="font-bold text-gray-600 text-sm truncate">Bagian ${moduleShortTitle}</h2>
+                </div>
+
+                <!-- Konten Materi -->
+                <div class="p-6 overflow-x-hidden">
+                    <h1 class="text-xl font-bold text-gray-900 mb-6 leading-snug">
+                        ${selectedLesson.title}
+                    </h1>
+                    
+                    <div class="prose text-sm text-gray-800 leading-relaxed font-medium bg-yellow-50/50 stickman-border p-5 rounded-xl">
+${selectedLesson.content}
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="fixed bottom-0 w-full max-w-[500px] bg-white stickman-border border-b-0 border-x-0 p-4 z-30 flex gap-3">
+                    <button onclick="toggleComplete('${selectedLesson.id}')" class="flex-1 py-3 px-4 rounded-xl font-bold flex justify-center items-center gap-2 stickman-border stickman-shadow-sm stickman-btn ${btnClass}">
+                        <i data-lucide="${iconName}" class="w-5 h-5 stroke-[2.5]"></i>
+                        ${btnText}
+                    </button>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // --- MULAI APLIKASI ---
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/member/auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecourse Teh Vini - Bonus 3</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Animations */
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /* Styling untuk konten teks */
+        .prose { white-space: pre-wrap; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        
+        /* 10% Neobrutalism & Premium Stickman Styles */
+        .stickman-border { border: 1.5px solid #111827; }
+        .stickman-shadow { box-shadow: 2px 2px 0px 0px #111827; }
+        .stickman-shadow-sm { box-shadow: 1px 1px 0px 0px #111827; }
+        .stickman-btn { transition: all 0.15s ease-in-out; }
+        .stickman-btn:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px 0px #111827; }
+    </style>
+</head>
+<body class="flex justify-center bg-gray-50 min-h-screen font-sans text-gray-900">
+
+    <!-- Container Utama (Maksimal 500px meniru layar HP) -->
+    <div class="w-full max-w-[500px] bg-white min-h-screen relative stickman-border border-y-0 overflow-x-hidden flex flex-col shadow-2xl">
+        
+        <!-- Area Konten Dinamis yang akan di-inject oleh JavaScript -->
+        <div id="app-content" class="flex-1"></div>
+
+        <!-- Tombol Floating (WhatsApp & Instagram) -->
+        <div class="fixed bottom-6 right-4 z-40 flex flex-col gap-3" style="max-width: 500px; /* offset for centering */ left: auto; right: max(16px, calc(50% - 250px + 16px));">
+            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="bg-white stickman-border stickman-shadow text-pink-500 w-14 h-14 rounded-full flex items-center justify-center stickman-btn hover:bg-pink-50 transition-all">
+                <i data-lucide="instagram" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+            <a id="wa-button" target="_blank" rel="noopener noreferrer" class="bg-[#FFD700] stickman-border stickman-shadow text-gray-900 w-14 h-14 rounded-full flex items-center justify-center stickman-btn animate-bounce">
+                <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA KURSUS BONUS 3 ---
+        const courseData = {
+            title: "BONUS 3 - PACK 50 HEADER STATUS WA",
+            subtitle: "50 Naskah Status WA Siap Copas — Upload Langsung, Status Kamu Keliatan PRO (Senilai Rp 97.000)",
+            tagline: "Cara Jualan Kelas Online di WhatsApp Full Pakai AI Terpintar 2026 : panduan dari nol buat IRT, Pensiunan, Reseller, Pebisnis Digital Pemula.",
+            instructor: "Teh Vini",
+            whatsapp: "6281237523626",
+            image: "https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png",
+            modules: [
+                {
+                    id: 'm1', title: 'Persiapan & Tips', desc: 'Cara Pakai, Desain Canva & Jadwal',
+                    lessons: [
+                        { id: 'l1', title: 'CARA PAKAI & WAKTU UPLOAD', content: `CARA PAKAI:\n1. Copas naskah header di bawah\n2. Buka Canva → cari template "WhatsApp Status" (ukuran 1080x1920)\n3. Ganti teks default pakai naskah di bawah\n4. Pilih warna sesuai branding kamu (rekomen: BG kontras, font TEBAL)\n5. Download → upload ke Status WA → tunggu DM masuk\n\n⏰ WAKTU UPLOAD PALING EFEKTIF:\n🌅 07.00-08.00 (sambil sarapan, orang buka WA)\n🕛 12.00-13.00 (jam istirahat, waktu scroll WA)\n🌙 19.00-21.00 (prime time, sebelum tidur)` },
+                        { id: 'l2', title: 'TIPS DESAIN & RUMUS', content: `📸 RUMUS HEADER STATUS WA YANG NGEJUAL:\n1️⃣ HOOK (kata kunci yang nyentil)\n2️⃣ NILAI (manfaat / transformasi)\n3️⃣ CTA (ajakan chat / ketik sesuatu)\n\n🎨 TIPS DESAIN HEADER STATUS WA DI CANVA\n- UKURAN WAJIB: 1080 x 1920 pixel (9:16)\n- MARGIN AMAN: 150px atas & bawah (biar teks gak kepotong UI WA)\n- FONT TEBAL: Montserrat Bold, Poppins Bold, Bebas Neue\n- UKURAN FONT UTAMA: 60-100pt (biar kebaca di HP)\n- WARNA KONTRAS:\n   - BG hitam + teks putih/kuning\n   - BG kuning + teks hitam/merah tua\n   - BG pink pastel + teks ungu tua\n- TAMBAHIN EMOJI di hook (bikin mata berhenti)\n- POSISI CTA: BAGIAN BAWAH (dekat area jempol)\n\nTEMPLATE CANVA YANG BISA DIPAKAI\nCari di Canva dengan keyword:\n- "WhatsApp Status"\n- "Story Template"\n- "Instagram Story" (ukurannya sama)\n- "Vertical Quote"\n- "Bold Headline Story"\n\nTips: Filter gratis → banyak template PRO yang gratis diedit.` },
+                        { id: 'l3', title: 'JADWAL & PROMPT AI', content: `FREKUENSI UPLOAD STATUS WA YANG IDEAL\n📅 Senin     — 3 status (edukasi pagi, tips siang, motivasi malam)\n📅 Selasa    — 3 status (studi kasus, BTS, CTA interaktif)\n📅 Rabu      — 2 status (tips, social proof)\n📅 Kamis     — 3 status (edukasi, tutorial, testimoni)\n📅 Jumat     — 2 status (recap, soft CTA)\n📅 Sabtu     — 2 status (santai, polling)\n📅 Minggu    — 1-2 status (refleksi, promo sneak peek)\n\nTotal: 15-17 status/minggu\nKonsisten 30 hari → AUDIENS INGET KAMU\n\nPROMPT CLAUDE AI BIKIN HEADER VERSI SENDIRI\n━━━━━━━━━━━━━━━━━━\n"Buatkan 10 naskah header status WhatsApp\nuntuk produk [NAMA PRODUK KAMU]\ntarget market [TARGET MARKET].\n\nTiap naskah terdiri dari:\n1. Hook 1 baris yang nyentil\n2. Value/manfaat 2-3 baris\n3. CTA 1 baris (ajakan balas/ketik sesuatu)\n\nGaya: santai, Indonesia banget, pakai emoji secukupnya.\nMaksimal 5 baris per naskah biar muat di layar HP."\n━━━━━━━━━━━━━━━━━━` }
+                    ]
+                },
+                {
+                    id: 'm2', title: 'Bank Header (Part 1)', desc: 'Hook Penasaran & Edukasi',
+                    lessons: [
+                        { id: 'l4', title: 'KATEGORI 1 — HOOK PENASARAN', content: `HEADER 1:\n━━━━━━━━━━━━━━━━━━\nBARU TAU SAYA...\nTernyata jualan di WA gak harus spam.\nAda 1 trik yang bikin orang chat DULUAN.\nSwipe → aku share 👆\n━━━━━━━━━━━━━━━━━━\n\nHEADER 2:\n━━━━━━━━━━━━━━━━━━\nSTOP. Baca ini sebelum posting lagi.\n90% orang jualan online SALAH di sini.\nKetik "PEBISNIS.DIGITAL" kalau mau tau.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 3:\n━━━━━━━━━━━━━━━━━━\nRahasia closing Rp 10jt/bulan\ncuma pake WA + AI.\nMau bocoran?\nKetik "SPILL" di DM.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 4:\n━━━━━━━━━━━━━━━━━━\nAda 1 HAL yang bikin orang klik "checkout"\nwalaupun mereka belum kenal kamu.\nApa itu?\nJawab: balas status ini ✨\n━━━━━━━━━━━━━━━━━━\n\nHEADER 5:\n━━━━━━━━━━━━━━━━━━\nPLOT TWIST\nYang paling laris bukan produk termurah.\nTapi yang PERTAMA DIINGAT.\nCaranya? Swipe 👇\n━━━━━━━━━━━━━━━━━━\n\nHEADER 6:\n━━━━━━━━━━━━━━━━━━\nKemarin seller ini cuma dapet Rp 300rb/bulan.\nSekarang? Rp 30jt/bulan.\nYang berubah cuma 1 hal.\nKetik "APA" di DM.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 7:\n━━━━━━━━━━━━━━━━━━\n"Saya gak mau promo, takut ganggu orang"\nYang kayak gini GAK BAKAL LAKU.\nMau tau kenapa?\nBalas 🙋‍♀️\n━━━━━━━━━━━━━━━━━━\n\nHEADER 8:\n━━━━━━━━━━━━━━━━━━\nNiche pecah + Audience keliru\n= Jualan mati.\nCek niche kamu cocok gak?\nBalas "CEK" aku audit GRATIS hari ini.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 9:\n━━━━━━━━━━━━━━━━━━\nIni bukan teori\nBukan ilmu mahal\nTapi yang saya PRAKTEK sampe closing puluhan juta.\nPenasaran?\n━━━━━━━━━━━━━━━━━━\n\nHEADER 10:\n━━━━━━━━━━━━━━━━━━\nKok status WA saya gak ada yang liat?\nJAWABANNYA: kamu upload di jam yang salah.\nJam mana yang bener?\nKetik "JAM" di DM.\n━━━━━━━━━━━━━━━━━━` },
+                        { id: 'l5', title: 'KATEGORI 2 — EDUKASI & TIPS', content: `HEADER 11:\n━━━━━━━━━━━━━━━━━━\n3 Rumus Caption Ngejual\n1. HOOK bikin berhenti scroll\n2. VALUE bikin nyambung\n3. CTA bikin action\nMau contohnya? Balas "YES"\n━━━━━━━━━━━━━━━━━━\n\nHEADER 12:\n━━━━━━━━━━━━━━━━━━\nTRIK SIMPLE balas chat WA:\n- Panggil nama\n- Kasih emoji\n- Ajak tanya balik\nClose rate naik 3X 🚀\n━━━━━━━━━━━━━━━━━━\n\nHEADER 13:\n━━━━━━━━━━━━━━━━━━\nPOLA MANCING IKAN:\n🏞 Bikin kolam (grup WA)\n🐟 Datengin ikan (ajak orang)\n🍞 Kasih makan (edukasi)\n🎣 Pancing (jualan)\nSimple kan?\n━━━━━━━━━━━━━━━━━━\n\nHEADER 14:\n━━━━━━━━━━━━━━━━━━\nAUDIENS GAK BELI?\nCek ini dulu:\n❌ Salah target market\n❌ Terlalu hard selling\n❌ Gak ada trust\nBalas "BAHAS" biar aku ulas satu-satu.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 15:\n━━━━━━━━━━━━━━━━━━\nUrutan JITU posting di sosmed:\n- Senin: Edukasi\n- Rabu: Studi kasus\n- Jumat: Testimoni\n- Minggu: Promo\nKonsisten 30 hari → bedanya KERASA.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 16:\n━━━━━━━━━━━━━━━━━━\nCara bikin caption pake Claude AI:\nPrompt:\n"Buatkan 5 caption WA untuk [PRODUK]\ndengan hook kuat, 3 bullet benefit,\ndan CTA ketik DAFTAR."\n━━━━━━━━━━━━━━━━━━\n\nHEADER 17:\n━━━━━━━━━━━━━━━━━━\n5 KESALAHAN JUALAN DI WA\n1. Kirim tanpa ijin\n2. Terlalu panjang\n3. Cuma harga doang\n4. Gak kasih bukti\n5. Gak follow up\nYang mana kamu? 🙏\n━━━━━━━━━━━━━━━━━━\n\nHEADER 18:\n━━━━━━━━━━━━━━━━━━\nRumus harga produk digital:\nHarga = Nilai Transformasi × 10%\nJangan murahin!\nHarga rendah = dipersepsi murahan.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 19:\n━━━━━━━━━━━━━━━━━━\nWAJIB PUNYA di WA Business:\n✅ Katalog\n✅ Balasan cepat\n✅ Label kontak\n✅ Pesan selamat datang\nSudah aktifin semua?\n━━━━━━━━━━━━━━━━━━\n\nHEADER 20:\n━━━━━━━━━━━━━━━━━━\nPakai voice note 30 detik buat closing.\n70% audiens dengerin sampai habis.\nChat teks? Dibuka 30% doang.\nRahasia closing yang underrated.\n━━━━━━━━━━━━━━━━━━` }
+                    ]
+                },
+                {
+                    id: 'm3', title: 'Bank Header (Part 2)', desc: 'Testimoni & Behind the Scene',
+                    lessons: [
+                        { id: 'l6', title: 'KATEGORI 3 — TESTIMONI', content: `HEADER 21:\n━━━━━━━━━━━━━━━━━━\nMasyaAllah 😭\nAlumni baru aja closing Rp 3jt\ndi hari ke-5 praktek.\n"Makasih mas/mbak, ilmunya beneran kepake."\n— [NAMA ALUMNI]\n━━━━━━━━━━━━━━━━━━\n\nHEADER 22:\n━━━━━━━━━━━━━━━━━━\n"Aku pikir jualan online itu ribet...\nternyata semuanya bisa dibantu AI."\n— Alumni Batch 3\nMau hasil kayak gini?\nBalas "GAS"\n━━━━━━━━━━━━━━━━━━\n\nHEADER 23:\n━━━━━━━━━━━━━━━━━━\n🎉 UPDATE KELAS BATCH 5\n✅ 347 peserta sudah gabung\n✅ 89 alumni sudah closing\n✅ Total omset alumni Rp 1.2M+\nKamu next ya 😉\n━━━━━━━━━━━━━━━━━━\n\nHEADER 24:\n━━━━━━━━━━━━━━━━━━\nDari rebahan → closing Rp 5jt\nCuma butuh 14 hari praktek.\nMau cerita lengkapnya?\nKetik "STUDY CASE"\n━━━━━━━━━━━━━━━━━━\n\nHEADER 25:\n━━━━━━━━━━━━━━━━━━\nTestimoni paling ngena:\n"Dulu follower cuma 50, closing 0.\nSekarang follower masih 300,\ntapi closing Rp 12jt/bulan."\nBUKAN SOAL FOLLOWER.\nTapi STRATEGI.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 26:\n━━━━━━━━━━━━━━━━━━\nAlhamdulillah 🙏\nSudah 500+ alumni bergabung.\n75% praktek.\n50% sudah closing.\nKamu yang selanjutnya?\n━━━━━━━━━━━━━━━━━━\n\nHEADER 27:\n━━━━━━━━━━━━━━━━━━\n"Saya emak-emak, udah gak muda lagi,\ngaptek juga... tapi bisa ngikutin.\nAlhamdulillah closing juga."\n— Bu [NAMA], 48 tahun\n━━━━━━━━━━━━━━━━━━\n\nHEADER 28:\n━━━━━━━━━━━━━━━━━━\nMinggu ini 7 alumni closing.\nOmset gabungan: Rp 18.500.000\nModal? WA + AI.\nIlmunya? SEMUA di kelas ini.\n━━━━━━━━━━━━━━━━━━` },
+                        { id: 'l7', title: 'KATEGORI 4 — BEHIND THE SCENE', content: `HEADER 29:\n━━━━━━━━━━━━━━━━━━\nDIARY HARI INI 📓\n07.00 — Ngopi + buka Claude AI\n08.00 — Bales chat pembeli\n10.00 — Bikin konten 7 hari\n12.00 — Closing 2 orang\nProduktif? Karena ada AI 🙌\n━━━━━━━━━━━━━━━━━━\n\nHEADER 30:\n━━━━━━━━━━━━━━━━━━\nLagi rekap income bulan lalu...\nYang bikin kaget,\n70% dari PRODUK LAMA saya.\nKarena produk digital = SEKALI BIKIN, JUAL TERUS.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 31:\n━━━━━━━━━━━━━━━━━━\nBehind the scene jualan saya:\n❌ Gak pake joki\n❌ Gak pake bot\n❌ Gak pake tim besar\n✅ Cuma WA + Claude AI\nSimple banget kan?\n━━━━━━━━━━━━━━━━━━\n\nHEADER 32:\n━━━━━━━━━━━━━━━━━━\nTadi pagi bangun,\nada 5 notif transfer masuk.\nTotalnya Rp 1.5jt tanpa saya kerja.\nProduk digital = auto pilot ✈️\n━━━━━━━━━━━━━━━━━━\n\nHEADER 33:\n━━━━━━━━━━━━━━━━━━\nLagi sharing ke alumni hari ini 👩‍🏫\nTopik: Cara closing tanpa push.\nRahasianya: TANYA dulu, JUAL belakangan.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 34:\n━━━━━━━━━━━━━━━━━━\nDi meja saya sekarang ada:\n☕ Kopi item\n📱 HP dengan WA\n💻 Laptop buka Claude AI\nITU AJA.\nGak butuh kantor. Gak butuh modal besar.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 35:\n━━━━━━━━━━━━━━━━━━\nHari ini libur jualan 🌴\nTapi income tetep jalan.\nKenapa?\nKarena sistem WA + produk digital bekerja 24 jam.\n━━━━━━━━━━━━━━━━━━` }
+                    ]
+                },
+                {
+                    id: 'm4', title: 'Bank Header (Part 3)', desc: 'Urgensi Promo & Interaktif',
+                    lessons: [
+                        { id: 'l8', title: 'KATEGORI 5 — URGENSI & PROMO', content: `HEADER 36:\n━━━━━━━━━━━━━━━━━━\n🚨 EARLY BIRD HANYA 48 JAM\nHarga: Rp 147rb\n(normal Rp 497rb)\nSisa slot: 37/100\nKetik "DAFTAR"\n━━━━━━━━━━━━━━━━━━\n\nHEADER 37:\n━━━━━━━━━━━━━━━━━━\n⏰ 24 JAM TERAKHIR\nHarga promo TUTUP besok 00.00\nBesok naik ke Rp [HARGA NORMAL]\nJangan nyesel ya 🙏\n━━━━━━━━━━━━━━━━━━\n\nHEADER 38:\n━━━━━━━━━━━━━━━━━━\nLAST CALL 🚨\nSisa 7 slot terakhir.\nBonus 8 paket senilai Rp 1,3JT\nSiapa cepat dia dapet.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 39:\n━━━━━━━━━━━━━━━━━━\nUPDATE KUOTA 📊\nSlot tersedia: 100\nTerisi       : 73\nSisa         : 27\nMasih ragu? Harganya naik 500rb besok.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 40:\n━━━━━━━━━━━━━━━━━━\n⚡ FLASH SALE 3 JAM ⚡\nDiskon 70% KHUSUS HARI INI\nBonus 8 paket EXCLUSIVE\nKetik "FLASH" sekarang!\n━━━━━━━━━━━━━━━━━━\n\nHEADER 41:\n━━━━━━━━━━━━━━━━━━\nHARGA NORMAL: Rp 1.883.000\nHARI INI AJA: Rp [HARGA PROMO]\nHemat Rp 1.700.000++\nSayang kalau kelewat 🥹\n━━━━━━━━━━━━━━━━━━\n\nHEADER 42:\n━━━━━━━━━━━━━━━━━━\nPROMO BAYAR SEBELUM MAGHRIB 🌙\nDapet BONUS EKSKLUSIF:\n→ Konsultasi 1-on-1 30 menit\nCuma buat 10 orang tercepat.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 43:\n━━━━━━━━━━━━━━━━━━\n🔥 TINGGAL 3 SLOT 🔥\nMau jadi next alumni?\nKetik "GAS" dalam 1 jam ke depan.\nSetelah itu tutup beneran.\n━━━━━━━━━━━━━━━━━━` },
+                        { id: 'l9', title: 'KATEGORI 6 — CTA INTERAKTIF', content: `HEADER 44:\n━━━━━━━━━━━━━━━━━━\nKUIS 1 MENIT 🧠\nMau tau kamu cocok jualan digital gak?\nBalas status ini,\naku kirim 5 pertanyaan cepat.\nGRATIS!\n━━━━━━━━━━━━━━━━━━\n\nHEADER 45:\n━━━━━━━━━━━━━━━━━━\nKasih tau saya dong kak:\nA. Udah jualan tapi sepi\nB. Baru mau mulai\nC. Udah jualan + rame\nBalas abjad aja.\nAku share tips sesuai posisi kamu 🎯\n━━━━━━━━━━━━━━━━━━\n\nHEADER 46:\n━━━━━━━━━━━━━━━━━━\nMAU EBOOK GRATIS? 📘\n"7 Rahasia Closing di WhatsApp"\nSenilai Rp 57rb\nBalas: "MAU EBOOK"\nLangsung saya kirim.\n━━━━━━━━━━━━━━━━━━\n\nHEADER 47:\n━━━━━━━━━━━━━━━━━━\nPOLLING TIME 📊\nMasalah kamu mana:\n1. Gak tau mau jual apa\n2. Udah jualan tapi boncos\n3. Bingung strategi AI\nBalas angka aja 👇\n━━━━━━━━━━━━━━━━━━\n\nHEADER 48:\n━━━━━━━━━━━━━━━━━━\nAUDIT GRATIS TODAY ONLY 🎁\n5 orang pertama yang balas status ini\ndapet AUDIT bisnis digital 15 menit GRATIS.\nBalas: "AUDIT"\n━━━━━━━━━━━━━━━━━━\n\nHEADER 49:\n━━━━━━━━━━━━━━━━━━\nBARTER YUK! 🤝\nKamu share pengalaman jualan kamu,\naku kasih feedback + rekomendasi tools.\nTertarik? Balas "BARTER"\n━━━━━━━━━━━━━━━━━━\n\nHEADER 50:\n━━━━━━━━━━━━━━━━━━\nBuat yang konsisten liat status aku...\nMAKASIH BANYAK 🙏\nSebagai apresiasi,\nbalas "HADIAH" dalam 1 jam,\naku kasih kejutan spesial.\n━━━━━━━━━━━━━━━━━━` }
+                    ]
+                }
+            ]
+        };
+
+        // --- STATE MANAJEMEN ---
+        let currentView = 'home'; // 'home', 'module', 'lesson'
+        let selectedModule = null;
+        let selectedLesson = null;
+        let completedLessons = {};
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            // Set link WhatsApp
+            document.getElementById('wa-button').href = `https://wa.me/${courseData.whatsapp}?text=Halo%20Teh%20Vini,%20aku%20mau%20tanya%20soal%20Template%20Status%20WA%20nih`;
+            renderHome();
+        }
+
+        // Hitung Progress Belajar
+        function getProgressPercent() {
+            const totalLessons = courseData.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
+            const completedCount = Object.values(completedLessons).filter(Boolean).length;
+            return totalLessons === 0 ? 0 : Math.round((completedCount / totalLessons) * 100);
+        }
+
+        // --- NAVIGASI & RENDER ---
+
+        function goHome() {
+            currentView = 'home';
+            selectedModule = null;
+            selectedLesson = null;
+            window.scrollTo(0, 0);
+            renderHome();
+        }
+
+        function openModule(modId) {
+            selectedModule = courseData.modules.find(m => m.id === modId);
+            currentView = 'module';
+            window.scrollTo(0, 0);
+            renderModule();
+        }
+
+        function openLesson(lessonId) {
+            selectedLesson = selectedModule.lessons.find(l => l.id === lessonId);
+            currentView = 'lesson';
+            window.scrollTo(0, 0);
+            renderLesson();
+        }
+
+        function toggleComplete(lessonId) {
+            completedLessons[lessonId] = !completedLessons[lessonId];
+            renderLesson(); // Re-render untuk ubah tombol
+        }
+
+        // RENDER: Halaman Utama (Daftar Modul)
+        function renderHome() {
+            const progress = getProgressPercent();
+            
+            let modulesHTML = '';
+            courseData.modules.forEach((mod, index) => {
+                modulesHTML += `
+                <button onclick="openModule('${mod.id}')" class="w-full bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-4 flex items-center justify-between hover:bg-yellow-50 stickman-btn text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#FFD700] stickman-border rounded-full flex items-center justify-center font-bold text-lg text-gray-900">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-0.5">${mod.title}</h4>
+                            <p class="text-xs text-gray-600 font-medium">${mod.desc} • ${mod.lessons.length} Topik</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-left" class="w-5 h-5 text-gray-400 rotate-180 stroke-[2] group-hover:text-gray-900 transition-colors"></i>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="pb-24 animate-fade-in">
+                <!-- Header Ala Gojek (Soft Stickman) -->
+                <div class="bg-[#FFD700] text-gray-900 stickman-border border-t-0 border-x-0 pt-8 pb-12 px-5 rounded-b-[2rem] relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Halo, Kak! 👋</h1>
+                            <p class="font-medium text-sm mt-1 opacity-90">Siap bikin status WA yang ngejual?</p>
+                        </div>
+                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center p-1 stickman-border stickman-shadow-sm overflow-hidden">
+                            <img src="${courseData.image}" alt="Teh Vini" class="w-full h-full object-cover rounded-full" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg=='" />
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm">
+                        <h2 class="font-bold text-lg leading-tight mb-2">${courseData.title}</h2>
+                        <p class="text-sm text-gray-600 mb-3 leading-relaxed">${courseData.subtitle}</p>
+                        <div class="flex items-center gap-1.5 text-xs font-bold bg-yellow-100 text-yellow-800 w-max px-2.5 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            Naskah Status PRO
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Utama -->
+                <div class="px-5 -mt-4 relative z-10">
+                    
+                    <!-- Progress Card -->
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-6 flex flex-col gap-3">
+                        <div class="flex justify-between items-center text-sm font-bold text-gray-900">
+                            <span>Progress Baca Kamu</span>
+                            <span class="text-[#FFD700] drop-shadow-sm">${progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 stickman-border rounded-full h-3 overflow-hidden relative">
+                            <div class="bg-[#FFD700] h-full transition-all duration-500 border-r-[1.5px] border-[#111827]" style="width: ${progress}%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 font-medium italic">"Sehari upload 2-3 status aja kak, yang penting konsisten 30 hari!"</p>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="bg-blue-50 p-4 rounded-2xl stickman-border stickman-shadow-sm mb-8 relative mt-6">
+                        <div class="absolute -top-3.5 -left-2 bg-white stickman-border rounded-full p-1 rotate-[-5deg]">
+                            <i data-lucide="smartphone" class="w-5 h-5 text-blue-600 stroke-[2]"></i>
+                        </div>
+                        <div class="pt-1 pl-2">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">Pengantar Teh Vini</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Halo bestie! Di bonus ini isinya <span class="bg-[#FFD700] px-1 stickman-border rounded-md text-xs font-bold">50 Naskah Header WA</span> yang siap copas. Tinggal tempel di Canva, upload, dan tunggu DM masuk!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Modul -->
+                    <h3 class="font-bold text-gray-900 mb-4 px-1 text-lg">Daftar Modul Status</h3>
+                    <div class="flex flex-col mt-2">
+                        ${modulesHTML}
+                    </div>
+
+                    <!-- Footer / Follow & Copyright -->
+                    <div class="mt-10 pt-8 border-t-[1.5px] border-[#111827] text-center pb-8">
+                        <p class="font-bold text-gray-900 text-sm mb-5">Yuk, ngobrol & belajar bareng Teh Vini!</p>
+                        
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 mb-6 px-4">
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/6281237523626" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-[#00AA13] hover:text-white transition-colors group">
+                                <i data-lucide="phone" class="w-5 h-5 stroke-[2.5] text-[#00AA13] group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">WhatsApp</span>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-pink-500 hover:text-white transition-colors group">
+                                <i data-lucide="instagram" class="w-5 h-5 stroke-[2.5] text-pink-500 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Instagram</span>
+                            </a>
+                            <!-- Threads -->
+                            <a href="https://www.threads.com/@teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-black hover:text-white transition-colors group">
+                                <i data-lucide="at-sign" class="w-5 h-5 stroke-[2.5] text-gray-900 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Threads</span>
+                            </a>
+                        </div>
+                        
+                        <p class="text-xs font-bold text-gray-400 tracking-wider">&copy; 2026 TEH VINI. ALL RIGHTS RESERVED.</p>
+                    </div>
+
+                </div>
+            </div>
+            `;
+            
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Modul (Daftar Materi)
+        function renderModule() {
+            let lessonsHTML = '';
+            selectedModule.lessons.forEach(lesson => {
+                const isDone = completedLessons[lesson.id];
+                const bgClass = isDone ? 'bg-yellow-50' : 'bg-white';
+                const iconHTML = isDone 
+                    ? `<i data-lucide="check-circle-2" class="w-6 h-6 text-[#FFD700] stroke-[2] fill-gray-900"></i>` 
+                    : `<i data-lucide="circle" class="w-6 h-6 text-gray-300 stroke-[2]"></i>`;
+                
+                lessonsHTML += `
+                <button onclick="openLesson('${lesson.id}')" class="w-full p-4 rounded-2xl flex items-start gap-4 text-left transition-all mb-3 stickman-border stickman-shadow-sm stickman-btn hover:bg-gray-50 ${bgClass}">
+                    <div class="mt-0.5 shrink-0">
+                        ${iconHTML}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm mb-1 text-gray-900">${lesson.title}</h4>
+                        <p class="text-xs text-gray-500 font-medium line-clamp-2 leading-relaxed">
+                            ${lesson.content.substring(0, 80).replace(/\n/g, ' ')}...
+                        </p>
+                    </div>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="bg-gray-50 min-h-screen pb-24 animate-slide-in">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-4 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="goHome()" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <div class="overflow-hidden">
+                        <h2 class="font-bold text-gray-900 leading-tight text-base truncate">${selectedModule.title}</h2>
+                        <p class="text-xs text-gray-500 truncate">${selectedModule.desc}</p>
+                    </div>
+                </div>
+
+                <!-- List Materi -->
+                <div class="p-5 pt-6">
+                    <div class="flex flex-col">
+                        ${lessonsHTML}
+                    </div>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Materi (Isi Copas)
+        function renderLesson() {
+            const isDone = completedLessons[selectedLesson.id];
+            const btnClass = isDone 
+                ? 'bg-gray-100 text-gray-900' 
+                : 'bg-[#FFD700] text-gray-900';
+            const btnText = isDone ? 'Sudah Selesai' : 'Tandai Selesai';
+            const iconName = isDone ? 'check-circle-2' : 'check';
+
+            const moduleShortTitle = selectedModule.title.split('—')[0].trim();
+
+            const html = `
+            <div class="bg-white min-h-screen pb-32 animate-slide-in relative">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-3 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="openModule('${selectedModule.id}')" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <h2 class="font-bold text-gray-600 text-sm truncate">Bagian ${moduleShortTitle}</h2>
+                </div>
+
+                <!-- Konten Materi -->
+                <div class="p-6">
+                    <h1 class="text-xl font-bold text-gray-900 mb-6 leading-snug">
+                        ${selectedLesson.title}
+                    </h1>
+                    
+                    <div class="prose text-sm text-gray-800 leading-relaxed font-medium bg-yellow-50/50 stickman-border p-5 rounded-xl">
+${selectedLesson.content}
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="fixed bottom-0 w-full max-w-[500px] bg-white stickman-border border-b-0 border-x-0 p-4 z-30 flex gap-3">
+                    <button onclick="toggleComplete('${selectedLesson.id}')" class="flex-1 py-3 px-4 rounded-xl font-bold flex justify-center items-center gap-2 stickman-border stickman-shadow-sm stickman-btn ${btnClass}">
+                        <i data-lucide="${iconName}" class="w-5 h-5 stroke-[2.5]"></i>
+                        ${btnText}
+                    </button>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // --- MULAI APLIKASI ---
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>

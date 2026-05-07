@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kupon — Admin PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --y:#FFE500; --b:#000; --w:#FFF; --bg:#F5F5F5; --card:#FFF; --muted:#666; --border:#E5E5E5; --green:#10b981; --red:#ef4444; --orange:#f59e0b; --gray:#6b7280; }
+    html, body { font-family: "Space Grotesk", system-ui, sans-serif; background: var(--bg); color: var(--b); min-height: 100vh; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--b); color: var(--w); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sb-brand { padding: 0 20px 20px; border-bottom: 1px solid #333; margin-bottom: 16px; }
+    .sb-brand .logo { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 16px; background: var(--y); color: var(--b); padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .sb-brand .sub { font-size: 11px; color: #888; margin-top: 6px; }
+    .sb-section { padding: 0 20px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #888; font-weight: 600; margin: 16px 0 8px; }
+    .sb-link { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; color: #ccc; text-decoration: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .sb-link:hover { background: #1a1a1a; color: var(--w); }
+    .sb-link.active { background: var(--y); color: var(--b); font-weight: 700; }
+    .main { padding: 20px 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .topbar h1 { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .btn-primary { background: var(--b); color: var(--y); border: 2px solid var(--b); padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; font-family: inherit; }
+    .btn-primary:hover { background: var(--y); color: var(--b); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--b); }
+    .table-wrap { background: var(--card); border: 2px solid var(--b); border-radius: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    thead { background: #1a1a1a; color: var(--w); }
+    th, td { padding: 10px 12px; text-align: left; font-size: 12px; }
+    th { font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    tbody tr { border-top: 1px solid var(--border); }
+    tbody tr:hover { background: #fff9d6; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .b-AKTIF { background: #d1fae5; color: #065f46; }
+    .b-NONAKTIF { background: #e5e7eb; color: #374151; }
+    .b-EXPIRED { background: #fee2e2; color: #991b1b; }
+    .b-HABIS { background: #fef3c7; color: #92400e; }
+    .b-BELUM_MULAI { background: #dbeafe; color: #1e3a8a; }
+    .badge-PERSEN { background: #1a73e8; color: #fff; }
+    .badge-NOMINAL { background: #10b981; color: #fff; }
+    .actions { display: flex; gap: 4px; }
+    .btn-mini { padding: 4px 10px; font-size: 11px; font-weight: 700; border: 1.5px solid var(--b); border-radius: 5px; cursor: pointer; font-family: inherit; }
+    .btn-mini.edit { background: var(--y); color: var(--b); }
+    .btn-mini.del { background: #fee2e2; color: #991b1b; border-color: #991b1b; }
+    .empty { padding: 60px; text-align: center; color: var(--muted); }
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: var(--w); border: 3px solid var(--b); border-radius: 14px; max-width: 600px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 8px 8px 0 var(--b); }
+    .modal-head { padding: 16px 20px; border-bottom: 2px solid var(--b); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { font-family: "Archivo", sans-serif; font-size: 17px; font-weight: 800; }
+    .modal-close { background: none; border: 0; font-size: 22px; cursor: pointer; line-height: 1; }
+    .modal-body { padding: 16px 20px; }
+    .modal-foot { padding: 12px 20px; border-top: 2px solid var(--b); background: var(--bg); display: flex; gap: 10px; justify-content: flex-end; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; font-size: 14px; font-family: inherit; border: 2px solid var(--b); border-radius: 6px; background: var(--w); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field-row .field { margin: 0; }
+    .help { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .btn-secondary { background: var(--w); color: var(--b); border: 2px solid var(--b); padding: 10px 18px; border-radius: 7px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 13px; }
+    .alert { padding: 11px 13px; border-radius: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 500; display: none; }
+    .alert.show { display: block; }
+    .alert-err { background: #fff5f5; border: 2px solid var(--red); color: #8b1a1a; }
+    .alert-ok  { background: #f0f9f4; border: 2px solid var(--green); color: #155724; }
+    @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; } .field-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand"><div class="logo">PEBISNIS.DIGITAL</div><div class="sub">Admin Panel</div></div>
+      <div class="sb-section">Penjualan</div>
+      <a class="sb-link" href="/admin/index.html"><span>📋 Pendaftar</span></a>
+      <div class="sb-section">Affiliate</div>
+      <a class="sb-link" href="/admin/komisi.html"><span>💰 Komisi</span></a>
+      <div class="sb-section">Database</div>
+      <a class="sb-link" href="/admin/member.html"><span>👥 Member</span></a>
+      <div class="sb-section">Promo</div>
+      <a class="sb-link active" href="/admin/kupon.html"><span>🎟️ Kupon</span></a>
+      <div class="sb-section">Lainnya</div>
+      <a class="sb-link" href="/admin/setting.html"><span>⚙️ Setting</span></a>
+      <a class="sb-link" id="btnLogout"><span>🚪 Logout</span></a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>Manajemen Kupon</h1>
+        <button class="btn-primary" id="btnAdd">+ Buat Kupon Baru</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Kode</th><th>Diskon</th><th>Paket</th>
+              <th>Min Beli</th><th>Berlaku Sampai</th><th>Pemakaian</th>
+              <th>Status</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="9" class="empty">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Buat Kupon Baru</h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="alert" class="alert"></div>
+        <form id="form" autocomplete="off">
+          <input type="hidden" name="id" id="f-id">
+          <div class="field-row">
+            <div class="field"><label>Kode Kupon *</label><input type="text" name="kode" id="f-kode" required placeholder="LAUNCH50" style="text-transform:uppercase">
+              <div class="help">Huruf besar, angka, _, -. Min 3 char.</div>
+            </div>
+            <div class="field"><label>Status</label>
+              <select name="aktif" id="f-aktif"><option value="1">AKTIF</option><option value="0">NONAKTIF</option></select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field"><label>Jenis Diskon *</label>
+              <select name="jenis" id="f-jenis"><option value="PERSEN">PERSEN (%)</option><option value="NOMINAL">NOMINAL (Rp)</option></select>
+            </div>
+            <div class="field"><label>Nilai *</label><input type="number" name="nilai" id="f-nilai" min="1" required placeholder="50">
+              <div class="help"><span id="nilai-help">Untuk PERSEN: 1-100. NOMINAL: rupiah.</span></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field"><label>Berlaku untuk Paket</label>
+              <select name="paket_eligible" id="f-paket"><option value="BOTH">REGULER & VIP</option><option value="REGULER">REGULER saja</option><option value="VIP">VIP saja</option></select>
+            </div>
+            <div class="field"><label>Limit Pakai (0 = unlimited)</label><input type="number" name="limit_pakai" id="f-limit" min="0" value="0"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field"><label>Berlaku Dari (opsional)</label><input type="datetime-local" name="berlaku_dari" id="f-bd"></div>
+            <div class="field"><label>Berlaku Sampai (opsional)</label><input type="datetime-local" name="berlaku_sampai" id="f-bs"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field"><label>Min Pembelian (opsional)</label><input type="number" name="min_pembelian" id="f-minp" min="0" value="0"></div>
+            <div class="field"><label>Max Diskon (cap untuk PERSEN, opsional)</label><input type="number" name="max_diskon" id="f-maxd" min="0" value="0"></div>
+          </div>
+
+          <div class="field"><label>Deskripsi (internal)</label><textarea name="deskripsi" id="f-desk" placeholder="Mis: launching campaign 50% — limited 100 user" style="min-height:50px"></textarea></div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary" onclick="closeModal()">Batal</button>
+        <button class="btn-primary" id="btnSave">💾 Simpan Kupon</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function esc(s){if(s===null||s===undefined)return'';return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+
+    async function loadList() {
+      try {
+        const res = await fetch('/api/admin-kupon-list.php');
+        const j = await res.json();
+        if (!j.ok) { if (res.status===401) location.href='/admin/login.html'; return; }
+        renderTable(j.data);
+      } catch(e) { document.getElementById('tableBody').innerHTML='<tr><td colspan="9" class="empty">Gagal load.</td></tr>'; }
+    }
+
+    function renderTable(rows) {
+      const tb = document.getElementById('tableBody');
+      if (!rows.length) { tb.innerHTML='<tr><td colspan="9" class="empty">Belum ada kupon. Klik "+ Buat Kupon Baru".</td></tr>'; return; }
+      tb.innerHTML = rows.map(r => `
+        <tr>
+          <td>#${r.id}</td>
+          <td><code style="background:#fff9d6;padding:2px 6px;border-radius:4px;font-weight:700">${esc(r.kode)}</code></td>
+          <td><span class="badge badge-${r.jenis}">${r.jenis}</span> <b>${esc(r.nilai_fmt)}</b></td>
+          <td>${esc(r.paket_eligible)}</td>
+          <td>${esc(r.min_pembelian_fmt)}</td>
+          <td style="font-size:11px">${esc(r.berlaku_sampai_fmt)}</td>
+          <td>${esc(r.limit_pakai_fmt)}</td>
+          <td><span class="badge b-${r.status_real}">${r.status_real.replace('_',' ')}</span></td>
+          <td><div class="actions">
+            <button class="btn-mini edit" onclick='openEdit(${JSON.stringify(r)})'>Edit</button>
+            <button class="btn-mini del" onclick="hapus(${r.id}, '${esc(r.kode)}')">🗑️</button>
+          </div></td>
+        </tr>
+      `).join('');
+    }
+
+    function openCreate() {
+      document.getElementById('modalTitle').textContent = 'Buat Kupon Baru';
+      document.getElementById('form').reset();
+      document.getElementById('f-id').value = '';
+      document.getElementById('f-aktif').value = '1';
+      document.getElementById('f-jenis').value = 'PERSEN';
+      document.getElementById('f-paket').value = 'BOTH';
+      document.getElementById('alert').className = 'alert';
+      document.getElementById('modal').classList.add('show');
+    }
+    function openEdit(r) {
+      document.getElementById('modalTitle').textContent = 'Edit Kupon: ' + r.kode;
+      document.getElementById('f-id').value = r.id;
+      document.getElementById('f-kode').value = r.kode;
+      document.getElementById('f-jenis').value = r.jenis;
+      document.getElementById('f-nilai').value = r.nilai;
+      document.getElementById('f-paket').value = r.paket_eligible;
+      document.getElementById('f-limit').value = r.limit_pakai;
+      document.getElementById('f-bd').value = r.berlaku_dari ? r.berlaku_dari.replace(' ','T').slice(0,16) : '';
+      document.getElementById('f-bs').value = r.berlaku_sampai ? r.berlaku_sampai.replace(' ','T').slice(0,16) : '';
+      document.getElementById('f-minp').value = r.min_pembelian;
+      document.getElementById('f-maxd').value = r.max_diskon;
+      document.getElementById('f-aktif').value = String(r.aktif);
+      document.getElementById('f-desk').value = r.deskripsi || '';
+      document.getElementById('alert').className = 'alert';
+      document.getElementById('modal').classList.add('show');
+    }
+    function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+
+    async function hapus(id, kode) {
+      if (!confirm(`Yakin hapus kupon "${kode}"? Pendaftar yang sudah pakai tidak akan terhapus, hanya kupon-nya yang dihilangkan.`)) return;
+      try {
+        const fd = new FormData(); fd.append('id', id);
+        const res = await fetch('/api/admin-kupon-delete.php', { method:'POST', body: fd });
+        const j = await res.json();
+        if (j.ok) { loadList(); }
+        else { alert(j.error || 'Gagal hapus'); }
+      } catch(e) { alert('Koneksi error: ' + e.message); }
+    }
+
+    document.getElementById('btnSave').addEventListener('click', async () => {
+      const a = document.getElementById('alert');
+      a.className = 'alert';
+      try {
+        const fd = new FormData(document.getElementById('form'));
+        const res = await fetch('/api/admin-kupon-save.php', { method:'POST', body: fd });
+        const j = await res.json();
+        if (j.ok) {
+          a.className = 'alert show alert-ok'; a.textContent = '✓ Tersimpan!';
+          setTimeout(() => { closeModal(); loadList(); }, 700);
+        } else {
+          a.className = 'alert show alert-err';
+          a.textContent = j.error || 'Gagal';
+        }
+      } catch (e) { a.className = 'alert show alert-err'; a.textContent = 'Koneksi error: ' + e.message; }
+    });
+
+    document.getElementById('btnAdd').addEventListener('click', openCreate);
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (!confirm('Logout?')) return;
+      try { const r = await fetch('/api/admin-logout.php', { method:'POST' }); const j = await r.json(); location.href = j.redirect || '/admin/login.html'; }
+      catch { location.href='/admin/login.html'; }
+    });
+
+    // Update help text saat ganti jenis
+    document.getElementById('f-jenis').addEventListener('change', e => {
+      document.getElementById('nilai-help').textContent = e.target.value === 'PERSEN'
+        ? 'Persen 1-100 (mis: 50 = 50%)'
+        : 'Nominal Rupiah (mis: 50000 = potong Rp50.000)';
+    });
+
+    loadList();
+  </script>
+</body>
+</html>

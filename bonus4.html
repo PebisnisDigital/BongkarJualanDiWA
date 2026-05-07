@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/member/auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecourse Teh Vini - Bonus 4</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Animations */
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /* Styling untuk konten teks */
+        .prose { white-space: pre-wrap; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        
+        /* 10% Neobrutalism & Premium Stickman Styles */
+        .stickman-border { border: 1.5px solid #111827; }
+        .stickman-shadow { box-shadow: 2px 2px 0px 0px #111827; }
+        .stickman-shadow-sm { box-shadow: 1px 1px 0px 0px #111827; }
+        .stickman-btn { transition: all 0.15s ease-in-out; }
+        .stickman-btn:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px 0px #111827; }
+    </style>
+</head>
+<body class="flex justify-center bg-gray-50 min-h-screen font-sans text-gray-900">
+
+    <!-- Container Utama (Maksimal 500px meniru layar HP) -->
+    <div class="w-full max-w-[500px] bg-white min-h-screen relative stickman-border border-y-0 overflow-x-hidden flex flex-col shadow-2xl">
+        
+        <!-- Area Konten Dinamis yang akan di-inject oleh JavaScript -->
+        <div id="app-content" class="flex-1"></div>
+
+        <!-- Tombol Floating (WhatsApp & Instagram) -->
+        <div class="fixed bottom-6 right-4 z-40 flex flex-col gap-3" style="max-width: 500px; /* offset for centering */ left: auto; right: max(16px, calc(50% - 250px + 16px));">
+            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="bg-white stickman-border stickman-shadow text-pink-500 w-14 h-14 rounded-full flex items-center justify-center stickman-btn hover:bg-pink-50 transition-all">
+                <i data-lucide="instagram" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+            <a id="wa-button" target="_blank" rel="noopener noreferrer" class="bg-[#FFD700] stickman-border stickman-shadow text-gray-900 w-14 h-14 rounded-full flex items-center justify-center stickman-btn animate-bounce">
+                <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA KURSUS BONUS 4 ---
+        const courseData = {
+            title: "BONUS 4 - CHEAT SHEET ALUR MANCING",
+            subtitle: "Peta Jualan dari Kenalan sampai Closing. (Senilai Rp 67.000)",
+            tagline: "Cara Jualan Kelas Online di WhatsApp Full Pakai AI Terpintar 2026 : panduan dari nol buat IRT, Pensiunan, Reseller, Pebisnis Digital Pemula.",
+            instructor: "Teh Vini",
+            whatsapp: "6281237523626",
+            image: "https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png",
+            modules: [
+                {
+                    id: 'm1', title: 'Panduan & Poster Layout', desc: 'Cara Pakai & Peta Mental',
+                    lessons: [
+                        { id: 'l1', title: 'CARA PAKAI & MANFAAT', content: `CARA PAKAI:\n1. Baca cheat sheet ini sampai paham semua tahap\n2. Copy layout di bawah ke Canva (ukuran A4 portrait)\n3. Print di kertas A4 → tempel di dinding meja kerja\n4. Tiap hari, lihat poster ini → tandai tahap mana yang LAGI kamu kerjain\n5. Ulangi siklus terus sampai jadi OTOMATIS di kepala\n\nMANFAAT POSTER INI:\n✅ Jadi peta mental saat jualan\n✅ Biar gak lupa urutan alur\n✅ Bantu fokus per tahap (gak loncat-loncat)\n✅ Auto-review harian (lihat dikit, inget terus)` },
+                        { id: 'l2', title: 'LAYOUT POSTER A4 (PRINTABLE)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[10px] leading-[1.2] font-mono text-gray-800">┌────────────────────────────────────────────────────┐
+│                                                    │
+│           🎣  ALUR MANCING IKAN  🎣                 │
+│     Peta Jualan Digital di WhatsApp + AI 2026      │
+│                                                    │
+│ ────────────────────────────────────────────────── │
+│                                                    │
+│   TAHAP 1 — BUAT KOLAM  🏞️                         │
+│   ┌──────────────────────────────────────────┐     │
+│   │ • Bikin Grup WA (niche spesifik)         │     │
+│   │ • Buat Broadcast List                    │     │
+│   │ • Setup WA Business + Katalog            │     │
+│   │ • Siapkan Landing Page (opsional)        │     │
+│   │ ➜ AI HELPER: Claude bikin nama grup +    │     │
+│   │   deskripsi menarik                      │     │
+│   └──────────────────────────────────────────┘     │
+│                      ⬇                             │
+│                                                    │
+│   TAHAP 2 — DATENGIN IKAN  🐟                      │
+│   ┌──────────────────────────────────────────┐     │
+│   │ • Share link grup di status WA           │     │
+│   │ • Posting di Instagram / Threads         │     │
+│   │ • Iklan organik di komentar niche        │     │
+│   │ • Kolaborasi dengan komunitas            │     │
+│   │ ➜ AI HELPER: Claude bikin ajakan ikut    │     │
+│   │   grup (variasi 10 gaya)                 │     │
+│   └──────────────────────────────────────────┘     │
+│                      ⬇                             │
+│                                                    │
+│   TAHAP 3 — KASIH MAKAN  🍞                        │
+│   ┌──────────────────────────────────────────┐     │
+│   │ • Share edukasi di grup (5x/minggu)      │     │
+│   │ • Tips, tutorial, studi kasus            │     │
+│   │ • Voice note 1-2 menit biar personal     │     │
+│   │ • Jawab pertanyaan member                │     │
+│   │ ➜ AI HELPER: Claude bikin 30 konten      │     │
+│   │   edukasi dalam 5 menit                  │     │
+│   └──────────────────────────────────────────┘     │
+│                      ⬇                             │
+│                                                    │
+│   TAHAP 4 — PANCING IKAN  🎣                       │
+│   ┌──────────────────────────────────────────┐     │
+│   │ • Soft selling 1x per 5 edukasi          │     │
+│   │ • CTA: "Ketik DAFTAR"                    │     │
+│   │ • Testimoni + social proof               │     │
+│   │ • Early bird / kuota terbatas            │     │
+│   │ ➜ AI HELPER: Claude bikin 30 script      │     │
+│   │   broadcast closing (Bonus 1)            │     │
+│   └──────────────────────────────────────────┘     │
+│                      ⬇                             │
+│                                                    │
+│   TAHAP 5 — ANGKAT IKAN  💰                        │
+│   ┌──────────────────────────────────────────┐     │
+│   │ • Kirim detail produk + harga            │     │
+│   │ • Kirim nomor rekening + deadline        │     │
+│   │ • Follow up 2-4 kali                     │     │
+│   │ • Kirim akses materi setelah TF          │     │
+│   │ ➜ AI HELPER: Claude bikin follow-up      │     │
+│   │   sesuai tahap pembeli                   │     │
+│   └──────────────────────────────────────────┘     │
+│                      ⬇                             │
+│                                                    │
+│   TAHAP 6 — RAWAT IKAN (REPEAT ORDER)  ♻️          │
+│   ┌──────────────────────────────────────────┐     │
+│   │ • Masuk ke grup alumni premium           │     │
+│   │ • Kasih bonus & update produk            │     │
+│   │ • Minta testimoni (WAJIB)                │     │
+│   │ • Tawarkan produk upgrade / bundle       │     │
+│   │ ➜ AI HELPER: Claude bikin template       │     │
+│   │   minta testimoni halus                  │     │
+│   └──────────────────────────────────────────┘     │
+│                                                    │
+│ ────────────────────────────────────────────────── │
+│                                                    │
+│   ⚡ RASIO EMAS KONTEN ⚡                           │
+│   5 EDUKASI : 1 PROMO                              │
+│   (Jangan sampai dibalik!)                         │
+│                                                    │
+│   ⚡ JAM PEAK BROADCAST ⚡                          │
+│   🌅 07.00  |  🕛 12.00  |  🌙 19.00               │
+│                                                    │
+│   ⚡ TOOLS WAJIB ⚡                                 │
+│   📱 WhatsApp Business                             │
+│   🤖 Claude AI                                     │
+│   🎨 Canva                                         │
+│                                                    │
+│ ────────────────────────────────────────────────── │
+│                                                    │
+│   "Jual itu bukan maksa, tapi mengarahkan          │
+│    orang ke solusi yang mereka butuhkan."          │
+│                                                    │
+│         PEBISNIS.DIGITAL KELAS ONLINE WA + AI 2026          │
+│                                                    │
+└────────────────────────────────────────────────────┘</div>` }
+                    ]
+                },
+                {
+                    id: 'm2', title: 'Detail Tiap Tahap (1-3)', desc: 'Setup, Traffic & Edukasi',
+                    lessons: [
+                        { id: 'l3', title: 'TAHAP 1 — BUAT KOLAM', content: `🏞️ Tujuan: Ciptakan tempat audiens berkumpul\n⏱️ Durasi: 1-2 hari setup\n🎯 Output: Grup WA aktif + profil bisnis yang kredibel\n\n📝 CHECKLIST:\n[ ] Nama grup yang jelas (niche spesifik)\n[ ] Deskripsi grup berisi value\n[ ] Profil WA Business lengkap (foto, bio, jam kerja)\n[ ] Link grup gampang dibagi\n[ ] Rules grup sederhana (biar gak spam)` },
+                        { id: 'l4', title: 'TAHAP 2 — DATENGIN IKAN', content: `🐟 Tujuan: Isi kolam dengan target market\n⏱️ Durasi: On-going setiap hari\n🎯 Output: Grup bertambah 10-50 member/hari\n\n📝 CHECKLIST:\n[ ] Share link grup di status WA harian\n[ ] Posting di IG/Threads minimal 3x/minggu\n[ ] Kolaborasi dengan min. 2 komunitas/bulan\n[ ] Tawarkan EBOOK GRATIS sebagai magnet` },
+                        { id: 'l5', title: 'TAHAP 3 — KASIH MAKAN IKAN', content: `🍞 Tujuan: Bangun trust + posisi diri sebagai AHLI\n⏱️ Durasi: Minggu 1-2 (minimal)\n🎯 Output: Member aktif chat, nanya, engagement tinggi\n\n📝 CHECKLIST:\n[ ] Edukasi 5x/minggu (teks/voice note/gambar)\n[ ] Jawab pertanyaan member dalam 6 jam\n[ ] Share studi kasus nyata (bukan teori)\n[ ] Bikin polling / kuis biar interaktif` }
+                    ]
+                },
+                {
+                    id: 'm3', title: 'Detail Tiap Tahap (4-6)', desc: 'Soft Selling, Closing & Loyalitas',
+                    lessons: [
+                        { id: 'l6', title: 'TAHAP 4 — PANCING IKAN', content: `🎣 Tujuan: Ubah audiens jadi CALON PEMBELI\n⏱️ Durasi: Minggu 2-4\n🎯 Output: DM masuk nanya harga\n\n📝 CHECKLIST:\n[ ] Launching produk dengan cerita\n[ ] Testimoni alumni/pembeli sebelumnya\n[ ] Kuota terbatas atau harga early bird\n[ ] CTA jelas: "Ketik DAFTAR" atau "Chat WA"` },
+                        { id: 'l7', title: 'TAHAP 5 — ANGKAT IKAN (CLOSING)', content: `💰 Tujuan: Konversi DM jadi PEMBELI\n⏱️ Durasi: 1-7 hari per prospek\n🎯 Output: Transfer masuk + akses dikirim\n\n📝 CHECKLIST:\n[ ] Balas DM dalam 15 menit (peak hours)\n[ ] Kirim detail produk rapih\n[ ] Follow up H+1, H+3, H+7\n[ ] Konfirmasi pembayaran dalam 1 jam\n[ ] Kirim akses + welcome message` },
+                        { id: 'l8', title: 'TAHAP 6 — RAWAT IKAN (REPEAT ORDER)', content: `♻️ Tujuan: Ubah PEMBELI jadi FANS\n⏱️ Durasi: Selamanya 😄\n🎯 Output: Testimoni, referral, repeat order\n\n📝 CHECKLIST:\n[ ] Masukkan ke grup alumni exclusive\n[ ] Minta testimoni 7 hari setelah akses\n[ ] Update produk/bonus sesekali\n[ ] Tawarkan produk upgrade (upsell)\n[ ] Bikin program referral (dapet komisi)` }
+                    ]
+                },
+                {
+                    id: 'm4', title: 'Kesalahan, Timeline & Canva', desc: 'Hindari Fatal & Cara Pembuatan',
+                    lessons: [
+                        { id: 'l9', title: 'KESALAHAN FATAL (HINDARI!)', content: `❌ TAHAP 1: Nama grup umum banget → orang gak tertarik masuk\n❌ TAHAP 2: Spam link grup → di-report, akun kena banned\n❌ TAHAP 3: Cuma promo doang → member hilang, trust nol\n❌ TAHAP 4: Langsung hard sell → prospek ilfeel\n❌ TAHAP 5: Follow up maksa → di-block\n❌ TAHAP 6: Setelah beli, dicuekin → gak repeat order` },
+                        { id: 'l10', title: 'TIMELINE IDEAL 30 HARI', content: `HARI 1-3   : TAHAP 1 (Bikin kolam)\nHARI 4-10  : TAHAP 2 (Isi kolam, target 100 member)\nHARI 11-21 : TAHAP 3 (Kasih makan, bangun trust)\nHARI 22-27 : TAHAP 4 (Pancing, soft selling)\nHARI 28-30 : TAHAP 5 (Closing + follow up)\nHARI 31+   : TAHAP 6 (Rawat + repeat order)\n\n⏱️ Target realistis:\n- 30 hari → Closing pertama\n- 60 hari → Rp 3-5 juta/bulan\n- 90 hari → Rp 10 juta+/bulan\n\n(Kalau konsisten eksekusi, BUKAN cuma baca.)` },
+                        { id: 'l11', title: 'CARA BUAT POSTER DI CANVA & AI', content: `CARA BUAT POSTER A4 DI CANVA (STEP BY STEP)\n1. Buka Canva → klik "Create a Design"\n2. Ukuran custom: 2480 x 3508 px (A4 300dpi)\n3. Background: putih / krem / navy (sesuai branding)\n4. Tambahkan title di atas: "🎣 ALUR MANCING IKAN 🎣"\n5. Bikin 6 kotak vertikal (1 kotak per tahap)\n6. Isi kotak dengan text dari layout di atas\n7. Tambahin emoji, icon, panah ⬇ antar tahap\n8. Kasih footer "PEBISNIS.DIGITAL KELAS ONLINE WA + AI 2026"\n9. Download as PDF Print (kualitas tinggi)\n10. Print di kertas A4 → tempel di dinding!\n\n💡 TIPS DESAIN:\n• Font tebal untuk judul tahap (Bebas Neue / Poppins Bold)\n• Font regular untuk detail (Inter / Open Sans)\n• Warna aksen: kuning keemasan / hijau terang\n• Tambahkan GARIS PEMISAH antar section biar rapi\n• Pastikan MARGIN cukup (1-2cm dari tepi)\n\nPROMPT CLAUDE AI BUAT VARIASI CHEAT SHEET:\n━━━━━━━━━━━━━━━━━━\n"Aku mau bikin cheat sheet 1 halaman A4\nuntuk alur jualan digital di WhatsApp.\nTopik: [TOPIK KAMU - misal: closing pemula].\n\nFormat output:\n- Judul besar di atas\n- 5-6 tahap berurutan dengan panah\n- Tiap tahap: nama tahap, bullet 3-4 point, AI helper tip\n- Footer dengan kutipan motivasi\n- Total muat di 1 halaman A4 portrait\n\nGaya: simple, actionable, bisa langsung di-design di Canva."\n━━━━━━━━━━━━━━━━━━\n\nDONE.\nPoster ini adalah SENJATA RAHASIA kamu.\n\nPrint hari ini.\nTempel di dinding.\nLihat tiap hari.\nPraktekin per tahap.\n\nDalam 30 hari — alur ini jadi REFLEX kamu.\nGak perlu mikir lagi, auto ngalir 💦\n\nGaskeun!` }
+                    ]
+                }
+            ]
+        };
+
+        // --- STATE MANAJEMEN ---
+        let currentView = 'home'; // 'home', 'module', 'lesson'
+        let selectedModule = null;
+        let selectedLesson = null;
+        let completedLessons = {};
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            // Set link WhatsApp
+            document.getElementById('wa-button').href = `https://wa.me/${courseData.whatsapp}?text=Halo%20Teh%20Vini,%20aku%20mau%20tanya%20soal%20Cheat%20Sheet%20Mancing%20Ikan%20nih`;
+            renderHome();
+        }
+
+        // Hitung Progress Belajar
+        function getProgressPercent() {
+            const totalLessons = courseData.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
+            const completedCount = Object.values(completedLessons).filter(Boolean).length;
+            return totalLessons === 0 ? 0 : Math.round((completedCount / totalLessons) * 100);
+        }
+
+        // --- NAVIGASI & RENDER ---
+
+        function goHome() {
+            currentView = 'home';
+            selectedModule = null;
+            selectedLesson = null;
+            window.scrollTo(0, 0);
+            renderHome();
+        }
+
+        function openModule(modId) {
+            selectedModule = courseData.modules.find(m => m.id === modId);
+            currentView = 'module';
+            window.scrollTo(0, 0);
+            renderModule();
+        }
+
+        function openLesson(lessonId) {
+            selectedLesson = selectedModule.lessons.find(l => l.id === lessonId);
+            currentView = 'lesson';
+            window.scrollTo(0, 0);
+            renderLesson();
+        }
+
+        function toggleComplete(lessonId) {
+            completedLessons[lessonId] = !completedLessons[lessonId];
+            renderLesson(); // Re-render untuk ubah tombol
+        }
+
+        // RENDER: Halaman Utama (Daftar Modul)
+        function renderHome() {
+            const progress = getProgressPercent();
+            
+            let modulesHTML = '';
+            courseData.modules.forEach((mod, index) => {
+                modulesHTML += `
+                <button onclick="openModule('${mod.id}')" class="w-full bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-4 flex items-center justify-between hover:bg-yellow-50 stickman-btn text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#FFD700] stickman-border rounded-full flex items-center justify-center font-bold text-lg text-gray-900">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-0.5">${mod.title}</h4>
+                            <p class="text-xs text-gray-600 font-medium">${mod.desc} • ${mod.lessons.length} Topik</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-left" class="w-5 h-5 text-gray-400 rotate-180 stroke-[2] group-hover:text-gray-900 transition-colors"></i>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="pb-24 animate-fade-in">
+                <!-- Header Ala Gojek (Soft Stickman) -->
+                <div class="bg-[#FFD700] text-gray-900 stickman-border border-t-0 border-x-0 pt-8 pb-12 px-5 rounded-b-[2rem] relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Halo, Kak! 👋</h1>
+                            <p class="font-medium text-sm mt-1 opacity-90">Siap cetak peta jualanmu?</p>
+                        </div>
+                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center p-1 stickman-border stickman-shadow-sm overflow-hidden">
+                            <img src="${courseData.image}" alt="Teh Vini" class="w-full h-full object-cover rounded-full" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg=='" />
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm">
+                        <h2 class="font-bold text-lg leading-tight mb-2">${courseData.title}</h2>
+                        <p class="text-sm text-gray-600 mb-3 leading-relaxed">${courseData.subtitle}</p>
+                        <div class="flex items-center gap-1.5 text-xs font-bold bg-yellow-100 text-yellow-800 w-max px-2.5 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            Peta Sukses Closing
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Utama -->
+                <div class="px-5 -mt-4 relative z-10">
+                    
+                    <!-- Progress Card -->
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-6 flex flex-col gap-3">
+                        <div class="flex justify-between items-center text-sm font-bold text-gray-900">
+                            <span>Progress Baca Kamu</span>
+                            <span class="text-[#FFD700] drop-shadow-sm">${progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 stickman-border rounded-full h-3 overflow-hidden relative">
+                            <div class="bg-[#FFD700] h-full transition-all duration-500 border-r-[1.5px] border-[#111827]" style="width: ${progress}%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 font-medium italic">"Baca, pahami, lalu cetak dan tempel di dinding ya kak!"</p>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="bg-blue-50 p-4 rounded-2xl stickman-border stickman-shadow-sm mb-8 relative mt-6">
+                        <div class="absolute -top-3.5 -left-2 bg-white stickman-border rounded-full p-1 rotate-[-5deg]">
+                            <i data-lucide="map" class="w-5 h-5 text-blue-600 stroke-[2]"></i>
+                        </div>
+                        <div class="pt-1 pl-2">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">Pengantar Teh Vini</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Halo bestie! Bonus ini adalah <span class="bg-[#FFD700] px-1 stickman-border rounded-md text-xs font-bold">Cheat Sheet Peta Mental</span> buat jualan. Kalau kamu bingung "habis ini ngapain ya?", tinggal lirik poster ini!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Modul -->
+                    <h3 class="font-bold text-gray-900 mb-4 px-1 text-lg">Daftar Modul Cheat Sheet</h3>
+                    <div class="flex flex-col mt-2">
+                        ${modulesHTML}
+                    </div>
+
+                    <!-- Footer / Follow & Copyright -->
+                    <div class="mt-10 pt-8 border-t-[1.5px] border-[#111827] text-center pb-8">
+                        <p class="font-bold text-gray-900 text-sm mb-5">Yuk, ngobrol & belajar bareng Teh Vini!</p>
+                        
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 mb-6 px-4">
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/6281237523626" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-[#00AA13] hover:text-white transition-colors group">
+                                <i data-lucide="phone" class="w-5 h-5 stroke-[2.5] text-[#00AA13] group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">WhatsApp</span>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-pink-500 hover:text-white transition-colors group">
+                                <i data-lucide="instagram" class="w-5 h-5 stroke-[2.5] text-pink-500 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Instagram</span>
+                            </a>
+                            <!-- Threads -->
+                            <a href="https://www.threads.com/@teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-black hover:text-white transition-colors group">
+                                <i data-lucide="at-sign" class="w-5 h-5 stroke-[2.5] text-gray-900 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Threads</span>
+                            </a>
+                        </div>
+                        
+                        <p class="text-xs font-bold text-gray-400 tracking-wider">&copy; 2026 TEH VINI. ALL RIGHTS RESERVED.</p>
+                    </div>
+
+                </div>
+            </div>
+            `;
+            
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Modul (Daftar Materi)
+        function renderModule() {
+            let lessonsHTML = '';
+            selectedModule.lessons.forEach(lesson => {
+                const isDone = completedLessons[lesson.id];
+                const bgClass = isDone ? 'bg-yellow-50' : 'bg-white';
+                const iconHTML = isDone 
+                    ? `<i data-lucide="check-circle-2" class="w-6 h-6 text-[#FFD700] stroke-[2] fill-gray-900"></i>` 
+                    : `<i data-lucide="circle" class="w-6 h-6 text-gray-300 stroke-[2]"></i>`;
+                
+                // Cegah tampilan raw HTML di deskripsi
+                let excerpt = lesson.content.replace(/<[^>]*>?/gm, ''); 
+                
+                lessonsHTML += `
+                <button onclick="openLesson('${lesson.id}')" class="w-full p-4 rounded-2xl flex items-start gap-4 text-left transition-all mb-3 stickman-border stickman-shadow-sm stickman-btn hover:bg-gray-50 ${bgClass}">
+                    <div class="mt-0.5 shrink-0">
+                        ${iconHTML}
+                    </div>
+                    <div class="w-full overflow-hidden">
+                        <h4 class="font-bold text-sm mb-1 text-gray-900">${lesson.title}</h4>
+                        <p class="text-xs text-gray-500 font-medium line-clamp-2 leading-relaxed">
+                            ${excerpt.substring(0, 80).replace(/\n/g, ' ')}...
+                        </p>
+                    </div>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="bg-gray-50 min-h-screen pb-24 animate-slide-in">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-4 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="goHome()" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <div class="overflow-hidden">
+                        <h2 class="font-bold text-gray-900 leading-tight text-base truncate">${selectedModule.title}</h2>
+                        <p class="text-xs text-gray-500 truncate">${selectedModule.desc}</p>
+                    </div>
+                </div>
+
+                <!-- List Materi -->
+                <div class="p-5 pt-6">
+                    <div class="flex flex-col">
+                        ${lessonsHTML}
+                    </div>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Materi (Isi Copas)
+        function renderLesson() {
+            const isDone = completedLessons[selectedLesson.id];
+            const btnClass = isDone 
+                ? 'bg-gray-100 text-gray-900' 
+                : 'bg-[#FFD700] text-gray-900';
+            const btnText = isDone ? 'Sudah Selesai' : 'Tandai Selesai';
+            const iconName = isDone ? 'check-circle-2' : 'check';
+
+            const moduleShortTitle = selectedModule.title.split('—')[0].trim();
+
+            const html = `
+            <div class="bg-white min-h-screen pb-32 animate-slide-in relative">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-3 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="openModule('${selectedModule.id}')" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <h2 class="font-bold text-gray-600 text-sm truncate">Bagian ${moduleShortTitle}</h2>
+                </div>
+
+                <!-- Konten Materi -->
+                <div class="p-6 overflow-x-hidden">
+                    <h1 class="text-xl font-bold text-gray-900 mb-6 leading-snug">
+                        ${selectedLesson.title}
+                    </h1>
+                    
+                    <div class="prose text-sm text-gray-800 leading-relaxed font-medium bg-yellow-50/50 stickman-border p-5 rounded-xl">
+${selectedLesson.content}
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="fixed bottom-0 w-full max-w-[500px] bg-white stickman-border border-b-0 border-x-0 p-4 z-30 flex gap-3">
+                    <button onclick="toggleComplete('${selectedLesson.id}')" class="flex-1 py-3 px-4 rounded-xl font-bold flex justify-center items-center gap-2 stickman-border stickman-shadow-sm stickman-btn ${btnClass}">
+                        <i data-lucide="${iconName}" class="w-5 h-5 stroke-[2.5]"></i>
+                        ${btnText}
+                    </button>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // --- MULAI APLIKASI ---
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>

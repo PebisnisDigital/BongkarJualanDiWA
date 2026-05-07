@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komisi Affiliate — Admin PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #F5F5F5; --card: #FFF;
+      --muted: #666; --border: #E5E5E5;
+      --pending: #f59e0b; --cair: #10b981; --batal: #ef4444;
+    }
+    html, body { font-family: "Space Grotesk", system-ui, sans-serif; background: var(--bg); color: var(--b); min-height: 100vh; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--b); color: var(--w); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sb-brand { padding: 0 20px 20px; border-bottom: 1px solid #333; margin-bottom: 16px; }
+    .sb-brand .logo { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 16px; background: var(--y); color: var(--b); padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .sb-brand .sub { font-size: 11px; color: #888; margin-top: 6px; }
+    .sb-section { padding: 0 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; margin: 16px 0 8px; }
+    .sb-link { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; color: #ccc; text-decoration: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .sb-link:hover { background: #1a1a1a; color: var(--w); }
+    .sb-link.active { background: var(--y); color: var(--b); font-weight: 700; }
+    .sb-badge { background: rgba(255,255,255,0.1); color: var(--w); font-size: 11px; padding: 2px 7px; border-radius: 99px; font-weight: 600; }
+    .sb-link.active .sb-badge { background: rgba(0,0,0,0.15); color: var(--b); }
+    .main { padding: 20px 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .topbar h1 { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; }
+    .topbar .who { font-size: 12px; color: var(--muted); text-align: right; }
+    .topbar .who b { color: var(--b); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--card); padding: 14px 16px; border-radius: 10px; border: 2px solid var(--b); }
+    .stat .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .stat .val { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; margin-top: 2px; }
+    .stat .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat.pending .val { color: var(--pending); }
+    .stat.cair .val { color: var(--cair); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toolbar input, .toolbar select { padding: 8px 12px; font-size: 13px; font-family: inherit; border: 2px solid var(--b); border-radius: 7px; background: var(--w); }
+    .toolbar input:focus, .toolbar select:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .toolbar .search { flex: 1; min-width: 180px; }
+    .toolbar .reload { background: var(--b); color: var(--y); border: 2px solid var(--b); padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .table-wrap { background: var(--card); border: 2px solid var(--b); border-radius: 10px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #1a1a1a; color: var(--w); }
+    th, td { padding: 10px 12px; text-align: left; font-size: 13px; }
+    th { font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    tbody tr { border-top: 1px solid var(--border); }
+    tbody tr:hover { background: #fff9d6; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge-PENDING { background: #fef3c7; color: #92400e; }
+    .badge-CAIR    { background: #d1fae5; color: #065f46; }
+    .badge-DIBATALKAN { background: #fee2e2; color: #991b1b; }
+    .badge-VIP { background: var(--b); color: var(--y); }
+    .badge-REGULER { background: #e5e7eb; color: var(--b); }
+    .empty { padding: 60px 20px; text-align: center; color: var(--muted); }
+    .btn { padding: 6px 12px; font-size: 12px; font-weight: 700; border: 2px solid var(--b); border-radius: 6px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--b); }
+    .btn-cair { background: var(--cair); color: var(--w); }
+    .btn-batal { background: var(--batal); color: var(--w); }
+    .btn-secondary { background: var(--w); color: var(--b); }
+    .btn-link { background: var(--y); color: var(--b); text-decoration: none; display: inline-block; }
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: var(--w); border: 3px solid var(--b); border-radius: 14px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 8px 8px 0 var(--b); }
+    .modal-head { padding: 16px 20px; border-bottom: 2px solid var(--b); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { font-family: "Archivo", sans-serif; font-size: 17px; font-weight: 800; }
+    .modal-close { background: none; border: 0; font-size: 22px; cursor: pointer; line-height: 1; }
+    .modal-body { padding: 16px 20px; }
+    .modal-foot { padding: 12px 20px; border-top: 2px solid var(--b); background: var(--bg); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .info-grid { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; font-size: 13px; margin-bottom: 12px; }
+    .info-grid .lbl { color: var(--muted); font-weight: 600; }
+    .textarea { width: 100%; padding: 10px 12px; font-family: inherit; font-size: 13px; border: 2px solid var(--b); border-radius: 6px; resize: vertical; min-height: 60px; }
+    .result-box { background: #f0f9f4; border: 2px solid #10b981; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 13px; }
+    .copy-block { background: var(--bg); border: 1px dashed var(--muted); border-radius: 6px; padding: 10px; font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-all; margin-top: 8px; }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .stats { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+      th, td { padding: 8px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="logo">PEBISNIS.DIGITAL</div>
+        <div class="sub">Admin Panel</div>
+      </div>
+      <div class="sb-section">Pendaftar</div>
+      <a class="sb-link" href="/admin/index.html"><span>📋 Dashboard</span></a>
+      <div class="sb-section">Affiliate</div>
+      <a class="sb-link active" href="/admin/komisi.html">
+        <span>💰 Komisi</span>
+        <span class="sb-badge" id="badge-pending">0</span>
+      </a>
+      <div class="sb-section">Database</div>
+      <a class="sb-link" href="/admin/member.html"><span>👥 Member</span></a>
+
+      <div class="sb-section">Promo</div>
+      <a class="sb-link" href="/admin/kupon.html"><span>🎟️ Kupon</span></a>
+
+      <div class="sb-section">Lainnya</div>
+      <a class="sb-link" href="/admin/setting.html"><span>⚙️ Setting</span></a>
+      <a class="sb-link" id="btnLogout"><span>🚪 Logout</span></a>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <h1>Komisi Affiliate</h1>
+        <div class="who">Login sebagai<br><b id="adminName">—</b></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat pending">
+          <div class="lbl">Komisi Pending</div>
+          <div class="val" id="stat-pending-total">—</div>
+          <div class="sub" id="stat-pending-count">0 record</div>
+        </div>
+        <div class="stat cair">
+          <div class="lbl">Sudah Cair</div>
+          <div class="val" id="stat-cair-total">—</div>
+          <div class="sub" id="stat-cair-count">0 record</div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Dibatalkan</div>
+          <div class="val" id="stat-batal-total">—</div>
+          <div class="sub" id="stat-batal-count">0 record</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="statusFilter">
+          <option value="ALL">Semua Status</option>
+          <option value="PENDING" selected>⏳ Pending</option>
+          <option value="CAIR">✅ Cair</option>
+          <option value="DIBATALKAN">❌ Dibatalkan</option>
+        </select>
+        <input type="text" id="search" class="search" placeholder="Cari nama affiliate / kode / pendaftar...">
+        <button class="reload" id="btnReload">🔄 Reload</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tanggal</th>
+              <th>Affiliate (Referrer)</th>
+              <th>Pendaftar (Refer)</th>
+              <th>Paket</th>
+              <th>Komisi</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="8" class="empty">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Aksi Komisi</h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentRows = [];
+
+    function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+    async function loadList() {
+      const params = new URLSearchParams({
+        status: document.getElementById('statusFilter').value,
+        search: document.getElementById('search').value.trim(),
+      });
+      try {
+        const res = await fetch('/api/admin-komisi-list.php?' + params);
+        const json = await res.json();
+        if (!json.ok) {
+          if (res.status === 401) { window.location.href = '/admin/login.html'; return; }
+          alert(json.error || 'Gagal load');
+          return;
+        }
+        currentRows = json.data;
+        renderTable(json.data);
+        renderStats(json.summary);
+      } catch (err) {
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="8" class="empty">Gagal load.</td></tr>';
+      }
+    }
+
+    function renderTable(rows) {
+      const tb = document.getElementById('tableBody');
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="8" class="empty">Belum ada data komisi.</td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.map(r => `
+        <tr>
+          <td>#${r.id}</td>
+          <td>${esc(r.tanggal_fmt)}</td>
+          <td>
+            <b>${esc(r.referrer_nama)}</b>
+            <div style="font-size:11px;color:#666"><code>${esc(r.affiliate_kode)}</code> · ${r.referrer_paket}</div>
+          </td>
+          <td>
+            ${esc(r.pendaftar_nama)}
+            <div style="font-size:11px;color:#666"><code>${esc(r.pendaftar_kode)}</code></div>
+          </td>
+          <td><span class="badge badge-${r.pendaftar_paket}">${r.pendaftar_paket}</span></td>
+          <td><b>${esc(r.nominal_fmt)}</b></td>
+          <td><span class="badge badge-${r.status}">${r.status}</span></td>
+          <td>
+            ${r.status === 'PENDING'
+              ? `<button class="btn btn-cair" onclick="openAksi(${r.id}, 'cair')">✅ Cair</button>
+                 <button class="btn btn-batal" onclick="openAksi(${r.id}, 'batalkan')">❌</button>`
+              : (r.cair_fmt ? `<span style="font-size:11px;color:#666">${esc(r.cair_fmt)}</span>` : '<span style="color:#666">—</span>')
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderStats(s) {
+      document.getElementById('stat-pending-total').textContent = s.PENDING.total_fmt;
+      document.getElementById('stat-pending-count').textContent = s.PENDING.count + ' record';
+      document.getElementById('stat-cair-total').textContent    = s.CAIR.total_fmt;
+      document.getElementById('stat-cair-count').textContent    = s.CAIR.count + ' record';
+      document.getElementById('stat-batal-total').textContent   = s.DIBATALKAN.total_fmt;
+      document.getElementById('stat-batal-count').textContent   = s.DIBATALKAN.count + ' record';
+      document.getElementById('badge-pending').textContent      = s.PENDING.count;
+    }
+
+    function openAksi(id, aksi) {
+      const r = currentRows.find(x => x.id === id);
+      if (!r) return;
+
+      document.getElementById('modal').classList.add('show');
+      document.getElementById('modalTitle').textContent =
+        aksi === 'cair' ? `✅ Tandai CAIR — Komisi #${id}` : `❌ Batalkan Komisi #${id}`;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="info-grid">
+          <div class="lbl">Affiliate</div><div><b>${esc(r.referrer_nama)}</b> (${esc(r.affiliate_kode)})</div>
+          <div class="lbl">Pendaftar</div><div>${esc(r.pendaftar_nama)} <span class="badge badge-${r.pendaftar_paket}">${r.pendaftar_paket}</span></div>
+          <div class="lbl">Nominal</div><div><b>${esc(r.nominal_fmt)}</b></div>
+        </div>
+        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">
+          ${aksi === 'cair' ? 'Catatan (mis. metode + tanggal transfer):' : 'Alasan pembatalan:'}
+        </label>
+        <textarea class="textarea" id="catatanInput" placeholder="${aksi === 'cair' ? 'Contoh: Transfer BCA, 2026-05-03 14:30, ref TRX12345' : 'Tulis alasan...'}"></textarea>
+        <div id="resultArea"></div>
+      `;
+      document.getElementById('modalFoot').innerHTML = `
+        <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+        <button class="btn ${aksi === 'cair' ? 'btn-cair' : 'btn-batal'}" onclick="submitAksi(${id}, '${aksi}')">
+          ${aksi === 'cair' ? '✅ Tandai CAIR' : '❌ Batalkan'}
+        </button>
+      `;
+    }
+
+    async function submitAksi(id, aksi) {
+      const lbl = aksi === 'cair' ? 'tandai CAIR' : 'batalkan';
+      if (!confirm(`Yakin mau ${lbl} komisi #${id}?`)) return;
+
+      const catatan = document.getElementById('catatanInput')?.value || '';
+      const fd = new FormData();
+      fd.append('id', id);
+      fd.append('aksi', aksi);
+      fd.append('catatan', catatan);
+
+      const buttons = document.querySelectorAll('.modal-foot .btn');
+      buttons.forEach(b => b.disabled = true);
+
+      try {
+        const res = await fetch('/api/admin-komisi-cair.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (!json.ok) {
+          alert(json.error || 'Gagal');
+          buttons.forEach(b => b.disabled = false);
+          return;
+        }
+
+        const ra = document.getElementById('resultArea');
+        ra.innerHTML = `
+          <div class="result-box">
+            <b>${aksi === 'cair' ? '✅ Komisi ditandai CAIR' : '❌ Komisi dibatalkan'}.</b><br><br>
+            📱 <b>Notif ke affiliate (opsional):</b><br>
+            <a href="${esc(json.wa_link)}" target="_blank" class="btn btn-link" style="margin-top:6px">Buka WhatsApp Web</a>
+            <div style="font-size:11px;margin-top:8px;color:#666">Atau copy pesan ini:</div>
+            <div class="copy-block">${esc(json.wa_message)}</div>
+          </div>
+        `;
+        document.getElementById('modalFoot').innerHTML = `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`;
+        loadList();
+      } catch (err) {
+        alert('Koneksi error: ' + err.message);
+        buttons.forEach(b => b.disabled = false);
+      }
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+    document.getElementById('btnReload').addEventListener('click', loadList);
+    document.getElementById('statusFilter').addEventListener('change', loadList);
+    let st;
+    document.getElementById('search').addEventListener('input', () => {
+      clearTimeout(st); st = setTimeout(loadList, 300);
+    });
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (!confirm('Logout sekarang?')) return;
+      try { const r = await fetch('/api/admin-logout.php', { method: 'POST' }); const j = await r.json(); window.location.href = j.redirect || '/admin/login.html'; }
+      catch { window.location.href = '/admin/login.html'; }
+    });
+
+    loadList();
+  </script>
+</body>
+</html>

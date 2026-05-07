@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setting — Admin PEBISNIS.DIGITAL</title>
+  <meta name="theme-color" content="#FFE500">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="https://pebisnis.digital/FAVICON.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --y: #FFE500; --b: #000; --w: #FFF; --bg: #F5F5F5;
+      --card: #FFF; --muted: #666; --border: #E5E5E5;
+      --pending: #f59e0b; --lunas: #10b981; --ditolak: #ef4444;
+    }
+    html, body {
+      font-family: "Space Grotesk", -apple-system, system-ui, sans-serif;
+      background: var(--bg); color: var(--b); min-height: 100vh; font-size: 14px;
+    }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    /* SIDEBAR (sama dgn index.html) */
+    .sidebar { background: var(--b); color: var(--w); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sb-brand { padding: 0 20px 20px; border-bottom: 1px solid #333; margin-bottom: 16px; }
+    .sb-brand .logo { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 16px; background: var(--y); color: var(--b); padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .sb-brand .sub { font-size: 11px; color: #888; margin-top: 6px; }
+    .sb-section { padding: 0 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; margin: 16px 0 8px; }
+    .sb-link { display: flex; align-items: center; padding: 10px 20px; color: #ccc; text-decoration: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .sb-link:hover { background: #1a1a1a; color: var(--w); }
+    .sb-link.active { background: var(--y); color: var(--b); font-weight: 700; }
+    /* MAIN */
+    .main { padding: 20px 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .topbar h1 { font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 800; }
+    .topbar .who { font-size: 12px; color: var(--muted); text-align: right; }
+    .topbar .who b { color: var(--b); }
+    /* CARD SECTION */
+    .card { background: var(--card); border: 2px solid var(--b); border-radius: 12px; padding: 20px 22px; margin-bottom: 20px; }
+    .card h2 { font-family: "Archivo", sans-serif; font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .card .desc { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .group-title { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px dashed var(--border); }
+    .group-title:first-of-type { margin-top: 0; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+    .field .help { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .field input, .field select {
+      width: 100%; padding: 9px 11px; font-size: 14px; font-family: inherit;
+      border: 2px solid var(--b); border-radius: 6px; background: var(--w);
+    }
+    .field input:focus, .field select:focus { outline: none; box-shadow: 3px 3px 0 var(--y); }
+    .field.has-error input { border-color: var(--ditolak); background: #fff5f5; }
+    .field .err-msg { font-size: 12px; color: var(--ditolak); font-weight: 500; margin-top: 4px; display: none; }
+    .field.has-error .err-msg { display: block; }
+    .btn-save {
+      background: var(--b); color: var(--y); border: 2px solid var(--b); padding: 10px 20px;
+      font-weight: 800; font-family: "Archivo", sans-serif; border-radius: 7px; cursor: pointer;
+      font-size: 13px; letter-spacing: 0.03em; transition: all 0.15s;
+    }
+    .btn-save:hover:not(:disabled) { background: var(--y); color: var(--b); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--b); }
+    .btn-save:disabled { opacity: 0.6; cursor: wait; }
+    .alert { padding: 11px 13px; border-radius: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 500; display: none; }
+    .alert.show { display: block; }
+    .alert-err { background: #fff5f5; border: 2px solid var(--ditolak); color: #8b1a1a; }
+    .alert-ok  { background: #f0f9f4; border: 2px solid var(--lunas); color: #155724; }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; padding-bottom: 8px; }
+      .field-row { grid-template-columns: 1fr; }
+      .main { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="logo">PEBISNIS.DIGITAL</div>
+        <div class="sub">Admin Panel</div>
+      </div>
+      <div class="sb-section">Pendaftar</div>
+      <a class="sb-link" href="/admin/index.html"><span>📋 Dashboard</span></a>
+      <div class="sb-section">Affiliate</div>
+      <a class="sb-link" href="/admin/komisi.html"><span>💰 Komisi</span></a>
+      <div class="sb-section">Database</div>
+      <a class="sb-link" href="/admin/member.html"><span>👥 Member</span></a>
+      <div class="sb-section">Promo</div>
+      <a class="sb-link" href="/admin/kupon.html"><span>🎟️ Kupon</span></a>
+      <div class="sb-section">Lainnya</div>
+      <a class="sb-link active" href="/admin/setting.html"><span>⚙️ Setting</span></a>
+      <a class="sb-link" id="btnLogout"><span>🚪 Logout</span></a>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <h1>Pengaturan Sistem</h1>
+        <div class="who">Login sebagai<br><b id="adminName">—</b></div>
+      </div>
+
+      <!-- ============ EDIT SETTING ============ -->
+      <div class="card">
+        <h2>Pengaturan</h2>
+        <div class="desc">Edit harga paket, rekening pembayaran, dan info brand. Perubahan langsung berlaku — tidak perlu redeploy.</div>
+
+        <div id="alertSetting" class="alert"></div>
+
+        <form id="formSetting">
+
+          <div class="group-title">Harga Paket</div>
+          <div class="field-row">
+            <div class="field" data-field="harga_reguler">
+              <label>Harga REGULER (Rp)</label>
+              <input type="text" name="harga_reguler" inputmode="numeric">
+              <div class="help">Hanya angka, tanpa titik. Contoh: 97000</div>
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="harga_vip">
+              <label>Harga VIP (Rp)</label>
+              <input type="text" name="harga_vip" inputmode="numeric">
+              <div class="help">Hanya angka. Contoh: 590000</div>
+              <div class="err-msg"></div>
+            </div>
+          </div>
+
+          <div class="group-title">🔁 Auto-Sync Landing Page</div>
+          <div style="background:#FFFCE0;border:1.5px dashed #000;padding:10px 12px;border-radius:7px;font-size:12px;line-height:1.5;margin-bottom:12px;color:#444">
+            ℹ️ <b>Apa ini?</b> Landing-page kamu (index.html) punya angka harga yg <b>hardcoded</b> di bundle. Isi di sini <b>angka yang sekarang muncul di landing</b> — script auto-sync akan ganti angka itu dengan <b>harga current</b> di setting atas, tanpa perlu re-bundle landing.
+            <br><br><b>Contoh:</b> Kalau di landing tertulis "Rp 79.000", isi <code>79000</code> di field REGULER. Setiap kali harga di atas berubah, landing otomatis ikut berubah.
+          </div>
+          <div class="field-row">
+            <div class="field" data-field="landing_harga_reguler_old">
+              <label>Harga REGULER yg muncul di landing (Rp)</label>
+              <input type="text" name="landing_harga_reguler_old" inputmode="numeric" placeholder="79000">
+              <div class="help">Angka REGULER yg hardcoded di bundle landing</div>
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="landing_harga_vip_old">
+              <label>Harga VIP yg muncul di landing (Rp)</label>
+              <input type="text" name="landing_harga_vip_old" inputmode="numeric" placeholder="297000">
+              <div class="help">Angka VIP yg hardcoded di bundle landing</div>
+              <div class="err-msg"></div>
+            </div>
+          </div>
+
+          <div class="group-title">Aturan Komisi Affiliate</div>
+          <div class="field-row">
+            <div class="field" data-field="komisi_reguler_persen">
+              <label>Komisi % saat refer REGULER</label>
+              <input type="number" name="komisi_reguler_persen" min="0" max="100">
+              <div class="help">0–100. Saat ini: 100 (100% × harga REGULER)</div>
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="komisi_vip_persen">
+              <label>Komisi % saat refer VIP</label>
+              <input type="number" name="komisi_vip_persen" min="0" max="100">
+              <div class="help">0–100. Saat ini: 50 (50% × harga VIP)</div>
+              <div class="err-msg"></div>
+            </div>
+          </div>
+          <div class="field" data-field="affiliate_eligible_paket">
+            <label>Paket yang berhak jadi Affiliate</label>
+            <select name="affiliate_eligible_paket">
+              <option value="VIP">VIP saja (default)</option>
+              <option value="REGULER">REGULER saja</option>
+              <option value="BOTH">REGULER & VIP</option>
+            </select>
+            <div class="help">Hanya member dengan paket ini yang akan dapat affiliate_kode aktif & bisa earn komisi.</div>
+            <div class="err-msg"></div>
+          </div>
+
+          <div class="group-title">Rekening Pembayaran</div>
+          <div class="field-row">
+            <div class="field" data-field="rekening_bca_no">
+              <label>BCA — Nomor Rekening</label>
+              <input type="text" name="rekening_bca_no">
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="rekening_bca_atas">
+              <label>BCA — Atas Nama</label>
+              <input type="text" name="rekening_bca_atas">
+              <div class="err-msg"></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field" data-field="rekening_mandiri_no">
+              <label>Mandiri — Nomor Rekening</label>
+              <input type="text" name="rekening_mandiri_no">
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="rekening_mandiri_atas">
+              <label>Mandiri — Atas Nama</label>
+              <input type="text" name="rekening_mandiri_atas">
+              <div class="err-msg"></div>
+            </div>
+          </div>
+
+          <div class="group-title">Kontak Admin</div>
+          <div class="field" data-field="admin_wa">
+            <label>WhatsApp Admin (untuk notifikasi)</label>
+            <input type="text" name="admin_wa" placeholder="628xxxxxxxxx">
+            <div class="help">Format 62xxx tanpa + atau spasi. Contoh: 6281237523626</div>
+            <div class="err-msg"></div>
+          </div>
+
+          <div class="group-title">Brand</div>
+          <div class="field-row">
+            <div class="field" data-field="site_name">
+              <label>Nama Brand</label>
+              <input type="text" name="site_name">
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="site_tagline">
+              <label>Tagline</label>
+              <input type="text" name="site_tagline">
+              <div class="err-msg"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-save" id="btnSaveSetting">💾 SIMPAN PENGATURAN</button>
+        </form>
+      </div>
+
+      <!-- ============ GANTI PASSWORD ============ -->
+      <div class="card">
+        <h2>Ganti Password</h2>
+        <div class="desc">Ganti password admin kamu. Disarankan setelah login pertama, ganti dari default <code>admin12345</code>.</div>
+
+        <div id="alertPassword" class="alert"></div>
+
+        <form id="formPassword" autocomplete="off">
+          <div class="field" data-field="password_lama">
+            <label>Password Lama</label>
+            <input type="password" name="password_lama" required>
+            <div class="err-msg"></div>
+          </div>
+          <div class="field-row">
+            <div class="field" data-field="password_baru">
+              <label>Password Baru (min 8 karakter)</label>
+              <input type="password" name="password_baru" required minlength="8">
+              <div class="err-msg"></div>
+            </div>
+            <div class="field" data-field="password_konf">
+              <label>Konfirmasi Password Baru</label>
+              <input type="password" name="password_konf" required minlength="8">
+              <div class="err-msg"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn-save" id="btnSavePassword">🔒 GANTI PASSWORD</button>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+    function showAlert(elId, msg, type) {
+      const a = document.getElementById(elId);
+      a.className = 'alert show alert-' + (type || 'err');
+      a.textContent = msg;
+      window.scrollTo({ top: a.offsetTop - 20, behavior: 'smooth' });
+    }
+    function clearAlerts(formId, alertId) {
+      document.getElementById(alertId).className = 'alert';
+      document.querySelectorAll(`#${formId} .field`).forEach(f => {
+        f.classList.remove('has-error');
+        const e = f.querySelector('.err-msg'); if (e) e.textContent = '';
+      });
+    }
+    function setFieldError(formId, name, msg) {
+      const f = document.querySelector(`#${formId} [data-field="${name}"]`);
+      if (!f) return;
+      f.classList.add('has-error');
+      const e = f.querySelector('.err-msg'); if (e) e.textContent = msg;
+    }
+
+    // ============ LOAD SETTING ============
+    async function loadSetting() {
+      try {
+        const res = await fetch('/api/admin-setting.php');
+        const json = await res.json();
+        if (!json.ok) {
+          if (res.status === 401) { window.location.href = '/admin/login.html'; return; }
+          alert(json.error || 'Gagal load setting');
+          return;
+        }
+        // Fill form
+        const form = document.getElementById('formSetting');
+        for (const [k, v] of Object.entries(json.settings || {})) {
+          const inp = form.querySelector(`[name="${k}"]`);
+          if (inp) inp.value = v.nilai || '';
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // ============ SUBMIT SETTING ============
+    document.getElementById('formSetting').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlerts('formSetting', 'alertSetting');
+      const btn = document.getElementById('btnSaveSetting');
+      btn.disabled = true;
+      btn.textContent = 'MENYIMPAN...';
+
+      try {
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/admin-setting.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          showAlert('alertSetting', '✓ ' + (json.message || 'Tersimpan'), 'ok');
+        } else {
+          if (json.fields) {
+            Object.entries(json.fields).forEach(([k, v]) => setFieldError('formSetting', k, v));
+          }
+          showAlert('alertSetting', json.error || 'Gagal simpan', 'err');
+        }
+      } catch (err) {
+        showAlert('alertSetting', 'Koneksi error: ' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 SIMPAN PENGATURAN';
+      }
+    });
+
+    // ============ SUBMIT GANTI PASSWORD ============
+    document.getElementById('formPassword').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlerts('formPassword', 'alertPassword');
+      const btn = document.getElementById('btnSavePassword');
+      btn.disabled = true;
+      btn.textContent = 'MEMPROSES...';
+
+      try {
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/admin-ganti-password.php', { method: 'POST', body: fd });
+        const json = await res.json();
+        if (json.ok) {
+          showAlert('alertPassword', '✓ ' + (json.message || 'Password diganti'), 'ok');
+          e.target.reset();
+        } else {
+          if (json.fields) {
+            Object.entries(json.fields).forEach(([k, v]) => setFieldError('formPassword', k, v));
+          }
+          showAlert('alertPassword', json.error || 'Gagal ganti password', 'err');
+        }
+      } catch (err) {
+        showAlert('alertPassword', 'Koneksi error: ' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔒 GANTI PASSWORD';
+      }
+    });
+
+    // ============ LOGOUT ============
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (!confirm('Logout sekarang?')) return;
+      try {
+        const res = await fetch('/api/admin-logout.php', { method: 'POST' });
+        const json = await res.json();
+        window.location.href = json.redirect || '/admin/login.html';
+      } catch (err) {
+        window.location.href = '/admin/login.html';
+      }
+    });
+
+    loadSetting();
+  </script>
+</body>
+</html>

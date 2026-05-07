@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/member/auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecourse Teh Vini - Bonus 6</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Animations */
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /* Styling untuk konten teks */
+        .prose { white-space: pre-wrap; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        
+        /* 10% Neobrutalism & Premium Stickman Styles */
+        .stickman-border { border: 1.5px solid #111827; }
+        .stickman-shadow { box-shadow: 2px 2px 0px 0px #111827; }
+        .stickman-shadow-sm { box-shadow: 1px 1px 0px 0px #111827; }
+        .stickman-btn { transition: all 0.15s ease-in-out; }
+        .stickman-btn:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px 0px #111827; }
+    </style>
+</head>
+<body class="flex justify-center bg-gray-50 min-h-screen font-sans text-gray-900">
+
+    <!-- Container Utama (Maksimal 500px meniru layar HP) -->
+    <div class="w-full max-w-[500px] bg-white min-h-screen relative stickman-border border-y-0 overflow-x-hidden flex flex-col shadow-2xl">
+        
+        <!-- Area Konten Dinamis yang akan di-inject oleh JavaScript -->
+        <div id="app-content" class="flex-1"></div>
+
+        <!-- Tombol Floating (WhatsApp & Instagram) -->
+        <div class="fixed bottom-6 right-4 z-40 flex flex-col gap-3" style="max-width: 500px; /* offset for centering */ left: auto; right: max(16px, calc(50% - 250px + 16px));">
+            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="bg-white stickman-border stickman-shadow text-pink-500 w-14 h-14 rounded-full flex items-center justify-center stickman-btn hover:bg-pink-50 transition-all">
+                <i data-lucide="instagram" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+            <a id="wa-button" target="_blank" rel="noopener noreferrer" class="bg-[#FFD700] stickman-border stickman-shadow text-gray-900 w-14 h-14 rounded-full flex items-center justify-center stickman-btn animate-bounce">
+                <i data-lucide="message-circle" class="w-6 h-6 stroke-[2]"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA KURSUS BONUS 6 ---
+        const courseData = {
+            title: "BONUS 6 - CARA BUAT CAROUSEL AI",
+            subtitle: "Tutorial Bikin Carousel Instagram/Feed WA yang Ngejual — Prompt Siap Copas + Template Canva (Senilai Rp 147.000)",
+            tagline: "Cara Jualan Kelas Online di WhatsApp Full Pakai AI Terpintar 2026 : panduan dari nol buat IRT, Pensiunan, Reseller, Pebisnis Digital Pemula.",
+            instructor: "Teh Vini",
+            whatsapp: "6281237523626",
+            image: "https://www.image2url.com/r2/default/images/1776855151979-a6d39e9c-6cac-4e2b-92f8-548ba3ad0006.png",
+            modules: [
+                {
+                    id: 'm1', title: 'Pengenalan Carousel', desc: 'Apa & Kenapa Harus Pakai?',
+                    lessons: [
+                        { id: 'l1', title: 'APA ITU & KENAPA NGEJUAL?', content: `APA ITU CAROUSEL?\nCarousel = post sosmed dalam bentuk SLIDE bergambar (biasanya 5-10 slide).\nAudiens geser kiri-kanan buat baca satu per satu.\n\nKENAPA CAROUSEL LEBIH NGEJUAL?\n✅ Engagement 2-3x lebih tinggi dari single post\n✅ Bisa bercerita secara BERTAHAP (punya alur)\n✅ Audiens HABISKAN LEBIH BANYAK WAKTU di post kamu\n✅ Algoritma IG dan FB SUKA dengan engagement tinggi\n✅ Mudah di-share ke grup WA (screenshot per slide)` }
+                    ]
+                },
+                {
+                    id: 'm2', title: 'Struktur Carousel Ngejual', desc: 'Formula 7 Slide Anti Gagal',
+                    lessons: [
+                        { id: 'l2', title: 'FORMULA 7 SLIDE NGEJUAL', content: `STRUKTUR CAROUSEL NGEJUAL — FORMULA 7 SLIDE\n\n🎯 SLIDE 1 — HOOK (paling penting!)\nTujuan: Bikin scroll berhenti + tap masuk\nIsi: 1 kalimat pendek + visual kuat\nContoh: "90% orang jualan digital SALAH di sini..."\n\n🎯 SLIDE 2 — MASALAH\nTujuan: Bikin audiens nyadar MASALAH mereka\nIsi: List 3 pain point yang mereka rasain\nContoh:\n"Kamu ngalamin ini gak?\n❌ Udah posting tiap hari, sepi\n❌ Udah iklan, boncos\n❌ DM masuk tapi gak closing"\n\n🎯 SLIDE 3 — CERITA / RELATE\nTujuan: Bikin audiens ngerasa "ini gue banget"\nIsi: Cerita singkat kamu dulu pernah ngalami hal sama\n\n🎯 SLIDE 4 — SOLUSI\nTujuan: Tawarkan solusi konkret\nIsi: 3-5 poin solusi yang actionable\n\n🎯 SLIDE 5 — BUKTI\nTujuan: Social proof biar dipercaya\nIsi: Testimoni / angka / hasil nyata\n\n🎯 SLIDE 6 — TAWARAN / SOFT CTA\nTujuan: Arahkan ke produk/link tanpa kesan maksa\nIsi: Highlight produk + keuntungan\n\n🎯 SLIDE 7 — CTA FINAL + SAVE REMINDER\nTujuan: Action akhir + bikin save post\nIsi: Ajakan jelas + kalimat retain\nContoh:\n"💾 SIMPAN post ini biar gak hilang!\n👇 Share ke teman yang juga lagi jualan\n💬 Komen 'GAS' kalau mau info kelas"` }
+                    ]
+                },
+                {
+                    id: 'm3', title: 'Prompt AI Siap Copas', desc: 'Prompt Claude AI Lengkap',
+                    lessons: [
+                        { id: 'l3', title: 'PROMPT #1 & #2 (LENGKAP & HOOK)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">PROMPT #1 — CAROUSEL LENGKAP 7 SLIDE
+
+"Buatkan naskah carousel Instagram 7 slide
+untuk produk [NAMA PRODUK KAMU].
+
+Target market: [TARGET KAMU - misal: pemula jualan digital]
+
+Struktur yang wajib:
+Slide 1: HOOK kuat, 1 kalimat max 10 kata
+Slide 2: List 3 MASALAH target market (pakai ❌)
+Slide 3: CERITA RELATE gw dulu pernah ngalamin hal sama
+Slide 4: SOLUSI dengan 3-4 poin actionable
+Slide 5: BUKTI / testimoni / angka
+Slide 6: SOFT PITCH produk + benefit
+Slide 7: CTA final (save, share, komen)
+
+Gaya: santai, Indonesia banget, pakai emoji secukupnya.
+Tiap slide maksimal 4 baris biar muat di layar HP.
+Kasih juga saran visual untuk tiap slide."
+━━━━━━━━━━━━━━━━━━
+PROMPT #2 — VARIASI HOOK (30 PILIHAN)
+
+"Bikinin 30 hook untuk slide pertama carousel Instagram
+tentang [TOPIK PRODUK KAMU].
+
+Kategori hook yang aku mau:
+- 10 hook berbentuk PERTANYAAN
+- 10 hook berbentuk PERNYATAAN KONTROVERSIAL
+- 10 hook berbentuk STATISTIK/ANGKA
+
+Syarat:
+- Max 10 kata per hook
+- Harus bikin orang PENASARAN
+- Cocok untuk target [TARGET MARKET]"</div>` },
+                        { id: 'l4', title: 'PROMPT #3, #4, #5 (VARIAN LAIN)', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">PROMPT #3 — CAROUSEL EDUKASI (NO SELLING)
+
+"Buatkan naskah carousel 8 slide EDUKASI MURNI
+(tanpa jualan) untuk topik [TOPIK KAMU].
+
+Tujuan: bangun trust, posisikan saya sebagai AHLI di bidang ini.
+
+Struktur:
+Slide 1: Hook + janji value
+Slide 2-6: 5 tips / poin edukasi (1 tip per slide)
+Slide 7: Recap + kesimpulan
+Slide 8: CTA soft (follow, save, share)
+
+Gaya: informatif tapi tetap santai.
+Tiap slide max 3-4 baris.
+Pakai emoji + sub-judul biar scannable."
+━━━━━━━━━━━━━━━━━━
+PROMPT #4 — CAROUSEL STUDY CASE
+
+"Buatkan carousel 7 slide bentuk STUDY CASE nyata
+tentang alumni saya yang berhasil [HASIL SPESIFIK].
+
+Struktur:
+Slide 1: Hook 'Dari [kondisi awal] ke [kondisi akhir]'
+Slide 2: Kondisi awal si alumni (struggling)
+Slide 3: Apa yang mereka coba (gagal)
+Slide 4: Turning point / pelajaran yang didapat
+Slide 5: Langkah konkret yang dilakukan
+Slide 6: Hasil yang dicapai (angka jelas)
+Slide 7: Pelajaran + CTA 'Kamu bisa juga'
+
+Buat senyata mungkin — pake nama samaran alumni kalau perlu."
+━━━━━━━━━━━━━━━━━━
+PROMPT #5 — CAROUSEL MITOS vs FAKTA
+
+"Buatkan carousel 6 slide format MITOS vs FAKTA
+tentang [TOPIK KAMU].
+
+Struktur:
+Slide 1: Hook '[X] Mitos [Topik] yang Bikin Kamu Boncos'
+Slide 2-5: 4 mitos populer + fakta sebenernya
+    ❌ MITOS: [statement umum yang salah]
+    ✅ FAKTA: [kebenaran + penjelasan singkat]
+Slide 6: CTA save + tanya audiens mitos mana yang paling relate
+
+Gaya: jujur, no-bullshit, sedikit menantang."</div>` }
+                    ]
+                },
+                {
+                    id: 'm4', title: 'Desain, Canva & Palet Warna', desc: 'Template & Aturan Main Warna',
+                    lessons: [
+                        { id: 'l5', title: 'TEMPLATE CANVA & TIPS DESAIN', content: `CARA AKSES TEMPLATE GRATIS DI CANVA:\n1. Buka Canva → klik "Create Design"\n2. Cari keyword di search bar:\n   - "Instagram Carousel"\n   - "Educational Carousel"\n   - "Business Tips Carousel"\n3. Filter: FREE\n4. Pilih template yang matching style kamu\n5. Duplicate → edit sesuai naskah\n\nUKURAN CAROUSEL STANDAR:\n📐 Instagram: 1080 x 1080 px (1:1) atau 1080 x 1350 px (4:5)\n📐 WhatsApp: 1080 x 1920 px (9:16)\n📐 Facebook: 1200 x 1200 px (1:1)\n\nTIPS DESAIN CAROUSEL YANG PRO:\n✅ 1. KONSISTEN STYLE (Palet warna & font sama)\n✅ 2. HIERARKI TEKS (Judul besar, sub sedang, body kecil)\n✅ 3. WHITE SPACE = TEMAN (Jangan isi penuh tiap slide)\n✅ 4. PAKAI EMOJI / ICON (Bikin rapi & modern)\n✅ 5. SWIPE INDICATOR ("➡️ Swipe" / "👉 Geser")\n✅ 6. BACKGROUND KONTRAS (Teks mudah dibaca)\n✅ 7. BRANDING CONSISTENT (Logo kecil di pojok bawah)` },
+                        { id: 'l6', title: '5 PALET WARNA NGEJUAL', content: `<div class="bg-white p-3 rounded-xl stickman-border stickman-shadow-sm overflow-x-auto text-[11px] leading-[1.4] font-mono text-gray-800 whitespace-pre">🎨 PALET 1 — PROFESIONAL (B2B, konsultan)
+Primary : #1E3A8A (biru tua)
+Secondary: #F59E0B (oranye)
+Text    : #FFFFFF (putih)
+BG      : #F3F4F6 (abu terang)
+
+🎨 PALET 2 — HANGAT & PERSONAL (coaching, parenting)
+Primary : #DC2626 (merah hangat)
+Secondary: #FEF3C7 (kuning lembut)
+Text    : #1F2937 (abu tua)
+BG      : #FFF7ED (krem)
+
+🎨 PALET 3 — FEMININE & ELEGANT (skincare, beauty)
+Primary : #BE185D (pink elegan)
+Secondary: #FBCFE8 (pink pastel)
+Text    : #4A044E (ungu tua)
+BG      : #FFFFFF (putih)
+
+🎨 PALET 4 — BOLD & MODERN (startup, tech)
+Primary : #000000 (hitam)
+Secondary: #FACC15 (kuning terang)
+Text    : #FFFFFF (putih)
+BG      : #000000 (hitam)
+
+🎨 PALET 5 — ISLAMIC & DAKWAH
+Primary : #064E3B (hijau tua)
+Secondary: #D4AF37 (emas)
+Text    : #FFFFFF (putih)
+BG      : #F5F1E8 (krem lembut)</div>` }
+                    ]
+                },
+                {
+                    id: 'm5', title: 'Contoh, Jadwal & Caption', desc: 'Demo Lengkap & Jam Upload',
+                    lessons: [
+                        { id: 'l7', title: 'CONTOH: "RAHASIA CLOSING WA"', content: `CONTOH CAROUSEL LENGKAP — "RAHASIA CLOSING DI WA"\n\nSLIDE 1:\n"90% Seller WA\nSALAH di Tahap Ini.\nKamu Juga?"\n[Visual: HP dengan chat WA]\n\nSLIDE 2:\n"Cek dulu ya:\n❌ Langsung tawarkan harga\n❌ Gak tanya kebutuhan\n❌ Gak bangun rapport\nFamiliar? Lanjut baca..."\n\nSLIDE 3:\n"Saya dulu juga gitu.\n3 bulan posting tiap hari.\nOmset? Nol.\nSampai akhirnya saya ubah 1 HAL..."\n\nSLIDE 4:\n"RUMUSNYA: 3E Chat\n1️⃣ Engagement — Sapa personal\n2️⃣ Edukasi — Kasih value dulu\n3️⃣ Enjoy — Baru tawarkan solusi\nClose rate naik 5x."\n\nSLIDE 5:\n"Hasilnya setelah terapin:\n💰 Closing 3x/minggu\n📈 Omset tembus Rp 15jt/bulan\n🙌 347 alumni follow metode ini\nKamu next ya?"\n\nSLIDE 6:\n"Mau bongkaran LENGKAP?\n→ 3 modul full\n→ 8 bonus premium\n→ Akses komunitas VIP\nKetik 'GAS' di DM 🙏"\n\nSLIDE 7:\n"💾 SAVE post ini\n🔁 SHARE ke teman jualan\n💬 KOMEN 'GAS' untuk info kelas\nMakasih udah baca sampai sini 🤝"` },
+                        { id: 'l8', title: 'JAM POSTING & RUMUS CAPTION', content: `JAM POSTING CAROUSEL YANG OPTIMAL\n\n📅 INSTAGRAM:\nSenin-Jumat : 11.00 / 14.00 / 19.00\nSabtu-Minggu: 10.00 / 13.00 / 20.00\n\n📅 WHATSAPP (Status/Channel):\nTiap hari: 07.00 / 12.00 / 19.00\n\nFREKUENSI IDEAL:\nInstagram: 3x carousel/minggu\nWhatsApp Status: 1x carousel/2-3 hari\n\n==============================\n\nRUMUS CAPTION IG:\n[Baris 1] HOOK (mirip slide 1)\n[Baris 2-3] RINGKASAN isi carousel\n[Baris 4-5] STORY pendek\n[Baris 6-7] INSIGHT / pelajaran\n[Baris 8] CTA (swipe, save, share, komen)\n[Baris 9] HASHTAG (15-25 hashtag)` }
+                    ]
+                },
+                {
+                    id: 'm6', title: 'Tools Gratis & Checklist', desc: 'Amunisi Terakhir Sebelum Upload',
+                    lessons: [
+                        { id: 'l9', title: 'TOOLS GRATIS PENDUKUNG', content: `🎨 DESAIN:\n- Canva (utama)\n- Figma (advanced)\n- Photoshop Express (HP)\n\n✍️ COPYWRITING:\n- Claude AI (utama - 2026 paling pintar)\n- ChatGPT (alternatif)\n- Copy.ai (variasi)\n\n🖼️ ILUSTRASI & IKON:\n- Flaticon (ikon gratis)\n- Undraw (ilustrasi)\n- Freepik (vector)\n\n📸 FOTO STOCK:\n- Unsplash\n- Pexels\n- Pixabay` },
+                        { id: 'l10', title: 'CHECKLIST SEBELUM POSTING', content: `CHECKLIST SEBELUM POSTING CAROUSEL:\n\n[  ] Hook di slide 1 menarik & max 10 kata?\n[  ] Tiap slide fokus 1 IDE saja?\n[  ] Font & warna KONSISTEN semua slide?\n[  ] Margin cukup (gak kepotong UI)?\n[  ] CTA jelas di slide akhir?\n[  ] Caption support dengan HOOK + CTA?\n[  ] Hashtag relevan 15-25 buah?\n[  ] Logo/watermark di pojok tiap slide?\n[  ] Preview dulu di HP (bukan cuma laptop)?\n[  ] Jam posting sesuai peak audience?\n\nKalau 10 checklist di atas ✅ semua → POSTING!\n\n================================================\n\nDONE.\nKamu sekarang punya:\n✅ Formula 7 slide ngejual\n✅ 5 prompt Claude AI siap copas\n✅ 5 palet warna profesional\n✅ Contoh carousel lengkap\n✅ Caption + hashtag template\n✅ Tools gratis pendukung\n\nPraktek hari ini:\n1. Buka Claude AI\n2. Copas prompt #1\n3. Ganti [NAMA PRODUK] dengan produkmu\n4. Paste hasilnya ke Canva\n5. Design 15 menit → POSTING!\n\nKonsisten 30 hari → carousel kamu bakal VIRAL.\n\nGaskeun!\n— PEBISNIS.DIGITAL Kelas Online WA + AI 2026` }
+                    ]
+                }
+            ]
+        };
+
+        // --- STATE MANAJEMEN ---
+        let currentView = 'home'; // 'home', 'module', 'lesson'
+        let selectedModule = null;
+        let selectedLesson = null;
+        let completedLessons = {};
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            // Set link WhatsApp
+            document.getElementById('wa-button').href = `https://wa.me/${courseData.whatsapp}?text=Halo%20Teh%20Vini,%20aku%20mau%20tanya%20soal%20Bikin%20Carousel%20nih`;
+            renderHome();
+        }
+
+        // Hitung Progress Belajar
+        function getProgressPercent() {
+            const totalLessons = courseData.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
+            const completedCount = Object.values(completedLessons).filter(Boolean).length;
+            return totalLessons === 0 ? 0 : Math.round((completedCount / totalLessons) * 100);
+        }
+
+        // --- NAVIGASI & RENDER ---
+
+        function goHome() {
+            currentView = 'home';
+            selectedModule = null;
+            selectedLesson = null;
+            window.scrollTo(0, 0);
+            renderHome();
+        }
+
+        function openModule(modId) {
+            selectedModule = courseData.modules.find(m => m.id === modId);
+            currentView = 'module';
+            window.scrollTo(0, 0);
+            renderModule();
+        }
+
+        function openLesson(lessonId) {
+            selectedLesson = selectedModule.lessons.find(l => l.id === lessonId);
+            currentView = 'lesson';
+            window.scrollTo(0, 0);
+            renderLesson();
+        }
+
+        function toggleComplete(lessonId) {
+            completedLessons[lessonId] = !completedLessons[lessonId];
+            renderLesson(); // Re-render untuk ubah tombol
+        }
+
+        // RENDER: Halaman Utama (Daftar Modul)
+        function renderHome() {
+            const progress = getProgressPercent();
+            
+            let modulesHTML = '';
+            courseData.modules.forEach((mod, index) => {
+                modulesHTML += `
+                <button onclick="openModule('${mod.id}')" class="w-full bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-4 flex items-center justify-between hover:bg-yellow-50 stickman-btn text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#FFD700] stickman-border rounded-full flex items-center justify-center font-bold text-lg text-gray-900">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-0.5">${mod.title}</h4>
+                            <p class="text-xs text-gray-600 font-medium">${mod.desc} • ${mod.lessons.length} Topik</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-left" class="w-5 h-5 text-gray-400 rotate-180 stroke-[2] group-hover:text-gray-900 transition-colors"></i>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="pb-24 animate-fade-in">
+                <!-- Header Ala Gojek (Soft Stickman) -->
+                <div class="bg-[#FFD700] text-gray-900 stickman-border border-t-0 border-x-0 pt-8 pb-12 px-5 rounded-b-[2rem] relative">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight">Halo, Kak! 👋</h1>
+                            <p class="font-medium text-sm mt-1 opacity-90">Siap bikin Carousel Viral?</p>
+                        </div>
+                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center p-1 stickman-border stickman-shadow-sm overflow-hidden">
+                            <img src="${courseData.image}" alt="Teh Vini" class="w-full h-full object-cover rounded-full" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg=='" />
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm">
+                        <h2 class="font-bold text-lg leading-tight mb-2">${courseData.title}</h2>
+                        <p class="text-sm text-gray-600 mb-3 leading-relaxed">${courseData.subtitle}</p>
+                        <div class="flex items-center gap-1.5 text-xs font-bold bg-yellow-100 text-yellow-800 w-max px-2.5 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            Tutorial Desain & Prompt
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Utama -->
+                <div class="px-5 -mt-4 relative z-10">
+                    
+                    <!-- Progress Card -->
+                    <div class="bg-white p-4 rounded-2xl stickman-border stickman-shadow-sm mb-6 flex flex-col gap-3">
+                        <div class="flex justify-between items-center text-sm font-bold text-gray-900">
+                            <span>Progress Baca Kamu</span>
+                            <span class="text-[#FFD700] drop-shadow-sm">${progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 stickman-border rounded-full h-3 overflow-hidden relative">
+                            <div class="bg-[#FFD700] h-full transition-all duration-500 border-r-[1.5px] border-[#111827]" style="width: ${progress}%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 font-medium italic">"Copas aja prompt-nya, jangan dibikin pusing ya kak!"</p>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="bg-blue-50 p-4 rounded-2xl stickman-border stickman-shadow-sm mb-8 relative mt-6">
+                        <div class="absolute -top-3.5 -left-2 bg-white stickman-border rounded-full p-1 rotate-[-5deg]">
+                            <i data-lucide="gallery-horizontal-end" class="w-5 h-5 text-blue-600 stroke-[2]"></i>
+                        </div>
+                        <div class="pt-1 pl-2">
+                            <h3 class="text-sm font-bold text-gray-900 mb-1">Pengantar Teh Vini</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Halo bestie! Modul ini isinya rahasia bikin Carousel IG/WA yang engagement-nya gila-gilaan. Lengkap dengan <span class="bg-[#FFD700] px-1 stickman-border rounded-md text-xs font-bold">Prompt AI</span> dan bocoran warnanya!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Modul -->
+                    <h3 class="font-bold text-gray-900 mb-4 px-1 text-lg">Daftar Modul Carousel</h3>
+                    <div class="flex flex-col mt-2">
+                        ${modulesHTML}
+                    </div>
+
+                    <!-- Video Tutorial Section -->
+                    <div class="mt-8 bg-blue-50 p-5 rounded-2xl stickman-border stickman-shadow-sm mb-4">
+                        <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2 text-lg">
+                            <i data-lucide="youtube" class="w-6 h-6 text-red-500 stroke-[2]"></i>
+                            Video Tutorial
+                        </h3>
+                        <p class="text-xs text-gray-700 mb-4 font-medium leading-relaxed">
+                            Bingung cara eksekusinya? Tonton video tutorial <i>step-by-step</i> cara bikin Carousel IG pakai AI dari nol sampai jadi di bawah ini:
+                        </p>
+                        
+                        <!-- Embed YouTube -->
+                        <div class="relative w-full aspect-video rounded-xl stickman-border overflow-hidden bg-gray-200 stickman-shadow-sm">
+                            <iframe 
+                                class="absolute top-0 left-0 w-full h-full"
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Tutorial Bikin Carousel Pakai AI" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-2 font-bold italic text-center">*Ganti URL 'src' di dalam kode dengan link videomu</p>
+                    </div>
+
+                    <!-- Footer / Follow & Copyright -->
+                    <div class="mt-10 pt-8 border-t-[1.5px] border-[#111827] text-center pb-8">
+                        <p class="font-bold text-gray-900 text-sm mb-5">Yuk, ngobrol & belajar bareng Teh Vini!</p>
+                        
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 mb-6 px-4">
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/6281237523626" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-[#00AA13] hover:text-white transition-colors group">
+                                <i data-lucide="phone" class="w-5 h-5 stroke-[2.5] text-[#00AA13] group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">WhatsApp</span>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-pink-500 hover:text-white transition-colors group">
+                                <i data-lucide="instagram" class="w-5 h-5 stroke-[2.5] text-pink-500 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Instagram</span>
+                            </a>
+                            <!-- Threads -->
+                            <a href="https://www.threads.com/@teh.vini" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-white stickman-border rounded-xl flex items-center justify-center gap-2 stickman-shadow-sm stickman-btn hover:bg-black hover:text-white transition-colors group">
+                                <i data-lucide="at-sign" class="w-5 h-5 stroke-[2.5] text-gray-900 group-hover:text-white"></i>
+                                <span class="font-bold text-sm text-gray-900 group-hover:text-white">Threads</span>
+                            </a>
+                        </div>
+                        
+                        <p class="text-xs font-bold text-gray-400 tracking-wider">&copy; 2026 TEH VINI. ALL RIGHTS RESERVED.</p>
+                    </div>
+
+                </div>
+            </div>
+            `;
+            
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Modul (Daftar Materi)
+        function renderModule() {
+            let lessonsHTML = '';
+            selectedModule.lessons.forEach(lesson => {
+                const isDone = completedLessons[lesson.id];
+                const bgClass = isDone ? 'bg-yellow-50' : 'bg-white';
+                const iconHTML = isDone 
+                    ? `<i data-lucide="check-circle-2" class="w-6 h-6 text-[#FFD700] stroke-[2] fill-gray-900"></i>` 
+                    : `<i data-lucide="circle" class="w-6 h-6 text-gray-300 stroke-[2]"></i>`;
+                
+                // Cegah tampilan raw HTML di deskripsi
+                let excerpt = lesson.content.replace(/<[^>]*>?/gm, ''); 
+                
+                lessonsHTML += `
+                <button onclick="openLesson('${lesson.id}')" class="w-full p-4 rounded-2xl flex items-start gap-4 text-left transition-all mb-3 stickman-border stickman-shadow-sm stickman-btn hover:bg-gray-50 ${bgClass}">
+                    <div class="mt-0.5 shrink-0">
+                        ${iconHTML}
+                    </div>
+                    <div class="w-full overflow-hidden">
+                        <h4 class="font-bold text-sm mb-1 text-gray-900">${lesson.title}</h4>
+                        <p class="text-xs text-gray-500 font-medium line-clamp-2 leading-relaxed">
+                            ${excerpt.substring(0, 80).replace(/\n/g, ' ')}...
+                        </p>
+                    </div>
+                </button>
+                `;
+            });
+
+            const html = `
+            <div class="bg-gray-50 min-h-screen pb-24 animate-slide-in">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-4 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="goHome()" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <div class="overflow-hidden">
+                        <h2 class="font-bold text-gray-900 leading-tight text-base truncate">${selectedModule.title}</h2>
+                        <p class="text-xs text-gray-500 truncate">${selectedModule.desc}</p>
+                    </div>
+                </div>
+
+                <!-- List Materi -->
+                <div class="p-5 pt-6">
+                    <div class="flex flex-col">
+                        ${lessonsHTML}
+                    </div>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // RENDER: Halaman Materi (Isi Copas)
+        function renderLesson() {
+            const isDone = completedLessons[selectedLesson.id];
+            const btnClass = isDone 
+                ? 'bg-gray-100 text-gray-900' 
+                : 'bg-[#FFD700] text-gray-900';
+            const btnText = isDone ? 'Sudah Selesai' : 'Tandai Selesai';
+            const iconName = isDone ? 'check-circle-2' : 'check';
+
+            const moduleShortTitle = selectedModule.title.split('—')[0].trim();
+
+            const html = `
+            <div class="bg-white min-h-screen pb-32 animate-slide-in relative">
+                <!-- Header -->
+                <div class="bg-white sticky top-0 z-20 px-4 py-4 flex items-center gap-3 stickman-border border-t-0 border-x-0 shadow-sm">
+                    <button onclick="openModule('${selectedModule.id}')" class="p-2 bg-gray-50 stickman-border rounded-full stickman-btn flex items-center justify-center shrink-0 hover:bg-gray-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2]"></i>
+                    </button>
+                    <h2 class="font-bold text-gray-600 text-sm truncate">Bagian ${moduleShortTitle}</h2>
+                </div>
+
+                <!-- Konten Materi -->
+                <div class="p-6 overflow-x-hidden">
+                    <h1 class="text-xl font-bold text-gray-900 mb-6 leading-snug">
+                        ${selectedLesson.title}
+                    </h1>
+                    
+                    <div class="prose text-sm text-gray-800 leading-relaxed font-medium bg-yellow-50/50 stickman-border p-5 rounded-xl">
+${selectedLesson.content}
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="fixed bottom-0 w-full max-w-[500px] bg-white stickman-border border-b-0 border-x-0 p-4 z-30 flex gap-3">
+                    <button onclick="toggleComplete('${selectedLesson.id}')" class="flex-1 py-3 px-4 rounded-xl font-bold flex justify-center items-center gap-2 stickman-border stickman-shadow-sm stickman-btn ${btnClass}">
+                        <i data-lucide="${iconName}" class="w-5 h-5 stroke-[2.5]"></i>
+                        ${btnText}
+                    </button>
+                </div>
+            </div>
+            `;
+
+            document.getElementById('app-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // --- MULAI APLIKASI ---
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>
