@@ -16,6 +16,7 @@ $harga_reguler = (int) get_setting('harga_reguler', 97000);
 $harga_vip     = (int) get_setting('harga_vip', 590000);
 
 json_ok([
+    'checkout_enabled' => getenv('BONGKARWA_CHECKOUT_ENABLED') === '1',
     'harga_reguler'     => $harga_reguler,
     'harga_reguler_fmt' => 'Rp ' . number_format($harga_reguler, 0, ',', '.'),
     'harga_vip'         => $harga_vip,

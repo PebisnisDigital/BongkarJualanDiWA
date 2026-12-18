@@ -14,8 +14,9 @@ function db(): PDO {
     if ($pdo === null) {
         try {
             $dsn = sprintf(
-                'mysql:host=%s;dbname=%s;charset=utf8mb4',
+                'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
                 DB_HOST,
+                DB_PORT,
                 DB_NAME
             );
 
@@ -27,7 +28,7 @@ function db(): PDO {
             ]);
         } catch (PDOException $e) {
             // Log error ke file, JANGAN tampilkan detail ke user (security)
-            error_log('[DB CONNECT ERROR] ' . $e->getMessage());
+            error_log('[DB CONNECT ERROR] code=' . $e->getCode());
 
             // Return generic error
             http_response_code(500);

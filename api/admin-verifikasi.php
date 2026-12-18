@@ -174,18 +174,13 @@ try {
 }
 
 // 5. Generate WA notification message untuk admin kirim ke user
-$login_url  = SITE_URL . '/member/login.html';
 $member_url = SITE_URL . '/member/?t=' . urlencode($token); // magic link (one-click login)
 
 $wa_msg  = "Halo {$pendaftar['nama']}, terima kasih sudah daftar PEBISNIS.DIGITAL!\n\n";
 $wa_msg .= "Pembayaran kamu sudah kami konfirmasi LUNAS ✅\n";
 $wa_msg .= "Paket: {$pendaftar['paket']}\n\n";
-$wa_msg .= "🔓 LOGIN ke Member Area:\n$login_url\n\n";
-$wa_msg .= "Pakai data daftar kamu:\n";
-$wa_msg .= "• Nama: {$pendaftar['nama']}\n";
-$wa_msg .= "• Email: {$pendaftar['email']}\n";
-$wa_msg .= "• No WA: {$pendaftar['no_wa']}\n\n";
-$wa_msg .= "(Tidak butuh password — cukup ketik 3 data di atas sama persis)\n\n";
+$wa_msg .= "🔓 Magic Link pribadi ke Member Area:\n$member_url\n\n";
+$wa_msg .= "Simpan link ini untuk masuk kembali dan jangan bagikan ke orang lain.\n\n";
 if ($pendaftar['paket'] === 'VIP') {
     $wa_msg .= "🎁 Bonus VIP: kamu aktif sebagai AFFILIATE.\n";
     $wa_msg .= "Kode affiliate: $affiliate_kode\n";

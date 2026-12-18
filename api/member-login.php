@@ -16,6 +16,9 @@
  */
 
 require_once __DIR__ . '/member-auth.php';
+if (getenv('BONGKARWA_LEGACY_MEMBER_LOGIN') !== '1') {
+    json_error('Gunakan Magic Link pribadi yang diberikan admin untuk masuk.', 403);
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_error('Method not allowed', 405);

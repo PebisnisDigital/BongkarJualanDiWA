@@ -123,7 +123,7 @@ try {
             'id'             => $mid,
             'token'          => $token,
             'affiliate_kode' => $aff_kode,
-            'member_url'     => SITE_URL . '/member/login.html',
+            'member_url'     => SITE_URL . '/member/?t=' . urlencode($token),
         ];
     }
 
