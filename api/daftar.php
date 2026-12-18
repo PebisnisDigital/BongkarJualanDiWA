@@ -34,6 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 check_origin();
+if (getenv('BONGKARWA_CHECKOUT_ENABLED') !== '1') {
+    json_error('Pendaftaran dan pembayaran belum dibuka.', 503);
+}
 
 // =====================================================
 // 2. AMBIL & VALIDASI INPUT

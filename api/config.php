@@ -14,17 +14,20 @@
 // =====================================================
 // DATABASE
 // =====================================================
-define('DB_HOST',     'localhost');
-define('DB_NAME',     'u355661623_pebisnis_lms');
-define('DB_USER',     'u355661623_pebisnis_admin');
-define('DB_PASSWORD', '@ProyekBaru2026'); // ← EDIT DI SINI
+define('DB_HOST', getenv('DB_HOST') ?: '');
+define('DB_PORT', (int) (getenv('DB_PORT') ?: 3306));
+define('DB_NAME', getenv('DB_NAME') ?: '');
+define('DB_USER', getenv('DB_USER') ?: '');
+define('DB_PASSWORD', getenv('DB_PASSWORD') ?: '');
 
 // =====================================================
 // BRAND & URL
 // =====================================================
 define('SITE_NAME',    'PEBISNIS.DIGITAL');
 define('SITE_TAGLINE', 'Rahasia Menjadi Pebisnis Digital Dibantu AI');
-define('SITE_URL',     'https://pebisnis.digital');
+$publicHost = strtolower(getenv('RAILWAY_PUBLIC_DOMAIN') ?: '');
+if (!preg_match('/^[a-z0-9-]+\.up\.railway\.app$/D', $publicHost)) $publicHost = 'bongkarwa.invalid';
+define('SITE_URL', 'https://' . $publicHost);
 
 // =====================================================
 // PATH
@@ -40,8 +43,7 @@ define('MAX_UPLOAD_SIZE',     5 * 1024 * 1024); // 5 MB
 
 // Daftar domain yang boleh submit form (CORS / origin check)
 define('ALLOWED_ORIGINS', [
-    'pebisnis.digital',
-    'www.pebisnis.digital',
+    $publicHost,
 ]);
 
 // =====================================================

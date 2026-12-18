@@ -596,7 +596,12 @@
       }
       return modalEl;
     }
-    function openModal(){
+    async function openModal(){
+      await loadPublicSettings();
+      if (!publicSettings || publicSettings.checkout_enabled !== true) {
+        window.alert('Pendaftaran dan pembayaran belum dibuka.');
+        return;
+      }
       ensureModal().classList.add('pdg-show');
       // Auto-focus field nama setelah modal muncul
       setTimeout(function(){

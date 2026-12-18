@@ -53,7 +53,7 @@ clear_login_failures_for_current_ip();
 log_activity((int) $admin['id'], 'LOGIN_SUKSES', null, "Login admin: $username");
 
 // Cek apakah masih pakai password default
-$using_default = password_verify('admin12345', $admin['password_hash']);
+$using_default = false; // Initial password is generated, not a public default.
 
 json_ok([
     'redirect'              => '/admin/index.html',
